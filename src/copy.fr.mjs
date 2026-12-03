@@ -187,10 +187,12 @@ export default {
           ['Un nettoyage réversible', 'Vignettes, restes, anciens installateurs, médias envoyés et doublons. Ce qui ne peut pas être refait est d’abord copié dans un filet de sécurité sur le Mac.'],
           ['Rien à activer', 'Pas d’extension du noyau, pas de mot de passe administrateur, pas d’option développeur sur le téléphone.'],
         ],
+        artAlt: 'La fenêtre de MobiMount : le dossier de l’appareil photo d’un téléphone en grille, avec des fichiers inventés, à côté d’une barre latérale (emplacements, nettoyage, filet de sécurité).',
         specs: [
           ['Prérequis', 'macOS 14 ou plus récent, les Command Line Tools d’Apple et un câble USB de données'],
           ['Testé sur', 'macOS 27 avec un Samsung Galaxy S24+'],
-          ['Installation', 'Pas encore de téléchargement public : se compile depuis ses sources, qui sont privées'],
+          ['Installation', 'Une image disque : glisser l’app dans Applications'],
+          ['Premier lancement', 'Signée ad hoc, non notarisée : sur macOS 15 ou plus récent, l’ouvrir une fois puis choisir « Ouvrir quand même » dans Réglages Système, Confidentialité et sécurité. Sur macOS 14, clic droit sur l’app, puis Ouvrir'],
           ['Limites', 'Un téléphone à la fois, et seulement son premier espace de stockage'],
         ],
       },

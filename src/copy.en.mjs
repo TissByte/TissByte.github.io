@@ -185,10 +185,12 @@ export default {
           ['Cleaning, with a way back', 'Thumbnails, leftovers, old installers, sent media and duplicates. What can’t be made again is first copied to a safety net on the Mac.'],
           ['Nothing to switch on', 'No kernel extension, no admin password and no developer option on the phone.'],
         ],
+        artAlt: 'MobiMount’s window: the camera folder of a phone as a grid of photos, all invented files, beside a sidebar of places, cleaning and the safety net.',
         specs: [
           ['Requires', 'macOS 14 or later, Apple’s Command Line Tools and a USB data cable'],
           ['Tested on', 'macOS 27 with a Samsung Galaxy S24+'],
-          ['Install', 'There is no public download yet: it is built from its sources, which are private'],
+          ['Install', 'A disk image: drag the app onto Applications'],
+          ['First launch', 'Signed ad hoc, not notarized: on macOS 15 or later, open it once, then choose Open Anyway in System Settings, Privacy &amp; Security. On macOS 14, right-click the app, then Open'],
           ['Limits', 'One phone at a time, and only its first storage'],
         ],
       },
