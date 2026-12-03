@@ -389,16 +389,8 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
   </section>
 
   <section class="section" id="projects" aria-labelledby="projects-title">
-    <p class="eyebrow">${c.projects.eyebrow}</p>
+    <h2 class="eyebrow" id="projects-title">${c.projects.eyebrow}</h2>
     <div class="container">
-      <header class="section-head reveal">
-        <h2 id="projects-title">${emph(c.projects.title)}</h2>
-        <p class="section-intro">${fmt(c.projects.intro, vars)}</p>
-        <ul class="figures">
-          ${c.projects.figures.map((s) => `<li><strong>${fmt(s.value, vars)}</strong><span>${fmt(s.label, vars)}</span></li>`).join('')}
-        </ul>
-        ${site.reposPrivate ? `<div class="notice" role="note"><span class="notice__seal">${icon('lock', 'icon--sm')}</span><p>${c.projects.notice}</p></div>` : ''}
-      </header>
       <div class="store">${shelvesHtml}
       </div>
     </div>
@@ -412,7 +404,7 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
   <section class="section section--last" id="promises" aria-labelledby="promises-title">
     <p class="eyebrow">${c.nav.principles}</p>
     <div class="container">
-      <header class="section-head section-head--solo reveal">
+      <header class="section-head reveal">
         <h2 id="promises-title">${emph(c.promises.title)}</h2>
       </header>
       <ul class="promises plate reveal">

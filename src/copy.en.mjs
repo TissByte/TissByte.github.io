@@ -1,5 +1,5 @@
 // English copy. Values are trusted HTML written here: only <abbr>, <code>, <em>, <strong>, &amp; are used.
-// Placeholders: {projects} {downloads} {languages} {languageList} {dockLanguages} {year} {version} {name}
+// Placeholders: {dockLanguages} {year} {version} {name}
 // Facts (versions, counts, platforms) come from data.mjs; never retype them here.
 //
 // Voice: plain, a little dry, first person plural. Say the specific thing. Skip the slogans.
@@ -25,7 +25,7 @@ export default {
     download: 'Download {name} for macOS',
   },
 
-  nav: { home: 'Home', projects: 'Projects', principles: 'Principles' },
+  nav: { home: 'Home', projects: 'Products', principles: 'Principles' },
 
   hero: {
     title1: 'Hand-woven software.',
@@ -37,15 +37,7 @@ export default {
   },
 
   projects: {
-    eyebrow: 'Projects',
-    title: 'What we make.',
-    intro: 'Mac apps you can download today, and the projects we haven’t published yet. All of it starts from the Mac.',
-    figures: [
-      { value: '{projects}', label: 'projects in all' },
-      { value: '{downloads}', label: 'apps ready to download' },
-      { value: '{languages}', label: 'programming languages: {languageList}' },
-    ],
-    notice: 'The downloads are public; the source code is private for now. If you need to see it to track down a bug, contact us.',
+    eyebrow: 'Products',
     highlights: 'Highlights',
     glance: 'At a glance',
     sourceLabel: 'Source',
@@ -167,11 +159,11 @@ export default {
           'Statistics: free space over time with its forecast, storage health and a marker at each clean.',
         ],
         highlights: [
-          ['Four tiers', 'Every finding lands in Sure, Probably, Not sure or Protected. Only “Sure” is ticked for the one-click clean, and what the engine can’t identify is never offered for removal.'],
+          ['Four tiers', 'Every finding lands in Sure, Probably, Not sure or Protected. Only “Sure” is ticked for the one-click clean, and what the engine can’t identify is never offered for removal. The first three sit side by side, each with its total; protected items fold underneath.'],
           ['It shows its reasoning', 'Each finding comes with the evidence behind its confidence (“its tool rebuilds it”, “not opened for 94 days”, “a script elsewhere mentions it”) and its named doubts. When a yes or a no can settle one, it asks, remembers and re-assesses on the spot.'],
-          ['Safe by construction', 'Nine gates, called the Guardian, decide when a finding is built and again, from scratch, at the instant of removal. Anything that isn’t strictly regenerable goes to the Safety Net: restorable for 30 days, with a one-click Undo.'],
+          ['Safe by construction', 'Nine gates, called the Guardian, decide when a finding is built and again, from scratch, at the instant of removal. Anything that isn’t strictly regenerable goes to the Safety Net: restorable for 30 days, with a one-click Undo. When one refuses, it lists the steps to unblock the item.'],
           ['Smart about developers', 'Build folders found by project marker, git-aware (uncommitted work protects a folder), stale worktrees, Xcode, package caches, Docker and every local AI model, with who still references it.'],
-          ['Where did the disk go?', 'The whole volume shown to scale, Space Lens in blocks or bubbles, and real statistics: free space over time with a disk-full forecast, storage health and what’s growing.'],
+          ['Where did the disk go?', 'The whole volume shown to scale, Space Lens in blocks or bubbles, and real statistics: free space over time with a disk-full forecast, storage health and what’s growing. You can also clean from the map: the Guardian judges the item first.'],
           ['An uninstaller that shows its work', 'An app and everything it left in your Library, each path with how it was matched. What looks like your data is never ticked for you.'],
           ['Private', 'It reads files on your Mac and sends nothing about them. No account, no analytics; it goes online only when you ask it to look for an update, and uninstalling removes everything it wrote.'],
         ],
@@ -253,7 +245,7 @@ export default {
         icon: 'check',
         title: 'Limits, stated up front',
         text: 'Every README sets out its own. Our builds are signed ad hoc, not notarized: we say so, and show you how to open them.',
-        more: 'On first launch, macOS asks you to confirm. Each project also shows where it stands: available, in development or still in the lab.',
+        more: 'On first launch, macOS asks you to confirm. Each product also shows where it stands: available, in development or still in the lab.',
       },
       {
         icon: 'flask',

@@ -1,6 +1,6 @@
 // Single source of truth for every FACT shown on the site.
 // Prose lives in copy.mjs and reads these values through {placeholders},
-// so a version, a count or a link can never disagree between a card, a dialog, a stat and the meta tags.
+// so a version, a count or a link can never disagree between a row, a sheet and the meta tags.
 //
 // Versions were checked against release tags and changelogs on 2026-11-22, and the three downloadable apps again on 2026-12-03 (tags win over READMEs).
 
@@ -8,9 +8,6 @@ export const site = {
   url: 'https://tissbyte.github.io',
   org: 'TissByte',
   orgUrl: 'https://github.com/TissByte',
-  // While the project repositories are private, their GitHub links answer "404" to visitors: a small notice above
-  // the cards says so. Set this to false the day the repositories are opened and the notice disappears.
-  reposPrivate: true,
   // The public contact address, kept in two halves on purpose: the page joins them in the browser, so neither the
   // generated HTML nor this file contains a ready-made "name@domain" string for address harvesters to match.
   emailUser: 'tissbyte',
@@ -35,7 +32,6 @@ export const projects = [
     stack: ['Godot 4', 'GDScript', 'macOS'],
     platform: 'macOS',
     icon: 'photo', // cut from the project's own artwork
-    code: ['GDScript'],
     art: { kind: 'img', name: 'castlebomb', w: 1920, h: 1080, small: 960, pos: '50% 0%', ratio: '16 / 9' },
   },
   {
@@ -50,7 +46,6 @@ export const projects = [
     stack: ['Swift + Python', 'macOS 14+', 'Menu bar + CLI'], // the app's own About window credits Swift, SwiftUI and Python
     platform: 'macOS 14+',
     icon: 'app',
-    code: ['Python', 'Swift'],
     art: { kind: 'img', name: 'supervisor-cockpit', w: 1400, h: 984, small: 760, pos: '0% 0%', ratio: '3 / 2' },
     // the screenshots from the project's README (wide = windows, tall = the menu-bar panel); captions live in copy.mjs
     gallery: [
@@ -68,7 +63,7 @@ export const projects = [
     id: 'cleaning',
     kind: 'app',
     status: 'released',
-    version: '0.3.2',
+    version: '0.4.1',
     repo: 'TissByte-MacOs-Cleaning',
     public: false,
     releases: 'TissByte-Cleaning-Releases',
@@ -76,7 +71,6 @@ export const projects = [
     stack: ['Swift', 'macOS 14+', 'App + CLI'],
     platform: 'macOS 14+',
     icon: 'app',
-    code: ['Swift'],
     art: { kind: 'img', name: 'cleaning-banner', w: 1280, h: 426, small: 760, pos: '50% 50%', ratio: '3 / 1' },
     // the screenshots from the project's README (all on its demo data); captions live in the copy files
     gallery: [
@@ -103,7 +97,6 @@ export const projects = [
     stack: ['Swift 6', 'macOS 13+', 'Liquid Glass'],
     platform: 'macOS 13+',
     icon: 'app',
-    code: ['Swift'],
     interfaceLanguages: 7,
     art: { kind: 'img', name: 'dock-banner', w: 1400, h: 467, small: 760, pos: '50% 50%', ratio: '3 / 1' },
     // illustrations: drawn for this site (dock-bar) and by the project itself (dock-screens, made for a light page)
@@ -123,7 +116,6 @@ export const projects = [
     stack: ['Swift + Python', 'macOS 14+', 'Android'],
     platform: 'macOS 14+ · Android',
     icon: 'photo',
-    code: ['Swift', 'Python'],
   },
   {
     id: 'studio',
@@ -134,20 +126,14 @@ export const projects = [
     public: false,
     accent: '#a99dff',
     stack: ['AI agents', 'Claude Code', 'Godot'],
-    code: [],
     art: { kind: 'pipeline', ratio: '3 / 1' },
   },
 ];
 
 // Derived values: never typed by hand anywhere else.
 export const derived = (() => {
-  const languages = [...new Set(projects.flatMap((p) => p.code))];
   const dock = projects.find((p) => p.id === 'dock');
   return {
-    projects: projects.length,
-    downloads: projects.filter((p) => p.releases).length,
-    languages: languages.length,
-    languageList: languages.join(', '),
     dockLanguages: dock.interfaceLanguages,
     year: site.year,
   };

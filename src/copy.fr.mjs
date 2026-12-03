@@ -1,6 +1,6 @@
 // Copie française. Même structure que copy.en.mjs (le build compare les deux et échoue au moindre écart).
 // Les valeurs sont du HTML de confiance : seuls <abbr>, <code>, <em>, <strong>, &amp; sont utilisés.
-// Placeholders : {projects} {languages} {languageList} {dockLanguages} {year} {version} {name}
+// Placeholders : {dockLanguages} {year} {version} {name}
 //
 // Voix : simple, un peu pince-sans-rire, « nous », vouvoiement. On dit la chose précise, pas de slogans.
 // On écrit des espaces ordinaires avant : ; ! ? % et autour des « » : src/langs.mjs les remplace par des
@@ -27,7 +27,7 @@ export default {
     download: 'Télécharger {name} pour macOS',
   },
 
-  nav: { home: 'Accueil', projects: 'Projets', principles: 'Principes' },
+  nav: { home: 'Accueil', projects: 'Produits', principles: 'Principes' },
 
   hero: {
     title1: 'Des logiciels tissés main.',
@@ -39,15 +39,7 @@ export default {
   },
 
   projects: {
-    eyebrow: 'Projets',
-    title: 'Ce que nous fabriquons.',
-    intro: 'Des apps Mac à télécharger dès aujourd’hui, et les projets pas encore publiés. Tout part du Mac.',
-    figures: [
-      { value: '{projects}', label: 'projets en tout' },
-      { value: '{downloads}', label: 'apps prêtes à télécharger' },
-      { value: '{languages}', label: 'langages de programmation : {languageList}' },
-    ],
-    notice: 'Les téléchargements sont publics ; le code source reste privé pour l’instant. Besoin d’y accéder pour traquer un bug ? Contactez-nous.',
+    eyebrow: 'Produits',
     highlights: 'Points forts',
     glance: 'En bref',
     sourceLabel: 'Source',
@@ -169,11 +161,11 @@ export default {
           'Statistiques : l’espace libre dans le temps avec sa prévision, la santé du stockage et un repère à chaque nettoyage.',
         ],
         highlights: [
-          ['Quatre niveaux', 'Chaque résultat tombe dans Sûr, Probable, Pas sûr ou Protégé. Seul « Sûr » est coché pour le nettoyage en un clic, et ce que le moteur ne sait pas identifier n’est jamais proposé à la suppression.'],
+          ['Quatre niveaux', 'Chaque résultat tombe dans Sûr, Probable, Pas sûr ou Protégé. Seul « Sûr » est coché pour le nettoyage en un clic, et ce que le moteur ne sait pas identifier n’est jamais proposé à la suppression. Les trois premiers sont côte à côte, chacun avec son total ; les éléments protégés se replient dessous.'],
           ['Il montre son raisonnement', 'Chaque résultat vient avec les indices derrière sa confiance (« son outil le régénère », « non ouvert depuis 94 jours », « un script ailleurs le mentionne ») et ses doutes nommés. Quand un oui ou un non peut en lever un, il pose la question, s’en souvient et réévalue sur-le-champ.'],
-          ['Sûr par construction', 'Neuf contrôles, le Guardian, décident quand un résultat est construit, puis de nouveau, de zéro, à l’instant de la suppression. Tout ce qui n’est pas strictement régénérable va dans le Safety Net : restaurable 30 jours, annulation en un clic.'],
+          ['Sûr par construction', 'Neuf contrôles, le Guardian, décident quand un résultat est construit, puis de nouveau, de zéro, à l’instant de la suppression. Tout ce qui n’est pas strictement régénérable va dans le Safety Net : restaurable 30 jours, annulation en un clic. Quand l’un refuse, les étapes pour débloquer l’élément sont indiquées.'],
           ['Malin pour les développeurs', 'Dossiers de build repérés par leur fichier marqueur, conscient de git (le travail non commité protège un dossier), worktrees obsolètes, Xcode, caches de paquets, Docker et tous les modèles d’IA locaux, avec qui les référence encore.'],
-          ['Où est passé le disque ?', 'Tout le volume à l’échelle, Space Lens en blocs ou en bulles, et de vraies statistiques : l’espace libre dans le temps avec prévision de disque plein, la santé du stockage et ce qui grossit.'],
+          ['Où est passé le disque ?', 'Tout le volume à l’échelle, Space Lens en blocs ou en bulles, et de vraies statistiques : l’espace libre dans le temps avec prévision de disque plein, la santé du stockage et ce qui grossit. On peut aussi nettoyer depuis la carte : le Guardian juge l’élément d’abord.'],
           ['Un désinstallateur qui montre son travail', 'Une app et tout ce qu’elle a laissé dans votre Bibliothèque, chaque chemin avec la façon dont il a été rattaché. Ce qui ressemble à vos données n’est jamais coché pour vous.'],
           ['Privé', 'Il lit des fichiers sur votre Mac et n’en envoie rien. Pas de compte, pas de mesure d’audience : il ne se connecte que si vous lui demandez de chercher une mise à jour, et la désinstallation retire tout ce qu’il a écrit.'],
         ],
@@ -255,7 +247,7 @@ export default {
         icon: 'check',
         title: 'Les limites, dites d’emblée',
         text: 'Chaque README expose les siennes. Nos builds sont signés ad hoc, non notarisés : nous le disons, et montrons comment les ouvrir.',
-        more: 'Au premier lancement, macOS vous demande de confirmer. Chaque projet affiche aussi où il en est : disponible, en développement ou encore au labo.',
+        more: 'Au premier lancement, macOS vous demande de confirmer. Chaque produit affiche aussi où il en est : disponible, en développement ou encore au labo.',
       },
       {
         icon: 'flask',
