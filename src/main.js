@@ -93,53 +93,26 @@
     }
   }
 
-  /* ---------------------------------------------------------- project sheets (native <dialog>)
-     With View Transitions the card's artwork flies into the sheet, and back on close. */
+  /* ---------------------------------------------------------- project sheets (native <dialog>) */
   if (typeof HTMLDialogElement === 'function') {
-    const canMorph = () => typeof document.startViewTransition === 'function' && !reduceMotion.matches;
-    const cardOf = new Map();
     const lightbox = $('#lightbox');
-
-    const morph = (dlg, fromEl, toEl, change) => {
-      if (!canMorph() || !fromEl || !toEl) {
-        change();
-        return;
-      }
-      dlg.classList.add('is-morph');
-      fromEl.style.viewTransitionName = 'proj-art';
-      const vt = document.startViewTransition(() => {
-        fromEl.style.viewTransitionName = '';
-        toEl.style.viewTransitionName = 'proj-art';
-        change();
-      });
-      vt.finished.finally(() => {
-        toEl.style.viewTransitionName = '';
-        fromEl.style.viewTransitionName = '';
-        dlg.classList.remove('is-morph');
-      });
-    };
     const openSheet = (dlg) => {
-      if (dlg.open) return;
-      const card = cardOf.get(dlg);
-      morph(dlg, card && $('.card__art', card), $('.sheet__art', dlg), () => dlg.showModal());
+      if (!dlg.open) dlg.showModal();
     };
     const closeSheet = (dlg) => {
-      if (!dlg.open) return;
-      const card = cardOf.get(dlg);
-      morph(dlg, $('.sheet__art', dlg), card && $('.card__art', card), () => dlg.close());
+      if (dlg.open) dlg.close();
     };
 
     $$('[data-open]').forEach((btn) => {
       const dlg = document.getElementById(btn.dataset.open);
       if (!dlg) return;
-      const card = btn.closest('.card');
-      cardOf.set(dlg, card);
+      const row = btn.closest('.app');
       btn.addEventListener('click', () => {
         btn.focus({ preventScroll: true }); // Safari doesn't focus buttons on click; closing returns focus here
         openSheet(dlg);
       });
-      // the whole card is clickable for pointer users (the button stays the keyboard / screen-reader path)
-      card?.addEventListener('click', (e) => {
+      // the whole line is clickable for pointer users (the button stays the keyboard / screen-reader path)
+      row?.addEventListener('click', (e) => {
         if (e.target instanceof Element && e.target.closest('a, button')) return;
         if (getSelection()?.toString()) return; // don't hijack a text selection
         btn.focus({ preventScroll: true });
@@ -152,18 +125,41 @@
         if (e.target === dlg) closeSheet(dlg); // the dimmed backdrop
       });
       dlg.addEventListener('cancel', (e) => {
-        if (lightbox?.open) {
-          e.preventDefault(); // Esc belongs to the enlarged screenshot on top; the sheet stays
-          return;
-        }
-        if (canMorph()) {
-          e.preventDefault(); // Esc: close through the morph instead
-          closeSheet(dlg);
-        }
+        if (lightbox?.open) e.preventDefault(); // Esc belongs to the enlarged screenshot on top; the sheet stays
       });
       dlg.addEventListener('toggle', () => {
-        if (dlg.open) $('.sheet__scroll', dlg).scrollTop = 0;
+        if (!dlg.open) return;
+        $('.sheet__scroll', dlg).scrollTop = 0;
+        const rail = $('.media__track', dlg);
+        if (rail) rail.scrollLeft = 0;
       });
+    });
+
+    // the two keys above a picture rail: one picture at a time; they go away when everything already fits
+    $$('.media').forEach((media) => {
+      const rail = $('.media__track', media);
+      const nav = $('.media__nav', media);
+      const keys = $$('[data-slide]', media);
+      const sync = () => {
+        const end = rail.scrollWidth - rail.clientWidth;
+        nav.hidden = rail.clientWidth > 0 && end <= 2;
+        keys.forEach((key) => {
+          const stuck = Number(key.dataset.slide) < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= end - 2;
+          key.setAttribute('aria-disabled', String(stuck));
+        });
+      };
+      keys.forEach((key) =>
+        key.addEventListener('click', () => {
+          const shots = $$('.shot', rail);
+          const stops = shots.map((shot) => shot.offsetLeft - shots[0].offsetLeft);
+          const at = rail.scrollLeft;
+          const to = Number(key.dataset.slide) > 0 ? stops.find((x) => x > at + 4) : stops.findLast((x) => x < at - 4);
+          if (to !== undefined) rail.scrollTo({ left: to });
+        }),
+      );
+      rail.addEventListener('scroll', sync, { passive: true });
+      if (typeof ResizeObserver === 'function') new ResizeObserver(sync).observe(rail);
+      sync();
     });
 
     // enlarge a README screenshot: one shared viewer, closed by a click anywhere, Esc or its button

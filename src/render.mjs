@@ -45,6 +45,7 @@ const csp = (inlineScripts = []) =>
 let A = 'assets/';
 
 const ICONS = {
+  download: '<path d="M12 4v11"/><path d="m6.5 10 5.5 5.5L17.5 10"/><path d="M5 20h14"/>',
   arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="m4 8 8 5.8L20 8"/>',
   chip: '<rect x="7" y="7" width="10" height="10" rx="2.2"/><path d="M9.5 3v2.5M14.5 3v2.5M9.5 18.5V21M14.5 18.5V21M3 9.5h2.5M3 14.5h2.5M18.5 9.5H21M18.5 14.5H21"/>',
@@ -74,9 +75,6 @@ const ratioNumber = (ratio) => {
 function projectArt(p, t, sizes) {
   const a = p.art;
   if (a.kind === 'pipeline') return pipelineArt(t);
-  if (a.kind === 'icon') {
-    return `<span class="art-tile" role="img" aria-label="${esc(t.artAlt)}"><img src="${A}${a.name}-${a.w}.webp" width="${a.w}" height="${a.h}" alt="" loading="lazy" decoding="async"></span>`;
-  }
   return `<img src="${A}${a.name}-${a.w}.webp" srcset="${A}${a.name}-${a.small}.webp ${a.small}w, ${A}${a.name}-${a.w}.webp ${a.w}w" sizes="${sizes}" width="${a.w}" height="${a.h}" alt="${esc(t.artAlt)}" loading="lazy" decoding="async" style="object-position:${a.pos}">`;
 }
 
@@ -94,16 +92,15 @@ function pipelineArt(t) {
   return `<svg class="pipeline-art" viewBox="0 0 600 168" role="img" aria-label="${esc(t.artAlt)}" focusable="false"><line class="pn-line" x1="60" y1="84" x2="540" y2="84"/><line class="pn-pulse" x1="60" y1="84" x2="540" y2="84" pathLength="100"/><g aria-hidden="true">${nodes}</g></svg>`;
 }
 
-/** The line above a project's name, on its card and in its sheet: what it is, its version if it has one, and its status. */
-const labels = (p, c) =>
-  `<div class="labels">
-            <p class="kicker">${c.projects.kinds[p.kind]}${p.version ? ` <span>v${p.version}</span>` : ''}</p>
-            <p class="status" data-status="${p.status}"><span class="dot" aria-hidden="true"></span>${c.projects.statuses[p.status]}</p>
-          </div>`;
-
 const projectVars = (p, t) => ({ ...derived, version: p.version ?? '', name: t.name });
 
 const repoUrl = (p) => `${site.orgUrl}/${p.repo}`;
+
+// The latest release, never a versioned file: the link can't go stale or 404 when a new build is out.
+const downloadUrl = (p) => `${site.orgUrl}/${p.releases}/releases/latest`;
+const downloadKey = (p, c, label, vars) => p.releases
+  ? `<a class="btn btn--metal btn--get" href="${downloadUrl(p)}" aria-label="${esc(fmt(c.a11y.download, vars))}">${icon('download', 'icon--sm')}<span>${label}</span></a>`
+  : '';
 
 function repoNote(p, c) {
   const L = c.projects;
@@ -113,28 +110,52 @@ function repoNote(p, c) {
   return `<span class="repo-note">${icon('lock', 'icon--sm')}<span>${L.privateRepo}</span></span>`;
 }
 
-function card(p, c) {
+const statusPill = (p, c, extra = '') =>
+  `<p class="status${extra}" data-status="${p.status}"><span class="dot" aria-hidden="true"></span>${c.projects.statuses[p.status]}</p>`;
+
+/** A project's icon in the store list: its own app icon, or a drawn one for the studio. Decorative: the name sits beside it. */
+function appIcon(p) {
+  if (!p.icon) {
+    return '<svg class="app__icon app__icon--drawn" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path d="M24 62 48 34l24 28" fill="none" stroke="#cbc3ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="62" r="9" fill="#cbc3ff"/><circle cx="48" cy="34" r="9" fill="#fbf8f0"/><circle cx="72" cy="62" r="9" fill="#cbc3ff"/></svg>';
+  }
+  return `<img class="app__icon${p.icon === 'photo' ? ' app__icon--photo' : ''}" src="${A}app-${p.id}-256.webp" width="256" height="256" alt="" loading="lazy" decoding="async">`;
+}
+
+/** One line of the store: icon, name and one sentence, the facts, then what you can do with it. */
+function appRow(p, c) {
   const t = c.projects.items[p.id];
   const vars = projectVars(p, t);
   const repoKey = p.public
     ? `<a class="btn btn--icon" href="${repoUrl(p)}" aria-label="${esc(`${t.name}: ${c.projects.viewRepo}`)}">${GITHUB_MARK}</a>`
     : '';
+  const facts = [p.version ? `v${p.version}` : '', p.platform].filter(Boolean);
   return `
-      <article class="card plate reveal" style="--accent:${p.accent}" data-project="${p.id}">
-        <div class="card__art">${projectArt(p, t, '(min-width: 821px) 580px, 92vw')}</div>
-        <div class="card__body">
-          ${labels(p, c)}
-          <h3 class="card__title">${esc(t.name)}</h3>
-          <p class="card__tag">${fmt(t.tagline, vars)}</p>
-          <div class="card__foot">
-            <ul class="stack" aria-label="${esc(c.projects.glance)}">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-            <div class="card__keys">
-              ${repoKey}
-              <button class="btn btn--icon card__more" type="button" data-open="dlg-${p.id}" aria-haspopup="dialog" aria-label="${esc(fmt(c.a11y.details, vars))}">${icon('arrow', 'icon--sm')}</button>
+          <li class="app" style="--accent:${p.accent}" data-project="${p.id}">
+            ${appIcon(p)}
+            <div class="app__main">
+              <h4 class="app__name">${esc(t.name)}</h4>
+              <p class="app__tag">${fmt(t.tagline, vars)}</p>
+              <p class="app__meta"><span class="app__kind">${c.projects.kinds[p.kind]}</span>${facts.map((f) => `<span>${esc(f)}</span>`).join('')}</p>
             </div>
-          </div>
-        </div>
-      </article>`;
+            <div class="app__keys">
+              ${downloadKey(p, c, c.projects.download, vars) || statusPill(p, c, ' status--slot')}
+              ${repoKey}
+              <button class="btn btn--soft app__more" type="button" data-open="dlg-${p.id}" aria-haspopup="dialog" aria-label="${esc(fmt(c.a11y.details, vars))}"><span>${c.projects.details}</span>${icon('arrow', 'icon--sm')}</button>
+            </div>
+          </li>`;
+}
+
+/** The store has two shelves: what you can download today, and the rest. A project moves up as soon as it has `releases`. */
+function shelf(id, copy, list, c) {
+  return `
+        <section class="shelf reveal" aria-labelledby="shelf-${id}">
+          <header class="shelf__head">
+            <h3 id="shelf-${id}">${copy.title}</h3>
+            <p>${copy.note}</p>
+          </header>
+          <ul class="shelf__list plate">${list.map((p) => appRow(p, c)).join('')}
+          </ul>
+        </section>`;
 }
 
 function specRows(p, c, t, vars) {
@@ -146,20 +167,85 @@ function specRows(p, c, t, vars) {
   return rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 }
 
+/** The strip under a project's name: version, status, platform and where the sources are. */
+function facts(p, c) {
+  const L = c.projects;
+  const rows = [
+    p.version ? [L.labels.version, `v${p.version}`] : null,
+    [L.labels.status, statusPill(p, c)],
+    p.platform ? [L.labels.platform, esc(p.platform)] : null,
+    [L.sourceLabel, repoNote(p, c)],
+  ].filter(Boolean);
+  return `<dl class="facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+}
+
+/** A screenshot that opens full size. */
+const zoomable = (c, { thumb, thumbW, full, fullW, w, h, label, sizes, alt = '' }) =>
+  `<button class="shot__open shot__frame" type="button" data-zoom="${full}" data-zoom-alt="${esc(label)}" data-zoom-w="${w}" data-zoom-h="${h}" aria-haspopup="dialog" aria-label="${esc(label)} (${c.projects.enlarge})">
+              <img src="${thumb}" srcset="${thumb} ${thumbW}w, ${full} ${fullW}w" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">
+            </button>`;
+
+const slide = (kind, w, h, body, extra = '') => `<figure class="shot shot--${kind}${extra}" style="--ar:${(w / h).toFixed(4)}">${body}</figure>`;
+
+/**
+ * The pictures of a sheet. With screenshots, a rail: each shot with its caption, and the project's artwork.
+ * Without, the artwork alone. A project whose only picture is its icon, already beside the name, has none.
+ * Thumbnails load lazily (a closed dialog is display:none, so nothing is fetched until it opens).
+ */
+function media(p, c, t) {
+  const a = p.art;
+  if (!a) return '';
+  if (!p.gallery?.length) {
+    return `<div class="sheet__art" style="--ar:${ratioNumber(a.ratio)}">${projectArt(p, t, '(min-width: 1000px) 920px, 92vw')}</div>`;
+  }
+  const L = c.projects;
+  const cover = a.kind === 'img'
+    ? slide('cover', a.w, a.h, zoomable(c, { thumb: `${A}${a.name}-${a.small}.webp`, thumbW: a.small, full: `${A}${a.name}-${a.w}.webp`, fullW: a.w, w: a.w, h: a.h, label: t.artAlt, sizes: '(min-width: 820px) 760px, 88vw' }))
+    : '';
+  const shots = p.gallery.map((g, i) => {
+    const caption = t.gallery[i];
+    if (g.kind === 'svg') {
+      return slide('svg', g.w, g.h, `<span class="shot__frame"><img src="${A}gallery/${g.name}.svg" width="${g.w}" height="${g.h}" alt="${esc(caption)}" loading="lazy" decoding="async"></span><figcaption>${caption}</figcaption>`, g.light ? ' shot--light' : '');
+    }
+    const shot = zoomable(c, { thumb: `${A}gallery/${g.name}-${g.thumb}.webp`, thumbW: g.thumb, full: `${A}gallery/${g.name}-${g.full}.webp`, fullW: g.full, w: g.w, h: g.h, label: caption, sizes: g.kind === 'wide' ? '(min-width: 820px) 520px, 88vw' : '280px' });
+    return slide(g.kind, g.w, g.h, `${shot}
+            <figcaption aria-hidden="true">${caption}</figcaption>`);
+  });
+  // artwork that is itself a screen opens the rail; a wide banner closes it, so a real picture comes first
+  const rail = a.w / a.h < 2 ? [cover, ...shots] : [...shots, cover];
+  const label = t.galleryLabel || L.screenshots;
+  const id = `dlg-${p.id}-media`;
+  const key = (step, name, extra) => `<button class="btn btn--icon media__key${extra}" type="button" data-slide="${step}" aria-label="${esc(name)}">${icon('arrow', 'icon--sm')}</button>`;
+  return `<section class="media" aria-labelledby="${id}">
+          <div class="media__head">
+            <h4 id="${id}" class="sheet__h">${label}</h4>
+            <div class="media__nav">${key(-1, c.a11y.previous, ' media__key--back')}${key(1, c.a11y.next, '')}</div>
+          </div>
+          <div class="media__track" role="group" aria-labelledby="${id}" tabindex="0">${rail.join('')}</div>
+        </section>`;
+}
+
 function dialog(p, c) {
   const t = c.projects.items[p.id];
   const L = c.projects;
   const vars = projectVars(p, t);
   return `
-    <dialog class="sheet" id="dlg-${p.id}" aria-labelledby="dlg-${p.id}-title" style="--accent:${p.accent};--ar:${ratioNumber(p.art.ratio)}">
+    <dialog class="sheet" id="dlg-${p.id}" aria-labelledby="dlg-${p.id}-title" style="--accent:${p.accent}">
       <div class="sheet__panel plate">
         <button class="sheet__close btn btn--icon" type="button" data-close aria-label="${c.a11y.close}">${icon('close')}</button>
         <div class="sheet__scroll">
-        <div class="sheet__art">${projectArt(p, t, '(min-width: 1000px) 980px, 96vw')}</div>
+        <header class="sheet__head">
+          ${appIcon(p)}
+          <div class="sheet__id">
+            <p class="kicker">${L.kinds[p.kind]}</p>
+            <h3 id="dlg-${p.id}-title" class="sheet__title">${esc(t.name)}</h3>
+            <p class="sheet__tag">${fmt(t.tagline, vars)}</p>
+          </div>${p.releases ? `
+          <p class="sheet__get">${downloadKey(p, c, L.download, vars)}</p>` : ''}
+        </header>
+        ${facts(p, c)}
+        ${media(p, c, t)}
         <div class="sheet__body">
-          ${labels(p, c)}
-          <h3 id="dlg-${p.id}-title" class="sheet__title">${esc(t.name)}</h3>
-          <p class="sheet__tag">${fmt(t.tagline, vars)}</p>
           <p class="sheet__summary">${fmt(t.summary, vars)}</p>
           <div class="sheet__cols">
             <section aria-labelledby="dlg-${p.id}-hl">
@@ -169,42 +255,12 @@ function dialog(p, c) {
             <aside aria-labelledby="dlg-${p.id}-gl">
               <h4 id="dlg-${p.id}-gl" class="sheet__h">${L.glance}</h4>
               <dl class="specs well">${specRows(p, c, t, vars)}</dl>
-              <p class="sheet__source"><span class="sheet__h sheet__h--inline">${L.sourceLabel}</span> ${repoNote(p, c)}</p>
             </aside>
           </div>
-          ${gallery(p, c, t)}
         </div>
         </div>
       </div>
     </dialog>`;
-}
-
-/** The project's README screenshots. Thumbnails load lazily (a closed dialog is display:none, so nothing is fetched until it opens). */
-function gallery(p, c, t) {
-  if (!p.gallery?.length) return '';
-  const L = c.projects;
-  const figures = p.gallery
-    .map((g, i) => {
-      const caption = t.gallery[i];
-      if (g.kind === 'svg') {
-        return `<figure class="shot shot--svg${g.light ? ' shot--light' : ''}"><span class="shot__frame"><img src="${A}gallery/${g.name}.svg" width="${g.w}" height="${g.h}" alt="${esc(caption)}" loading="lazy" decoding="async"></span><figcaption>${caption}</figcaption></figure>`;
-      }
-      const thumb = `${A}gallery/${g.name}-${g.thumb}.webp`;
-      const full = `${A}gallery/${g.name}-${g.full}.webp`;
-      const sizes = g.kind === 'wide' ? '(min-width: 820px) 460px, 92vw' : '(min-width: 820px) 220px, 46vw';
-      return `<figure class="shot shot--${g.kind}">
-            <button class="shot__open shot__frame" type="button" data-zoom="${full}" data-zoom-alt="${esc(caption)}" data-zoom-w="${g.w}" data-zoom-h="${g.h}" aria-haspopup="dialog" aria-label="${esc(caption)} (${L.enlarge})">
-              <img src="${thumb}" srcset="${thumb} ${g.thumb}w, ${full} ${g.full}w" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="" loading="lazy" decoding="async">
-            </button>
-            <figcaption aria-hidden="true">${caption}</figcaption>
-          </figure>`;
-    })
-    .join('');
-  const label = t.galleryLabel || L.screenshots;
-  return `<section class="sheet__gallery" aria-label="${esc(label)}">
-            <h4 class="sheet__h">${label}</h4>
-            <div class="gallery">${figures}</div>
-          </section>`;
 }
 
 /**
@@ -259,7 +315,8 @@ export function renderPage(c, hashes) {
     knowsLanguage: languages.map((l) => l.code),
   };
 
-  const cardsHtml = projects.map((p) => card(p, c)).join('');
+  const shelvesHtml = shelf('ready', c.projects.shelfReady, projects.filter((p) => p.releases), c)
+    + shelf('bench', c.projects.shelfBench, projects.filter((p) => !p.releases), c);
   const dialogsHtml = projects.map((p) => dialog(p, c)).join('');
 
   return `<!doctype html>
@@ -342,7 +399,7 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
         </ul>
         ${site.reposPrivate ? `<div class="notice" role="note"><span class="notice__seal">${icon('lock', 'icon--sm')}</span><p>${c.projects.notice}</p></div>` : ''}
       </header>
-      <div class="cards">${cardsHtml}
+      <div class="store">${shelvesHtml}
       </div>
     </div>
     ${dialogsHtml}
