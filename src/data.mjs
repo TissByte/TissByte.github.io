@@ -116,7 +116,8 @@ export const projects = [
     accent: '#4cc2ff',
     stack: ['Swift + Python', 'macOS 14+', 'Android'],
     platform: 'macOS 14+ · Android',
-    icon: 'photo',
+    icon: 'app',
+    art: { kind: 'img', name: 'mobimount-window', w: 1600, h: 1057, small: 900, pos: '50% 0%', ratio: '1600 / 1057' },
   },
   {
     id: 'studio',
