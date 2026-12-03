@@ -77,6 +77,9 @@ for (const [where, bg] of [['the page surface', onSurface], ['a plate (cards, sh
   check(`ink-2 on ${where}`, T.ink2, bg, 7);
   check(`champagne on ${where}`, T.champagne, bg, 7);
 }
+// dividing lines (--rule, champagne at .5): held to the 3:1 of meaningful graphics, on the page and on a plate
+check('separator line on the page surface (non-text, 3:1)', over([251, 233, 192], 0.5, onSurface), onSurface, 3);
+check('separator line on a plate (non-text, 3:1)', over([251, 233, 192], 0.5, onPlate), onPlate, 3);
 check('headline (large) on the page surface', hex('#fbf8f0'), onSurface, 4.5);
 check('headline italic (large) on the page surface', T.champagne, onSurface, 4.5);
 
@@ -93,7 +96,7 @@ check('ink on the ivory key', hex('#161412'), hex('#ddd7cb'), 7);
 check('text on the ink blue key', hex('#eef1f7'), hex('#1a2030'), 7);
 
 // the LED beside each status word is decoration (the word carries the meaning)
-for (const [name, rgb] of [['released', [112, 224, 166]], ['development', [246, 185, 78]], ['lab', [169, 157, 255]]]) {
+for (const [name, rgb] of [['released', [112, 224, 166]], ['development', [246, 185, 78]], ['lab', [169, 157, 255]], ['unpublished', [197, 205, 220]]]) {
   check(`status LED "${name}" against its well (non-text, 3:1)`, rgb, T.wellLight, 3);
 }
 

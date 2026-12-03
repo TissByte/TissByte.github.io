@@ -2,7 +2,7 @@
 // Prose lives in copy.mjs and reads these values through {placeholders},
 // so a version, a count or a link can never disagree between a card, a dialog, a stat and the meta tags.
 //
-// Versions were checked against release tags and changelogs on 2026-11-22 (tags win over READMEs).
+// Versions were checked against release tags and changelogs on 2026-11-22, and the three downloadable apps again on 2026-12-03 (tags win over READMEs).
 
 export const site = {
   url: 'https://tissbyte.github.io',
@@ -20,6 +20,8 @@ export const site = {
 
 // accent = the card's glow (never used for text, so contrast is unaffected).
 // The status badge does not use it: its colour belongs to the status (released, development, lab), not to the project.
+// releases: the public "<Product>-Releases" repository that only carries a project's builds. Every project that has one
+// gets the same "Download" key, on its card and in its sheet, pointing at the latest release there.
 // public:true shows a "View on GitHub" link to https://github.com/TissByte/<repo>; false shows a "Private repository" label instead.
 export const projects = [
   {
@@ -31,6 +33,8 @@ export const projects = [
     public: false,
     accent: '#ee8a3c',
     stack: ['Godot 4', 'GDScript', 'macOS'],
+    platform: 'macOS',
+    icon: 'photo', // cut from the project's own artwork
     code: ['GDScript'],
     art: { kind: 'img', name: 'castlebomb', w: 1920, h: 1080, small: 960, pos: '50% 0%', ratio: '16 / 9' },
   },
@@ -38,11 +42,14 @@ export const projects = [
     id: 'supervisor',
     kind: 'app',
     status: 'released',
-    version: '0.2.2',
+    version: '0.3.0',
     repo: 'claude-ai-supervisor',
     public: false,
+    releases: 'Claude-AI-Supervisor-Releases',
     accent: '#6fb0f2',
     stack: ['Swift + Python', 'macOS 14+', 'Menu bar + CLI'], // the app's own About window credits Swift, SwiftUI and Python
+    platform: 'macOS 14+',
+    icon: 'app',
     code: ['Python', 'Swift'],
     art: { kind: 'img', name: 'supervisor-cockpit', w: 1400, h: 984, small: 760, pos: '0% 0%', ratio: '3 / 2' },
     // the screenshots from the project's README (wide = windows, tall = the menu-bar panel); captions live in copy.mjs
@@ -61,18 +68,21 @@ export const projects = [
     id: 'cleaning',
     kind: 'app',
     status: 'released',
-    version: '0.1.0',
+    version: '0.3.2',
     repo: 'TissByte-MacOs-Cleaning',
     public: false,
+    releases: 'TissByte-Cleaning-Releases',
     accent: '#5ad1c4',
     stack: ['Swift', 'macOS 14+', 'App + CLI'],
+    platform: 'macOS 14+',
+    icon: 'app',
     code: ['Swift'],
     art: { kind: 'img', name: 'cleaning-banner', w: 1280, h: 426, small: 760, pos: '50% 50%', ratio: '3 / 1' },
     // the screenshots from the project's README (all on its demo data); captions live in the copy files
     gallery: [
       { name: 'cln-smartscan', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1041 },
-      { name: 'cln-panel', kind: 'tall', thumb: 480, full: 928, w: 928, h: 1344 },
-      { name: 'cln-about', kind: 'tall', thumb: 480, full: 960, w: 960, h: 1316 },
+      { name: 'cln-panel', kind: 'tall', thumb: 480, full: 928, w: 928, h: 1150 },
+      { name: 'cln-uninstaller', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1041 },
       { name: 'cln-why', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1041 },
       { name: 'cln-tiers', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1041 },
       { name: 'cln-safetynet', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1041 },
@@ -88,8 +98,11 @@ export const projects = [
     version: '0.6.1',
     repo: 'MacOS-Dock',
     public: false,
+    releases: 'MacOS-Dock-Releases',
     accent: '#e0b25e',
     stack: ['Swift 6', 'macOS 13+', 'Liquid Glass'],
+    platform: 'macOS 13+',
+    icon: 'app',
     code: ['Swift'],
     interfaceLanguages: 7,
     art: { kind: 'img', name: 'dock-banner', w: 1400, h: 467, small: 760, pos: '50% 50%', ratio: '3 / 1' },
@@ -102,15 +115,15 @@ export const projects = [
   {
     id: 'mobimount',
     kind: 'utility',
-    status: 'development',
-    version: null,
+    status: 'unpublished', // tagged, but with no public download and private sources: visitors cannot get it
+    version: '2.0.0',
     repo: 'MobiMount',
     public: false,
     accent: '#4cc2ff',
-    stack: ['Shell', 'macOS', 'Android'],
-    code: ['Shell'],
-    art: { kind: 'icon', name: 'mobimount', w: 400, h: 400, ratio: '2 / 1' },
-    gallery: [{ name: 'mobimount-flow', kind: 'svg', w: 960, h: 400 }], // an illustration: the project has no screenshots
+    stack: ['Swift + Python', 'macOS 14+', 'Android'],
+    platform: 'macOS 14+ · Android',
+    icon: 'photo',
+    code: ['Swift', 'Python'],
   },
   {
     id: 'studio',
@@ -132,6 +145,7 @@ export const derived = (() => {
   const dock = projects.find((p) => p.id === 'dock');
   return {
     projects: projects.length,
+    downloads: projects.filter((p) => p.releases).length,
     languages: languages.length,
     languageList: languages.join(', '),
     dockLanguages: dock.interfaceLanguages,

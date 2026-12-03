@@ -1,5 +1,5 @@
 // English copy. Values are trusted HTML written here: only <abbr>, <code>, <em>, <strong>, &amp; are used.
-// Placeholders: {projects} {languages} {languageList} {dockLanguages} {year} {version} {name}
+// Placeholders: {projects} {downloads} {languages} {languageList} {dockLanguages} {year} {version} {name}
 // Facts (versions, counts, platforms) come from data.mjs; never retype them here.
 //
 // Voice: plain, a little dry, first person plural. Say the specific thing. Skip the slogans.
@@ -19,7 +19,10 @@ export default {
     mainNav: 'Main navigation',
     close: 'Close',
     language: 'Language',
-    details: 'More about {name}',
+    details: 'Details: {name}',
+    previous: 'Previous picture',
+    next: 'Next picture',
+    download: 'Download {name} for macOS',
   },
 
   nav: { home: 'Home', projects: 'Projects', principles: 'Principles' },
@@ -35,25 +38,31 @@ export default {
 
   projects: {
     eyebrow: 'Projects',
-    title: 'What’s on the bench.',
-    intro: 'Three apps, a game, a small utility and an experiment. All of it starts from the Mac.',
+    title: 'What we make.',
+    intro: 'Mac apps you can download today, and the projects we haven’t published yet. All of it starts from the Mac.',
     figures: [
-      { value: '{projects}', label: 'projects on the bench' },
+      { value: '{projects}', label: 'projects in all' },
+      { value: '{downloads}', label: 'apps ready to download' },
       { value: '{languages}', label: 'programming languages: {languageList}' },
     ],
-    notice: 'Our repositories are private for now. We can provide access for debugging purposes: contact us.',
+    notice: 'The downloads are public; the source code is private for now. If you need to see it to track down a bug, contact us.',
     highlights: 'Highlights',
     glance: 'At a glance',
     sourceLabel: 'Source',
     privateRepo: 'Private repository',
+    download: 'Download',
+    details: 'Details',
+    shelfReady: { title: 'Ready to download', note: 'Signed ad hoc, not notarized: each download page shows how to open them.' },
+    shelfBench: { title: 'Still on the bench', note: 'No public download yet. Ask us if one of them interests you.' },
     viewRepo: 'View on GitHub',
     kinds: { game: 'Game', app: 'macOS app', utility: 'Utility', lab: 'Experiment' },
     statuses: {
       development: 'In development',
       released: 'Released',
       lab: 'In the lab',
+      unpublished: 'Not published',
     },
-    labels: { version: 'Version', status: 'Status' },
+    labels: { version: 'Version', status: 'Status', platform: 'Platform' },
     screenshots: 'Screenshots',
     enlarge: 'enlarge',
     items: {
@@ -101,14 +110,14 @@ export default {
           ['Split the week', 'Give each project a share of the quota with a draggable bar, and spot the ones that will run dry before the reset.'],
           ['Steer', 'Change a project’s model, sub-agent model, effort or permissions in one click. Or let the autopilot go easy on a project that’s running short.'],
           ['Advice you can act on', 'Slow down. Run <code>/compact</code> on a bloated context. Wake up a sleeping session.'],
-          ['It costs nothing to run', 'It reads files on your Mac. No network connection, no model calls, so it uses no tokens at all. Uninstalling removes everything.'],
-          ['A word on signing', 'The app is signed ad hoc, not notarized, so macOS asks you to confirm the first launch. The README walks you through it.'],
+          ['It costs nothing to run', 'It reads files on your Mac, opens no network connection and calls no model, so it uses no tokens of its own. The optional instruction inbox, off by default, can start a turn that does. Uninstalling removes everything.'],
+          ['A word on signing', 'The app is signed ad hoc, not notarized, so macOS asks you to confirm the first launch. The download page walks you through it.'],
         ],
         specs: [
-          ['Requires', 'macOS 14 or later, Claude Code, python3 3.9+'],
+          ['Requires', 'Apple silicon, macOS 14 or later, Claude Code, python3 3.9+'],
           ['Dependencies', 'None'],
           ['Languages', 'English and French'],
-          ['Install', 'The app (DMG), a build from source, or just the command line'],
+          ['Install', 'Download the DMG and drag the app onto Applications'],
         ],
       },
       dock: {
@@ -128,13 +137,14 @@ export default {
           ['Behaves like the real thing', 'Magnification, bouncing icons, stacks, the Trash, auto-hide and recent apps.'],
           ['Optional extras', 'Keep maximized windows clear of the bar, give minimized windows a tile, show notification badges. They need the Accessibility permission, and granting it is up to you.'],
           ['{dockLanguages} languages', 'English, French, German, Spanish, Italian, Japanese and Simplified Chinese.'],
-          ['Leaves nothing behind', 'It only writes its own preferences and crash reports, and <code>make uninstall</code> removes all of it.'],
+          ['Writes very little', 'Only its own preferences and crash reports.'],
         ],
         specs: [
           ['Requires', 'macOS 13 or later, Apple silicon or Intel, at least two displays'],
           ['Tested on', 'macOS 26'],
           ['Built with', 'Swift 6 and the Command Line Tools, no Xcode'],
-          ['Install', 'Build from source, download a release, or use Homebrew'],
+          ['First launch', 'Signed ad hoc, not notarized: allow it in System Settings, Privacy &amp; Security, Open Anyway'],
+          ['Install', 'Download the zip, unzip it and move the app to Applications'],
         ],
       },
       cleaning: {
@@ -143,52 +153,51 @@ export default {
         summary:
           'TissByte Cleaning finds what your Mac no longer needs, tells you how sure it is and why, and only removes what it can put back. It’s a macOS app, with a command-line twin called <code>tbclean</code>, built on one idea: a cleaner is only worth trusting if it can say “I’m sure” and “I’m not sure” and mean both. It started from a real clean-up, a developer’s Mac at 92% full, 80 GB of it profiler traces in a temporary folder that no cleaner shows.',
         artAlt:
-          'TissByte Cleaning: a navy app icon with a chrome ring half swept clean by a brush, beside the chrome name and the four confidence tiers: Sure, Probably, Not sure and Protected.',
+          'TissByte Cleaning: a navy app icon showing a disk filled to scale with two sparkles, beside the chrome name and the four confidence tiers: Sure, Probably, Not sure and Protected.',
         galleryLabel: 'Screenshots (demo data)',
         gallery: [
-          'Smart Scan: a ring, the four tiers and the list of what is sure to remove.',
-          'The menu-bar panel: free space, the disk-full forecast and a one-click quick scan.',
-          'The About window.',
+          'Smart Scan: what is sure to go, the four tiers and the disk shown to scale.',
+          'The menu-bar panel: free space, the disk-full forecast, the Safety Net and storage health.',
+          'The uninstaller: an app and everything it left in your Library, each path with how it was matched.',
           'The Why inspector: the reasoning behind a confidence, and a serious doubt you can answer with Yes or No.',
-          'Not sure: each finding with its doubts. Nothing is ticked for you, and what the engine doesn’t know, it doesn’t propose.',
+          'Not sure: each finding with its doubt. Nothing here is ticked for you.',
           'The Safety Net: what is held, the expiry countdown, restore one item or a whole run.',
-          'Space Lens: a treemap of where the disk went.',
-          'Developer: projects, build folders and their git state.',
-          'Statistics: six tiles, free space over time with its forecast, and a marker at each clean.',
+          'Space Lens: where the disk went, as blocks or bubbles.',
+          'Developer: projects, the work trees left by AI agents, and what the Guardian protects.',
+          'Statistics: free space over time with its forecast, storage health and a marker at each clean.',
         ],
         highlights: [
           ['Four tiers', 'Every finding lands in Sure, Probably, Not sure or Protected. Only “Sure” is ticked for the one-click clean, and what the engine can’t identify is never offered for removal.'],
           ['It shows its reasoning', 'Each finding comes with the evidence behind its confidence (“its tool rebuilds it”, “not opened for 94 days”, “a script elsewhere mentions it”) and its named doubts. When a yes or a no can settle one, it asks, remembers and re-assesses on the spot.'],
           ['Safe by construction', 'Nine gates, called the Guardian, decide when a finding is built and again, from scratch, at the instant of removal. Anything that isn’t strictly regenerable goes to the Safety Net: restorable for 30 days, with a one-click Undo.'],
           ['Smart about developers', 'Build folders found by project marker, git-aware (uncommitted work protects a folder), stale worktrees, Xcode, package caches, Docker and every local AI model, with who still references it.'],
-          ['Where did the disk go?', 'A treemap of the whole disk, and real statistics: free space over time with a disk-full forecast, a health score, what’s growing and a 52-week activity heatmap.'],
-          ['Private', 'It reads files on your Mac and opens no network connection. No account, no analytics, and uninstalling removes everything it wrote.'],
+          ['Where did the disk go?', 'The whole volume shown to scale, Space Lens in blocks or bubbles, and real statistics: free space over time with a disk-full forecast, storage health and what’s growing.'],
+          ['An uninstaller that shows its work', 'An app and everything it left in your Library, each path with how it was matched. What looks like your data is never ticked for you.'],
+          ['Private', 'It reads files on your Mac and sends nothing about them. No account, no analytics; it goes online only when you ask it to look for an update, and uninstalling removes everything it wrote.'],
         ],
         specs: [
           ['Requires', 'macOS 14 or later (the Liquid Glass look needs macOS 26, older systems get a blur)'],
           ['Built with', 'Swift and the Command Line Tools, no Xcode and no dependencies'],
           ['First launch', 'Signed ad hoc, not notarized: right-click the app, then Open'],
-          ['Install', 'The app (DMG), a build from source, or the command line alone'],
+          ['Install', 'Download the DMG and drag the app onto Applications'],
         ],
       },
       mobimount: {
         name: 'MobiMount',
-        tagline: 'Use an Android phone on your Mac like a USB stick, which macOS doesn’t offer. No kernel extension, no admin password.',
+        tagline: 'Your Android phone’s files in a window and in the Finder. No kernel extension, no admin password, no developer option.',
         summary:
-          'Plug a USB stick into a Mac and it just shows up. Plug in an Android phone and nothing happens: macOS doesn’t offer that experience. Phones share files over MTP (a file-transfer protocol) rather than as a plain disk, and mounting one in Finder normally takes a FUSE kernel extension, which is a real security trade-off. MobiMount skips that. It installs OpenMTP, an open-source app that speaks MTP in plain user space, so the phone’s storage opens next to your Mac’s folders and you drag files across, much like a USB stick.',
-        artAlt: 'The MobiMount icon: a blue phone connected by a cable to a blue folder with a drive symbol.',
-        galleryLabel: 'Illustration',
-        gallery: ['How it works: the phone talks MTP to OpenMTP, which lists the phone and your Mac side by side. Drag a file from one pane to the other.'],
+          'macOS has no native Android support: plug a phone in and nothing happens. MobiMount bridges two things that are already there, Apple’s camera framework, which can speak MTP (Android’s file-transfer protocol) to a plugged phone, and the WebDAV client built into macOS. A small menu-bar app and a local server translate between them, so the phone opens in its own window and shows up in the Finder.',
         highlights: [
-          ['One command in, one out', '<code>install.sh</code> installs OpenMTP. <code>uninstall.sh</code> removes it along with its saved preferences.'],
-          ['No admin password', 'OpenMTP is a regular signed app installed with Homebrew. Nothing needs <code>sudo</code>.'],
-          ['You stay in charge', 'Nothing is written to the phone unless you do it.'],
-          ['Plug in and drag', 'Choose “File transfer” on the phone, then drag. The README has a short troubleshooting table for the usual suspects: charge-only cables, locked phones, empty folders.'],
+          ['Plug in and browse', 'The phone’s files open as a grid or a list, with thumbnails. Photos preview over the whole window and videos play straight from the phone.'],
+          ['Drag both ways', 'Between the Mac and the phone, and from folder to folder on the phone. Nothing is ever replaced: a name already taken gets a number, or the move is refused.'],
+          ['Cleaning, with a way back', 'Thumbnails, leftovers, old installers, sent media and duplicates. What can’t be made again is first copied to a safety net on the Mac.'],
+          ['Nothing to switch on', 'No kernel extension, no admin password and no developer option on the phone.'],
         ],
         specs: [
-          ['Requires', 'macOS and Homebrew, plus a USB-C data cable'],
-          ['Built with', 'Shell, around OpenMTP (third-party, open source)'],
-          ['Note', 'A personal project, provided as is'],
+          ['Requires', 'macOS 14 or later, Apple’s Command Line Tools and a USB data cable'],
+          ['Tested on', 'macOS 27 with a Samsung Galaxy S24+'],
+          ['Install', 'There is no public download yet: it is built from its sources, which are private'],
+          ['Limits', 'One phone at a time, and only its first storage'],
         ],
       },
       studio: {
@@ -231,8 +240,8 @@ export default {
       {
         icon: 'lock',
         title: 'Nothing leaves your Mac',
-        text: 'Our apps open no network connection. Every change is announced before it is made, and uninstalling leaves nothing behind.',
-        more: 'No account and no analytics. In TissByte Cleaning, whatever can’t simply be rebuilt waits 30 days in a Safety Net, one click from coming back.',
+        text: 'Our apps send nothing about you or your files. Every change is announced before it is made, and uninstalling leaves nothing behind.',
+        more: 'No account and no analytics. TissByte Cleaning goes online only when you ask it to look for an update, and in it whatever can’t simply be rebuilt waits 30 days in a Safety Net, one click from coming back.',
       },
       {
         icon: 'chip',
