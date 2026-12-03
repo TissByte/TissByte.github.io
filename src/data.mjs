@@ -89,7 +89,7 @@ export const projects = [
     id: 'dock',
     kind: 'app',
     status: 'released',
-    version: '0.6.1',
+    version: '0.6.2',
     repo: 'MacOS-Dock',
     public: false,
     releases: 'MacOS-Dock-Releases',
