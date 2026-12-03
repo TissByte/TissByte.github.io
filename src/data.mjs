@@ -108,10 +108,11 @@ export const projects = [
   {
     id: 'mobimount',
     kind: 'utility',
-    status: 'unpublished', // tagged, but with no public download and private sources: visitors cannot get it
-    version: '2.0.0',
+    status: 'released',
+    version: '2.1.0',
     repo: 'MobiMount',
     public: false,
+    releases: 'MobiMount-Releases',
     accent: '#4cc2ff',
     stack: ['Swift + Python', 'macOS 14+', 'Android'],
     platform: 'macOS 14+ · Android',
