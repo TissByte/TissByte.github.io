@@ -102,13 +102,8 @@ const downloadKey = (p, c, label, vars) => p.releases
   ? `<a class="btn btn--metal btn--get" href="${downloadUrl(p)}" aria-label="${esc(fmt(c.a11y.download, vars))}">${icon('download', 'icon--sm')}<span>${label}</span></a>`
   : '';
 
-function repoNote(p, c) {
-  const L = c.projects;
-  if (p.public) {
-    return `<a class="repo-note repo-note--link" href="${repoUrl(p)}">${GITHUB_MARK}<span>${L.viewRepo}</span></a>`;
-  }
-  return `<span class="repo-note">${icon('lock', 'icon--sm')}<span>${L.privateRepo}</span></span>`;
-}
+const repoLink = (p, c) =>
+  `<a class="repo-note repo-note--link" href="${repoUrl(p)}">${GITHUB_MARK}<span>${c.projects.viewRepo}</span></a>`;
 
 const statusPill = (p, c, extra = '') =>
   `<p class="status${extra}" data-status="${p.status}"><span class="dot" aria-hidden="true"></span>${c.projects.statuses[p.status]}</p>`;
@@ -167,14 +162,14 @@ function specRows(p, c, t, vars) {
   return rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 }
 
-/** The strip under a project's name: version, status, platform and where the sources are. */
+/** The strip under a project's name: version, status, platform and, once public, the sources. */
 function facts(p, c) {
   const L = c.projects;
   const rows = [
     p.version ? [L.labels.version, `v${p.version}`] : null,
     [L.labels.status, statusPill(p, c)],
     p.platform ? [L.labels.platform, esc(p.platform)] : null,
-    [L.sourceLabel, repoNote(p, c)],
+    p.public ? [L.sourceLabel, repoLink(p, c)] : null,
   ].filter(Boolean);
   return `<dl class="facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 }

@@ -41,7 +41,6 @@ export default {
     highlights: 'Highlights',
     glance: 'At a glance',
     sourceLabel: 'Source',
-    privateRepo: 'Private repository',
     download: 'Download',
     details: 'Details',
     shelfReady: { title: 'Ready to download', note: 'Signed ad hoc, not notarized: each download page shows how to open them.' },
