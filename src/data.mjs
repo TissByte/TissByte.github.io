@@ -19,7 +19,7 @@ export const site = {
 // The status badge does not use it: its colour belongs to the status (released, development, lab), not to the project.
 // releases: the public "<Product>-Releases" repository that only carries a project's builds. Every project that has one
 // gets the same "Download" key, on its card and in its sheet, pointing at the latest release there.
-// public:true shows a "View on GitHub" link to https://github.com/TissByte/<repo>; false shows a "Private repository" label instead.
+// public:true shows a "View on GitHub" link to https://github.com/TissByte/<repo>; false shows nothing about the sources.
 export const projects = [
   {
     id: 'castlebomb',

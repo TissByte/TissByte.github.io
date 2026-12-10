@@ -42,9 +42,9 @@ Anything shown in several places (the Dock's number of languages, every version)
 ## Updating the content
 
 - **A new release** (say Claude AI Supervisor 0.4.0): change `version` in `src/data.mjs`. The row, the sheet and the specs follow.
-- **The source repositories are private for now**: each sheet says "Private repository". Once one opens, set `public: true` on its project in `src/data.mjs` (its row gains a GitHub button, and the label becomes a "View on GitHub" link).
+- **The source repositories are private for now**: the site does not mention them. Once one opens, set `public: true` on its project in `src/data.mjs` (its row gains a GitHub button, and its sheet a "View on GitHub" link).
 - **A download**: every downloadable app has a public `<Product>-Releases` repository that only carries its builds (README with the install steps, one release per version). Set `releases` on the project in `data.mjs` to its name. The project moves to the "Ready to download" shelf, a "Download" key appears on its row and in its sheet and points at that repository's latest release; bump `version` when you publish a new one. A project without `releases` stays on the bench shelf with its status, which must not read as available: use `unpublished` for a finished version nobody can get yet.
-- **A repository goes private again**: set `public: false` on its project in `src/data.mjs`. Its GitHub links give way to a "Private repository" label in the sheet.
+- **A repository goes private again**: set `public: false` on its project in `src/data.mjs`. Its GitHub links disappear.
 - **A new project**: add it to `projects` in `data.mjs`, add its image(s) to `src/assets/`, and add its entry under `projects.items` in **both** `copy.en.mjs` and `copy.fr.mjs`.
 - **Wording**: edit `copy.en.mjs` and `copy.fr.mjs`. Keep the voice plain and specific, and skip the slogans. In the French file, write ordinary spaces before `: ; ! ? %` and around `« »`: the build turns them into non-breaking spaces.
 - **A new language**: add it to `src/langs.mjs`, write `src/copy.<code>.mjs` with the same structure as the English file, and build. The switch, the `hreflang` links and the sitemap follow.

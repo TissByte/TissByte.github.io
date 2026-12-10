@@ -43,7 +43,6 @@ export default {
     highlights: 'Points forts',
     glance: 'En bref',
     sourceLabel: 'Source',
-    privateRepo: 'Dépôt privé',
     download: 'Télécharger',
     details: 'Détails',
     shelfReady: { title: 'Prêtes à télécharger', note: 'Signées ad hoc, pas notarisées : chaque page de téléchargement explique comment les ouvrir.' },
