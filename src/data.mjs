@@ -38,7 +38,7 @@ export const projects = [
     id: 'supervisor',
     kind: 'app',
     status: 'released',
-    version: '0.4.0',
+    version: '0.4.1',
     repo: 'claude-ai-supervisor',
     public: false,
     releases: 'Claude-AI-Supervisor-Releases',
