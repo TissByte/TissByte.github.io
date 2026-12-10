@@ -179,9 +179,9 @@ export default {
         summary:
           'macOS has no native Android support: plug a phone in and nothing happens. MobiMount bridges two things that are already there, Apple’s camera framework, which can speak MTP (Android’s file-transfer protocol) to a plugged phone, and the WebDAV client built into macOS. A small menu-bar app and a local server translate between them, so the phone opens in its own window and shows up in the Finder.',
         highlights: [
-          ['Plug in and browse', 'The phone’s files open as a grid or a list, with thumbnails. Photos preview over the whole window and videos play straight from the phone.'],
+          ['Plug in and browse', 'The phone’s files open as a grid, a list or columns as in the Finder, with thumbnails. Photos preview over the whole window and videos play straight from the phone.'],
           ['Drag both ways', 'Between the Mac and the phone, and from folder to folder on the phone. Nothing is ever replaced: a name already taken gets a number, or the move is refused.'],
-          ['Cleaning, with a way back', 'Thumbnails, leftovers, old installers, sent media and duplicates. What can’t be made again is first copied to a safety net on the Mac.'],
+          ['Cleaning, with a way back', 'Thumbnails, Android’s and Samsung’s trash, old installers, WhatsApp media and duplicates. What can’t be made again is first copied to a safety net on the Mac.'],
           ['Nothing to switch on', 'No kernel extension, no admin password and no developer option on the phone.'],
         ],
         artAlt: 'MobiMount’s window: the camera folder of a phone as a grid of photos, all invented files, beside a sidebar of places, cleaning and the safety net.',

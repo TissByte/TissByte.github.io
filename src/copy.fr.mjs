@@ -181,9 +181,9 @@ export default {
         summary:
           'macOS ne gère pas Android : branchez un téléphone et rien ne se passe. MobiMount relie deux choses déjà présentes, le cadre logiciel d’Apple pour les appareils photo, capable de parler MTP (le protocole de transfert de fichiers d’Android) à un téléphone branché, et le client WebDAV intégré à macOS. Une petite app de barre des menus et un serveur local font la traduction : le téléphone s’ouvre dans sa propre fenêtre et apparaît dans le Finder.',
         highlights: [
-          ['Brancher et parcourir', 'Les fichiers du téléphone s’affichent en grille ou en liste, avec des vignettes. Les photos s’ouvrent sur toute la fenêtre et les vidéos se lisent directement depuis le téléphone.'],
+          ['Brancher et parcourir', 'Les fichiers du téléphone s’affichent en grille, en liste ou en colonnes comme dans le Finder, avec des vignettes. Les photos s’ouvrent sur toute la fenêtre et les vidéos se lisent directement depuis le téléphone.'],
           ['Glisser dans les deux sens', 'Entre le Mac et le téléphone, et d’un dossier à l’autre sur le téléphone. Rien n’est jamais remplacé : un nom déjà pris reçoit un numéro, ou le déplacement est refusé.'],
-          ['Un nettoyage réversible', 'Vignettes, restes, anciens installateurs, médias envoyés et doublons. Ce qui ne peut pas être refait est d’abord copié dans un filet de sécurité sur le Mac.'],
+          ['Un nettoyage réversible', 'Vignettes, corbeilles d’Android et de Samsung, anciens installateurs, médias WhatsApp et doublons. Ce qui ne peut pas être refait est d’abord copié dans un filet de sécurité sur le Mac.'],
           ['Rien à activer', 'Pas d’extension du noyau, pas de mot de passe administrateur, pas d’option développeur sur le téléphone.'],
         ],
         artAlt: 'La fenêtre de MobiMount : le dossier de l’appareil photo d’un téléphone en grille, avec des fichiers inventés, à côté d’une barre latérale (emplacements, nettoyage, filet de sécurité).',
