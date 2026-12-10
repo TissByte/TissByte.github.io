@@ -109,7 +109,7 @@ export const projects = [
     id: 'mobimount',
     kind: 'utility',
     status: 'released',
-    version: '2.1.0',
+    version: '2.2.0',
     repo: 'MobiMount',
     public: false,
     releases: 'MobiMount-Releases',
