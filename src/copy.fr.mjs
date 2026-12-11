@@ -100,6 +100,7 @@ export default {
         ],
         highlights: [
           ['Tout voir', 'La semaine et la session de 5 heures, telles que les montre <code>/usage</code>, avec un compte à rebours en direct. Chaque session et chaque sous-agent aussi : sa tâche, son modèle, ses tokens, sa vitesse et le remplissage de son contexte.'],
+          ['Un tableau de bord à votre façon', 'Déplacez, redimensionnez et colorez les widgets, retirez ceux dont vous n’avez pas besoin ou créez les vôtres. Le panneau de la barre des menus se personnalise aussi.'],
           ['Répartir la semaine', 'Donnez à chaque projet une part du quota avec une barre à faire glisser, et repérez ceux qui seront à sec avant la réinitialisation.'],
           ['Piloter', 'Changez le modèle, le modèle des sous-agents, l’effort ou les permissions d’un projet en un clic. Ou laissez le pilote automatique ménager un projet dont le quota s’épuise.'],
           ['Des conseils concrets', 'Ralentir. Lancer <code>/compact</code> sur un contexte surchargé. Réveiller une session endormie.'],

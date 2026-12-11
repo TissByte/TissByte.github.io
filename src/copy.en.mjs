@@ -98,6 +98,7 @@ export default {
         ],
         highlights: [
           ['See it all', 'The week and the 5-hour session, as <code>/usage</code> shows them, with a live countdown. Every session and sub-agent too: its task, model, tokens, speed and how full its context is.'],
+          ['A dashboard your way', 'Move, resize and colour the widgets, drop the ones you do not need, or build your own. The menu-bar panel can be tailored too.'],
           ['Split the week', 'Give each project a share of the quota with a draggable bar, and spot the ones that will run dry before the reset.'],
           ['Steer', 'Change a project’s model, sub-agent model, effort or permissions in one click. Or let the autopilot go easy on a project that’s running short.'],
           ['Advice you can act on', 'Slow down. Run <code>/compact</code> on a bloated context. Wake up a sleeping session.'],
