@@ -85,11 +85,13 @@ export default {
         summary:
           'Claude AI Supervisor keeps an eye on every Claude Code project running on your Mac. It shows how much of your weekly quota each one is using, which agents are busy right now and when the quota resets, and it lets you change settings project by project. It’s a menu-bar app, the cockpit, sitting on top of a small command-line tool called <code>sup</code>.',
         artAlt:
-          'The cockpit window: the weekly usage curve, the list of what Claude is doing right now, and the project controls, on a glass window over a purple wallpaper.',
+          'The cockpit window: the plan limits, the use of each model, the session and the week, then the weekly curve, over a purple wallpaper.',
         gallery: [
+          'Editing the dashboard: move, resize, colour or remove each widget.',
+          'Building a widget: shape, measure, grouping and period, with a preview on your figures.',
           'First launch: an assumed weekly window, clearly flagged as assumed, and a getting-started card.',
-          'The lower half of the cockpit: projects with their controls inline, and models with bulk actions.',
-          'The statistics tab.',
+          'Further down the dashboard: projects with their controls inline, and their follow-up.',
+          'Statistics: the split by model and by project, what weighs on your limit, and the sessions running now.',
           'One project’s AI settings, with the autopilot profiles.',
           'The menu-bar panel, Projects tab.',
           'The Running tab.',
