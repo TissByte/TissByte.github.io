@@ -46,17 +46,19 @@ export const projects = [
     stack: ['Swift + Python', 'macOS 14+', 'Menu bar + CLI'], // the app's own About window credits Swift, SwiftUI and Python
     platform: 'macOS 14+',
     icon: 'app',
-    art: { kind: 'img', name: 'supervisor-cockpit', w: 1400, h: 984, small: 760, pos: '0% 0%', ratio: '3 / 2' },
+    art: { kind: 'img', name: 'supervisor-cockpit', w: 1400, h: 985, small: 760, pos: '0% 0%', ratio: '3 / 2' },
     // the screenshots from the project's README (wide = windows, tall = the menu-bar panel); captions live in copy.mjs
     gallery: [
-      { name: 'sup-first-launch', kind: 'wide', thumb: 900, full: 1800, w: 1800, h: 1265 },
-      { name: 'sup-cockpit-lower', kind: 'wide', thumb: 900, full: 1800, w: 1800, h: 1265 },
-      { name: 'sup-stats', kind: 'wide', thumb: 900, full: 1800, w: 1800, h: 1265 },
-      { name: 'sup-tuning', kind: 'wide', thumb: 900, full: 1800, w: 1800, h: 1265 },
+      { name: 'sup-edit', kind: 'wide', thumb: 900, full: 1800, w: 1800, h: 1266 },
+      { name: 'sup-builder', kind: 'wide', thumb: 900, full: 1800, w: 1800, h: 1266 },
+      { name: 'sup-first-launch', kind: 'wide', thumb: 900, full: 1800, w: 1800, h: 1266 },
+      { name: 'sup-cockpit-lower', kind: 'wide', thumb: 900, full: 1800, w: 1800, h: 1266 },
+      { name: 'sup-stats', kind: 'wide', thumb: 900, full: 1800, w: 1800, h: 1266 },
+      { name: 'sup-tuning', kind: 'wide', thumb: 900, full: 1800, w: 1800, h: 1266 },
       { name: 'sup-panel0', kind: 'tall', thumb: 480, full: 952, w: 952, h: 1392 },
       { name: 'sup-panel1', kind: 'tall', thumb: 480, full: 952, w: 952, h: 1392 },
       { name: 'sup-panel2', kind: 'tall', thumb: 480, full: 952, w: 952, h: 1392 },
-      { name: 'sup-about', kind: 'tall', thumb: 480, full: 960, w: 960, h: 1274 },
+      { name: 'sup-about', kind: 'tall', thumb: 480, full: 960, w: 960, h: 1422 },
     ],
   },
   {
