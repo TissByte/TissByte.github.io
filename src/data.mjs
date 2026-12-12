@@ -77,10 +77,10 @@ export const projects = [
     // the screenshots from the project's README (all on its demo data); captions live in the copy files
     gallery: [
       { name: 'cln-smartscan', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1041 },
-      { name: 'cln-panel', kind: 'tall', thumb: 480, full: 928, w: 928, h: 1150 },
+      { name: 'cln-panel', kind: 'tall', thumb: 480, full: 928, w: 928, h: 1154 },
       { name: 'cln-uninstaller', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1041 },
       { name: 'cln-why', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1041 },
-      { name: 'cln-tiers', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1041 },
+      { name: 'cln-columns', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1041 },
       { name: 'cln-safetynet', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1041 },
       { name: 'cln-spacelens', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1041 },
       { name: 'cln-developer', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1041 },

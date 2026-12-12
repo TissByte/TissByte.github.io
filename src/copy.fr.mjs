@@ -156,7 +156,7 @@ export default {
           'Le panneau de la barre des menus : l’espace libre, la prévision de disque plein, le Safety Net et la santé du stockage.',
           'Le désinstallateur : une app et tout ce qu’elle a laissé dans votre Bibliothèque, chaque chemin avec la façon dont il a été rattaché.',
           'L’inspecteur « Pourquoi » : le raisonnement derrière une confiance, et un doute sérieux auquel vous répondez par oui ou par non.',
-          'Pas sûr : chaque résultat avec son doute. Rien n’est coché pour vous.',
+          'Les résultats en trois colonnes : Sûr, Probable et Pas sûr, chaque résultat avec son doute. Seul « Sûr » est coché d’avance.',
           'Le Safety Net : ce qui est conservé, le compte à rebours avant expiration, la restauration d’un élément ou d’un nettoyage entier.',
           'Space Lens : où est passé le disque, en blocs ou en bulles.',
           'Développeur : les projets, les worktrees laissés par les agents IA, et ce que le Guardian protège.',

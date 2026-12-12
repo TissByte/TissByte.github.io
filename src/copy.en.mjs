@@ -154,7 +154,7 @@ export default {
           'The menu-bar panel: free space, the disk-full forecast, the Safety Net and storage health.',
           'The uninstaller: an app and everything it left in your Library, each path with how it was matched.',
           'The Why inspector: the reasoning behind a confidence, and a serious doubt you can answer with Yes or No.',
-          'Not sure: each finding with its doubt. Nothing here is ticked for you.',
+          'Results in three columns: Sure, Probably and Not sure, each finding with its doubt. Only “Sure” is ticked in advance.',
           'The Safety Net: what is held, the expiry countdown, restore one item or a whole run.',
           'Space Lens: where the disk went, as blocks or bubbles.',
           'Developer: projects, the work trees left by AI agents, and what the Guardian protects.',
