@@ -147,7 +147,7 @@ export default {
         summary:
           'TissByte Cleaning finds what your Mac no longer needs, tells you how sure it is and why, and only removes what it can put back. It’s a macOS app, with a command-line twin called <code>tbclean</code>, built on one idea: a cleaner is only worth trusting if it can say “I’m sure” and “I’m not sure” and mean both. It started from a real clean-up, a developer’s Mac at 92% full, 80 GB of it profiler traces in a temporary folder that no cleaner shows.',
         artAlt:
-          'TissByte Cleaning: a navy app icon showing a disk filled to scale with two sparkles, beside the chrome name and the four confidence tiers: Sure, Probably, Not sure and Protected.',
+          'TissByte Cleaning: a matte black app icon showing a chrome disk filled to scale, beside the TissByte monogram, the chrome name and the four confidence tiers: Sure, Probably, Not sure and Protected.',
         galleryLabel: 'Screenshots (demo data)',
         gallery: [
           'Smart Scan: what is sure to go, the four tiers and the disk shown to scale.',
