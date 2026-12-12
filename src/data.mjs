@@ -65,7 +65,7 @@ export const projects = [
     id: 'cleaning',
     kind: 'app',
     status: 'released',
-    version: '0.5.0',
+    version: '0.5.1',
     repo: 'TissByte-MacOs-Cleaning',
     public: false,
     releases: 'TissByte-Cleaning-Releases',
