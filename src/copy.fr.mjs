@@ -149,7 +149,7 @@ export default {
         summary:
           'TissByte Cleaning trouve ce dont votre Mac n’a plus besoin, vous dit à quel point il en est sûr et pourquoi, et ne supprime que ce qu’il peut remettre en place. C’est une app macOS, avec un jumeau en ligne de commande appelé <code>tbclean</code>, construite sur une idée : un nettoyeur ne mérite la confiance que s’il sait dire « j’en suis sûr » et « je n’en suis pas sûr », et le pense dans les deux cas. Tout est parti d’un vrai grand ménage, le Mac d’un développeur rempli à 92 %, dont 80 Go de traces de profilage dans un dossier temporaire qu’aucun nettoyeur n’affiche.',
         artAlt:
-          'TissByte Cleaning : une icône d’app bleu marine montrant un disque rempli à l’échelle avec deux éclats, à côté du nom en chrome et des quatre niveaux de confiance : Sûr, Probable, Pas sûr et Protégé.',
+          'TissByte Cleaning : une icône d’app noir mat montrant un disque chromé rempli à l’échelle, à côté du monogramme TissByte, du nom en chrome et des quatre niveaux de confiance : Sûr, Probable, Pas sûr et Protégé.',
         galleryLabel: 'Captures d’écran (données de démonstration)',
         gallery: [
           'Smart Scan : ce qui part à coup sûr, les quatre niveaux et le disque à l’échelle.',
