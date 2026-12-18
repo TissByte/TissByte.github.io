@@ -33,7 +33,7 @@ export default {
   hero: {
     title1: 'Des logiciels tissés main.',
     title2: 'Faits pour le plaisir.',
-    lead: 'Des apps et des jeux pour Mac, faits en France. Les apps se téléchargent juste en dessous.',
+    lead: 'Des apps et des jeux pour Mac, faits en France.',
     ctaGithub: 'Nous suivre sur GitHub',
     ctaContact: 'Nous contacter',
     bannerAlt: 'TissByte : un monogramme « TB » chromé, en italique, sur fond noir.',
