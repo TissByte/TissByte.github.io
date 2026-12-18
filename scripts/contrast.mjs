@@ -91,7 +91,7 @@ check('ink on the ivory key', hex('#161412'), hex('#ddd7cb'), 7);
 check('ink on the graphite key', T.ink, hex('#19243d'), 7);
 
 // the LED beside each status word is decoration (the word carries the meaning)
-for (const [name, rgb] of [['released', [112, 224, 166]], ['development', [246, 185, 78]], ['unpublished', [197, 205, 220]]]) {
+for (const [name, rgb] of [['released', [112, 224, 166]], ['development', [246, 185, 78]], ['lab', [169, 157, 255]], ['unpublished', [197, 205, 220]]]) {
   check(`status LED "${name}" against its well (non-text, 3:1)`, rgb, T.wellLight, 3);
 }
 

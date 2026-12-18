@@ -45,9 +45,10 @@ export default {
     download: 'Download',
     details: 'Details',
     viewRepo: 'View on GitHub',
-    kinds: { game: 'Game', app: 'macOS app', utility: 'Utility' },
+    kinds: { game: 'Game', app: 'macOS app', utility: 'Utility', lab: 'Experiment' },
     statuses: {
       development: 'In development',
+      lab: 'In the lab',
       released: 'Released',
       unpublished: 'Not published',
     },
@@ -204,6 +205,25 @@ export default {
           ['Install', 'A disk image: drag the app onto Applications'],
           ['First launch', 'Signed ad hoc, not notarized: on macOS 15 or later, open it once, then choose Open Anyway in System Settings, Privacy &amp; Security. On macOS 14, right-click the app, then Open'],
           ['Limits', 'One phone at a time, and only its first storage'],
+        ],
+      },
+      studio: {
+        name: 'TissByte Gaming Studio',
+        tagline: 'An AI game studio: specialised agents, one pipeline and a visual quality bar.',
+        summary:
+          'A set of specialised agent roles with one shared process and a quality bar, making games under the direction of a human. It lives inside CastleBomb for now, and will get its own repository once a second project needs it.',
+        artAlt: 'A diagram of the studio pipeline in six steps: direct, build, review, gate, sign off and merge.',
+        pipeline: ['Direct', 'Build', 'Review', 'Gate', 'Sign off', 'Merge'],
+        highlights: [
+          ['The owner decides', 'A human sets the direction and picks between rendered options. The studio challenges, designs, builds, reviews and ships.'],
+          ['Lots of roles', 'Around sixty: directors, designers, artists, programmers, reviewers, <abbr title="quality assurance">QA</abbr> and judges, each with its own instructions, tools and model.'],
+          ['One pipeline', 'Build, independent review, merge gate, sign-off, squash-merged pull request. Nothing merges because a builder said so.'],
+          ['A visual bar', 'Art is judged against an approved image bank, and it ships at 9 out of 10 or not at all.'],
+        ],
+        specs: [
+          ['Status', 'A placeholder for now; the move out of CastleBomb is planned'],
+          ['Lives today in', 'CastleBomb’s <code>.studio</code> folder'],
+          ['Will provide', 'An installable studio, a merge gate for Godot projects, visual judging and a licence-safe asset pipeline'],
         ],
       },
     },

@@ -47,9 +47,10 @@ export default {
     download: 'Télécharger',
     details: 'Détails',
     viewRepo: 'Voir sur GitHub',
-    kinds: { game: 'Jeu', app: 'App macOS', utility: 'Utilitaire' },
+    kinds: { game: 'Jeu', app: 'App macOS', utility: 'Utilitaire', lab: 'Expérience' },
     statuses: {
       development: 'En développement',
+      lab: 'Au labo',
       released: 'Disponible',
       unpublished: 'Non publié',
     },
@@ -206,6 +207,25 @@ export default {
           ['Installation', 'Une image disque : glisser l’app dans Applications'],
           ['Premier lancement', 'Signée ad hoc, non notarisée : sur macOS 15 ou plus récent, l’ouvrir une fois puis choisir « Ouvrir quand même » dans Réglages Système, Confidentialité et sécurité. Sur macOS 14, clic droit sur l’app, puis Ouvrir'],
           ['Limites', 'Un téléphone à la fois, et seulement son premier espace de stockage'],
+        ],
+      },
+      studio: {
+        name: 'TissByte Gaming Studio',
+        tagline: 'Un studio de jeux à base d’IA : des agents spécialisés, un seul pipeline et un niveau d’exigence visuel.',
+        summary:
+          'Un ensemble de rôles d’agents spécialisés, avec un processus commun et un niveau d’exigence, qui fabriquent des jeux sous la direction d’un humain. Il vit pour l’instant dans CastleBomb, et aura son propre dépôt dès qu’un deuxième projet en aura besoin.',
+        artAlt: 'Un schéma du pipeline du studio en six étapes : diriger, réaliser, relire, contrôler, valider et fusionner.',
+        pipeline: ['Diriger', 'Réaliser', 'Relire', 'Contrôler', 'Valider', 'Fusionner'],
+        highlights: [
+          ['Le propriétaire décide', 'Un humain donne la direction et choisit entre des options rendues à l’écran. Le studio conteste, conçoit, construit, relit et livre.'],
+          ['Beaucoup de rôles', 'Une soixantaine : directeurs, concepteurs, artistes, programmeurs, relecteurs, <abbr title="assurance qualité">QA</abbr> et juges, chacun avec ses propres consignes, ses outils et son modèle.'],
+          ['Un seul pipeline', 'Construction, relecture indépendante, barrière de fusion, validation, pull request fusionnée en squash. Rien n’est fusionné parce qu’un constructeur l’a dit.'],
+          ['Une exigence visuelle', 'L’art est jugé par rapport à une banque d’images approuvée, et il ne sort qu’à 9 sur 10, sinon pas du tout.'],
+        ],
+        specs: [
+          ['Statut', 'Un espace réservé pour l’instant ; la sortie de CastleBomb est prévue'],
+          ['Vit aujourd’hui dans', 'Le dossier <code>.studio</code> de CastleBomb'],
+          ['Fournira', 'Un studio installable, une barrière de fusion pour les projets Godot, un jugement visuel et une chaîne d’assets sans risque de licence'],
         ],
       },
     },
