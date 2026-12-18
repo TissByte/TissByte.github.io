@@ -133,6 +133,9 @@ function appRow(p, c) {
  * A list of products. What you can download today stands on a raised plate; what is still being made sits in a well
  * cut into the surface. A project moves up as soon as it has `releases`.
  */
+/** Out to download, but still being tuned: a shelf of its own between what is ready and what is on the bench. */
+const inBeta = (p) => p.releases && p.status === 'beta';
+
 const productList = (list, c, material, label) => `
         <ul class="shelf__list ${material} reveal" aria-labelledby="${label}">${list.map((p) => appRow(p, c)).join('')}
         </ul>`;
@@ -367,7 +370,7 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
 
   <section class="section" id="projects" aria-labelledby="projects-title">
     <h2 class="eyebrow" id="projects-title">${c.projects.eyebrow}</h2>
-    <div class="container">${productList(projects.filter((p) => p.releases), c, 'plate', 'projects-title')}
+    <div class="container">${productList(projects.filter((p) => p.releases && p.status !== 'beta'), c, 'plate', 'projects-title')}
     </div>
     ${dialogsHtml}
     <dialog class="lightbox" id="lightbox" aria-label="${esc(c.projects.screenshots)}">
@@ -376,7 +379,14 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
     </dialog>
   </section>
 
-  <section class="section" id="bench" aria-labelledby="bench-title">
+  ${projects.some(inBeta) ? `<section class="section" id="beta" aria-labelledby="beta-title">
+    <h2 class="eyebrow" id="beta-title">${c.beta.eyebrow}</h2>
+    <div class="container">
+      <p class="section-note reveal">${c.beta.note}</p>${productList(projects.filter(inBeta), c, 'plate', 'beta-title')}
+    </div>
+  </section>
+
+  ` : ''}<section class="section" id="bench" aria-labelledby="bench-title">
     <h2 class="eyebrow" id="bench-title">${c.bench.eyebrow}</h2>
     <div class="container">
       <p class="section-note reveal">${c.bench.note}</p>${productList(projects.filter((p) => !p.releases), c, 'well', 'bench-title')}
@@ -412,6 +422,7 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
     <span class="footer__mark"><img src="${A}mark-160.webp" width="54" height="36" alt="" loading="lazy" decoding="async"><span>${fmt(c.footer.rights, vars)}</span></span>
     <nav class="footer__nav" aria-label="${esc(c.a11y.footerNav)}">
       <a href="#projects">${c.nav.projects}</a>
+      ${projects.some(inBeta) ? `<a href="#beta">${c.beta.eyebrow}</a>` : ''}
       <a href="#bench">${c.bench.eyebrow}</a>
       <a href="#install">${c.nav.install}</a>
       <a href="#top" data-contact-jump>${c.hero.ctaContact}</a>

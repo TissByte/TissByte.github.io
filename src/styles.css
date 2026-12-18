@@ -232,6 +232,7 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
 .status[data-status="development"] { --st: 246 185 78; }
 .status[data-status="lab"] { --st: 169 157 255; }
 .status[data-status="unpublished"] { --st: 197 205 220; }
+.status[data-status="beta"] { --st: 111 176 242; }
 .status .dot {
   position: relative; flex: none; width: 6px; height: 6px; border-radius: 50%;
   background: radial-gradient(circle at 36% 30%, #fff 0, rgb(var(--st)) 52%);

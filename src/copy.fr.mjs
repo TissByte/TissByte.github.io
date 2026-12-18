@@ -53,6 +53,7 @@ export default {
       lab: 'Au labo',
       released: 'Disponible',
       unpublished: 'Non publié',
+      beta: 'Bêta',
     },
     labels: { version: 'Version', status: 'Statut', platform: 'Plateforme' },
     screenshots: 'Captures d’écran',
@@ -82,10 +83,10 @@ export default {
         name: 'Turret Garden',
         tagline: 'Un tower defense à travers dix mondes : posez vos tourelles, descendez dans la rue et arrêtez le Convoi.',
         summary:
-          'Turret Garden est notre deuxième jeu, un tower defense à travers dix mondes. Chacun a un cœur qu’il ne peut pas perdre (un donjon, un phare, la fusée du retour), et un Convoi de véhicules blindés vient le mettre à plat. Vous posez des tourelles le long de la route, vous envoyez un gardien se battre à leurs côtés, et chaque victoire tisse une étoffe unique que vous gardez. Il est encore sur l’établi : il se joue du début à la fin, mais personne en dehors du studio ne l’a encore essayé.',
+          'Turret Garden est notre deuxième jeu, un tower defense à travers dix mondes. Chacun a un cœur qu’il ne peut pas perdre (un donjon, un phare, la fusée du retour), et un Convoi de véhicules blindés vient le mettre à plat. Vous posez des tourelles le long de la route, vous envoyez un gardien se battre à leurs côtés, et chaque victoire tisse une étoffe unique que vous gardez. Il est en bêta : il se joue du début à la fin, et très peu de gens l’ont encore essayé. Deux fois par vague, vous pouvez reprendre les huit dernières secondes du combat et les jouer autrement.',
         artAlt: 'Turret Garden : de nuit, une tour de contrôle à l’anneau éclairé se dresse sous une colonne de lumière turquoise, devant une ville aux fenêtres allumées et ses taxis volants.',
         versionLabel: 'Version en cours',
-        versionNote: 'pas encore publiée',
+        versionNote: 'bêta',
         highlights: [
           ['Dix mondes, dix règles', 'Un bourg médiéval, un archipel corsaire, une forge de géants, une base sur la Lune. Chacun a son convoi, sa machine à actionner et son propre Léviathan.'],
           ['Le Convoi riposte', 'Béliers, canons et drones cassent vos tourelles. Réparez-les, déplacez-les, ou perdez la route.'],
@@ -255,6 +256,11 @@ export default {
   },
 
   // What is still being made: no download yet.
+  beta: {
+    eyebrow: 'En bêta',
+    note: 'Jouable dès aujourd’hui, encore en réglage. Dites-nous ce que vous y trouvez.',
+  },
+
   bench: {
     eyebrow: 'Sur l’établi',
     note: 'Pas encore de téléchargement public. L’un d’eux vous intéresse ? Écrivez-nous.',
