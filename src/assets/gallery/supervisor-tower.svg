@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- a menu bar with its clock, and the panel that opens from it: the coding agents at work, one line each, with what each has used, and the week's quota as a ring -->
+  <style>* { vector-effect: non-scaling-stroke; } .i { stroke: #e8edf7; stroke-opacity: .62; stroke-width: 1; } .q { stroke: #e8edf7; stroke-opacity: .28; stroke-width: 1; } .t { stroke: #c9a45c; stroke-width: 1.25; } .d { fill: #c9a45c; }</style>
+  <rect class="i" x="120" y="28" width="720" height="30" rx="8"/>
+  <path class="q" d="M140 43h30M182 43h24M218 43h28M774 43h44"/>
+  <circle class="t" cx="712" cy="43" r="7"/><circle class="d" cx="712" cy="43" r="2"/>
+  <circle class="q" cx="750" cy="43" r="6.500"/><path class="q" d="M750 39.500v4l2.500 1.500"/>
+  <path class="t" d="M712 58v14"/>
+  <rect class="i" x="180" y="72" width="600" height="222" rx="12"/>
+  <rect class="t" x="204" y="96" width="44" height="32" rx="6"/>
+  <path class="t" d="m215 106 6 6-6 6M227 118h11"/>
+  <path class="i" d="M266 106h104"/><path class="q" d="M266 118h64"/>
+  <path class="q" d="M410 112h176"/><path class="t" d="M410 112h128"/>
+  <rect class="t" x="204" y="160" width="44" height="32" rx="6"/>
+  <path class="t" d="m215 170 6 6-6 6M227 182h11"/>
+  <path class="i" d="M266 170h104"/><path class="q" d="M266 182h64"/>
+  <path class="q" d="M410 176h176"/><path class="t" d="M410 176h72"/>
+  <rect class="q" x="204" y="224" width="44" height="32" rx="6"/>
+  <path class="q" d="m215 234 6 6-6 6M227 246h11"/>
+  <path class="i" d="M266 234h124"/><path class="q" d="M266 246h64"/>
+  <path class="q" d="M410 240h176"/><path class="t" d="M410 240h28"/>
+  <path class="q" d="M620 96v174"/>
+  <circle class="q" cx="700" cy="183" r="50"/>
+  <path class="t" d="M700 133a50 50 0 1 1-43.300 75"/>
+  <path class="i" d="M684 178h32"/><path class="q" d="M690 192h20"/>
+</svg>

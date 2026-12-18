@@ -28,12 +28,11 @@ export default {
     download: 'Télécharger {name} pour macOS',
   },
 
-  nav: { home: 'Accueil', projects: 'Produits', install: 'Installer' },
+  nav: { home: 'Accueil', projects: 'Produits', install: 'FAQ' },
 
   hero: {
     title1: 'Des logiciels tissés main.',
     title2: 'Faits pour le plaisir.',
-    lead: 'Des apps et des jeux pour Mac, faits en France.',
     ctaGithub: 'Nous suivre sur GitHub',
     ctaContact: 'Nous contacter',
     bannerAlt: 'TissByte : un monogramme « TB » chromé, en italique, sur fond noir.',
@@ -61,7 +60,7 @@ export default {
     items: {
       castlebomb: {
         name: 'CastleBomb',
-        tagline: 'Bâtissez une cité fortifiée, traînez vos machines de siège à travers la carte et faites tomber le château du roi d’en face.',
+        tagline: 'Bâtissez une cité fortifiée, traînez vos machines de siège sur la carte et faites tomber le château d’en face.',
         summary:
           'CastleBomb est notre premier jeu, un jeu de stratégie de siège en temps réel, contre l’ordinateur. Vous partez d’un château et de quelques huttes, vous faites grandir une ville tout autour, vous entraînez des troupes et vous poussez vos machines de siège jusqu’aux remparts ennemis, jusqu’à la chute de l’autre roi. Il est né comme un duel de canons au tour par tour, et cette première version existe toujours.',
         artAlt:
@@ -101,6 +100,7 @@ export default {
       },
       supervisor: {
         name: 'Claude AI Supervisor',
+        tileAlt: "Une barre des menus et son panneau : trois agents de code, chacun avec son état et sa consommation, et le quota de la semaine en anneau.",
         tagline: 'Suivez vos projets Claude Code depuis la barre des menus : quota, agents en cours et réglages.',
         summary:
           'Claude AI Supervisor garde un œil sur tous les projets Claude Code qui tournent sur votre Mac. Il montre quelle part de votre quota hebdomadaire chacun consomme, quels agents sont occupés en ce moment et quand le quota se réinitialise, et il vous laisse régler les paramètres projet par projet. C’est une application de barre des menus, le cockpit, posée sur un petit outil en ligne de commande appelé <code>sup</code>.',
@@ -133,6 +133,7 @@ export default {
       },
       dock: {
         name: 'MacOS Dock',
+        tileAlt: "Trois écrans côte à côte : le Dock de macOS sur l’écran principal, et un Dock de plus sur chacun des deux autres.",
         tagline: 'Un Dock pour chacun des autres écrans de votre Mac.',
         summary:
           'macOS n’affiche son Dock que sur un seul écran à la fois. MacOS Dock place une barre façon Dock sur chacun des autres écrans, pour que vos apps restent à un clic où que vous travailliez. Le vrai Dock n’est pas touché.',
@@ -159,6 +160,7 @@ export default {
       },
       cleaning: {
         name: 'TissByte Cleaning',
+        tileAlt: "Des fichiers trouvés, chacun avec une jauge de certitude ; les plus sûrs partent vers une corbeille, d’où une flèche les ramène.",
         tagline: 'Un nettoyeur de Mac qui indique sa certitude pour chaque élément, et ne supprime que ce qu’il peut restaurer.',
         summary:
           "TissByte Cleaning trouve ce dont votre Mac n’a plus besoin, vous dit à quel point il en est sûr et pourquoi, et ne supprime que ce qu’il peut remettre en place. C’est une app macOS, avec un jumeau en ligne de commande appelé <code>tbclean</code>.",
@@ -192,6 +194,7 @@ export default {
       },
       mobimount: {
         name: 'MobiMount',
+        tileAlt: 'Un téléphone Android relié par un câble à une fenêtre du Finder qui montre ses dossiers.',
         tagline: 'Les fichiers de votre téléphone Android, dans une fenêtre et dans le Finder.',
         summary:
           'macOS ne gère pas Android : branchez un téléphone et rien ne se passe. MobiMount relie deux choses déjà présentes, le cadre logiciel d’Apple pour les appareils photo, capable de parler MTP (le protocole de transfert de fichiers d’Android) à un téléphone branché, et le client WebDAV intégré à macOS. Une petite app de barre des menus et un serveur local font la traduction : le téléphone s’ouvre dans sa propre fenêtre et apparaît dans le Finder.',
@@ -245,14 +248,17 @@ export default {
 
   // Ce qu’il faut une fois le téléchargement fait : passer le premier lancement d’une app non notarisée.
   install: {
-    title: 'Ouvrir une app la première fois',
-    intro: 'Nos apps sont signées ad hoc et ne passent pas par la notarisation d’Apple : macOS bloque donc le premier lancement. Cela n’arrive qu’une fois par app.',
+    title: "Tout pour bien démarrer",
+    why: "Pourquoi macOS demande-t-il une confirmation ?",
+    intro: "Nos apps sont distribuées directement, sans passer par l’App Store ni par la notarisation d’Apple. macOS vous demande donc de confirmer leur premier lancement. Cela ne se fait qu’une fois par app.",
+    how: "Comment ouvrir une app la première fois ?",
     steps: [
-      ['Installez-la', 'Ouvrez l’image disque ou le zip, puis glissez l’app dans Applications.'],
-      ['Lancez-la une fois', 'macOS indique qu’il ne peut pas vérifier l’app. Fermez ce message.'],
-      ['Autorisez-la', 'Dans Réglages Système, Confidentialité et sécurité, descendez jusqu’à Sécurité et choisissez « Ouvrir quand même ».'],
+      ["Installez.","Ouvrez le fichier téléchargé, puis glissez l’app dans le dossier Applications."],
+      ["Lancez-la une fois.","Double-cliquez sur l’app. macOS affiche un message : cliquez sur « Terminé »."],
+      ["Autorisez-la.","Dans Réglages Système, ouvrez Confidentialité et sécurité. Tout en bas, cliquez sur « Ouvrir quand même » et confirmez."],
     ],
-    note: 'Sur macOS 14 ou plus ancien, faites plutôt un clic droit sur l’app, puis Ouvrir. Une fois autorisée, elle s’ouvre comme n’importe quelle autre.',
+    older: "Sur macOS 14 ou plus ancien, c’est plus court : clic droit sur l’app, puis « Ouvrir ».",
+    note: "Une question ? <a href=\"#top\" data-contact-jump>Écrivez-nous</a>",
   },
 
   // What is still being made: no download yet.

@@ -43,7 +43,7 @@ const check = (label, fg, bg, target) => {
 // of the viewport, linear fade to transparent at `stop`), so we walk a grid of points over several viewport shapes and
 // keep the brightest pixel. Keep in sync with body::after in styles.css.
 const GLOWS = [
-  { cx: 0.5, cy: 1, rx: 46, ry: 30, color: [247, 226, 180], a: 0.1, stop: 0.7 }, // it moves sideways: the peak is the same everywhere
+  { cx: 0.5, cy: 1, rx: 46, ry: 30, color: [247, 226, 180], a: 0.07, stop: 0.7 }, // it moves sideways: the peak is the same everywhere
 ];
 const brightestLight = () => {
   let best = T.surface;
@@ -68,6 +68,10 @@ const lit = over(BACKDROP.light, BACKDROP.lightAlpha, T.surface);
 const onSurface = over(BACKDROP.sphere, BACKDROP.sphereAlpha, tinted.map((v, i) => v + lit[i] - T.surface[i]));
 const onPlate = lift(T.plateLight);
 const onWell = lift(T.wellLight);
+// each product's colour (tint in data.mjs): its kind label, the tint mixed 34 % into white, on a plate
+const TINTS = {"castlebomb":"#e08a3c","turretgarden":"#2fb8c6","supervisor":"#c9a45c","cleaning":"#35c4b2","dock":"#4f7fe6","mobimount":"#58c27a","studio":"#9d8cf5"};
+for (const [name, h] of Object.entries(TINTS)) check(`kind label of ${name} on a plate`, hex(h).map((v) => v * 0.34 + 255 * 0.66), onPlate, 7);
+
 for (const [where, bg] of [['the page surface', onSurface], ['a plate (cards, sheet, menus)', onPlate], ['a well (labels, displays, specs)', onWell]]) {
   check(`ink on ${where}`, T.ink, bg, 7);
   check(`ink-2 on ${where}`, T.ink2, bg, 7);
@@ -76,6 +80,7 @@ for (const [where, bg] of [['the page surface', onSurface], ['a plate (cards, sh
 // dividing lines (--rule, champagne at .5): held to the 3:1 of meaningful graphics, on the page and on a plate
 check('separator line on the page surface (non-text, 3:1)', over([251, 233, 192], 0.5, onSurface), onSurface, 3);
 check('separator line on a plate (non-text, 3:1)', over([251, 233, 192], 0.5, onPlate), onPlate, 3);
+check('chapter title (large), its darkest metal, on the page surface', hex('#e8d3a0'), onSurface, 4.5);
 check('headline (large) on the page surface', hex('#fbf8f0'), onSurface, 4.5);
 check('headline italic (large) on the page surface', T.champagne, onSurface, 4.5);
 

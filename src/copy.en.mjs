@@ -26,12 +26,11 @@ export default {
     download: 'Download {name} for macOS',
   },
 
-  nav: { home: 'Home', projects: 'Products', install: 'Install' },
+  nav: { home: 'Home', projects: 'Products', install: 'FAQ' },
 
   hero: {
     title1: 'Hand-woven software.',
     title2: 'Built for fun.',
-    lead: 'Mac apps and games, made in France.',
     ctaGithub: 'Find us on GitHub',
     ctaContact: 'Contact us',
     bannerAlt: 'TissByte: a chrome, italic “TB” monogram on a black background.',
@@ -99,6 +98,7 @@ export default {
       },
       supervisor: {
         name: 'Claude AI Supervisor',
+        tileAlt: "A menu bar and its panel: three coding agents, each with its state and what it has used, and the week’s quota as a ring.",
         tagline: 'Follow your Claude Code projects from the menu bar: quota, running agents and settings.',
         summary:
           'Claude AI Supervisor keeps an eye on every Claude Code project running on your Mac. It shows how much of your weekly quota each one is using, which agents are busy right now and when the quota resets, and it lets you change settings project by project. It’s a menu-bar app, the cockpit, sitting on top of a small command-line tool called <code>sup</code>.',
@@ -131,6 +131,7 @@ export default {
       },
       dock: {
         name: 'MacOS Dock',
+        tileAlt: "Three displays side by side: the macOS Dock on the main one, and one more Dock on each of the other two.",
         tagline: 'A Dock for every other screen of your Mac.',
         summary:
           'macOS only shows its Dock on one display at a time. MacOS Dock puts a Dock-style bar on every other display, so your apps stay one click away wherever you’re working. The real Dock is left alone.',
@@ -157,6 +158,7 @@ export default {
       },
       cleaning: {
         name: 'TissByte Cleaning',
+        tileAlt: "Files that were found, each with a gauge of certainty; the surest go to a bin, and an arrow brings them back.",
         tagline: 'A Mac cleaner that tells you how sure it is of each item, and only removes what it can put back.',
         summary:
           "TissByte Cleaning finds what your Mac no longer needs, tells you how sure it is and why, and only removes what it can put back. It’s a macOS app, with a command-line twin called <code>tbclean</code>.",
@@ -190,6 +192,7 @@ export default {
       },
       mobimount: {
         name: 'MobiMount',
+        tileAlt: 'An Android phone linked by a cable to a Finder window showing its folders.',
         tagline: 'Your Android phone’s files, in a window and in the Finder.',
         summary:
           'macOS has no native Android support: plug a phone in and nothing happens. MobiMount bridges two things that are already there, Apple’s camera framework, which can speak MTP (Android’s file-transfer protocol) to a plugged phone, and the WebDAV client built into macOS. A small menu-bar app and a local server translate between them, so the phone opens in its own window and shows up in the Finder.',
@@ -243,14 +246,17 @@ export default {
 
   // What a visitor needs once the download is done: getting past the first launch of an app that is not notarized.
   install: {
-    title: 'Opening an app the first time',
-    intro: 'Our apps are signed ad hoc and do not go through Apple’s notarization, so macOS blocks the first launch. It happens once per app.',
+    title: "Everything you need to get started",
+    why: "Why does macOS ask for a confirmation?",
+    intro: "Our apps are distributed directly, without going through the App Store or Apple’s notarization. macOS therefore asks you to confirm their first launch. It happens once per app.",
+    how: "How do I open an app the first time?",
     steps: [
-      ['Install it', 'Open the disk image or the zip, then drag the app into Applications.'],
-      ['Launch it once', 'macOS says it cannot verify the app. Close that message.'],
-      ['Allow it', 'In System Settings, Privacy &amp; Security, scroll down to Security and choose “Open Anyway”.'],
+      ["Install.","Open the file you downloaded, then drag the app into the Applications folder."],
+      ["Launch it once.","Double-click the app. macOS shows a message: click “Done”."],
+      ["Allow it.","In System Settings, open Privacy &amp; Security. At the very bottom, click “Open Anyway” and confirm."],
     ],
-    note: 'On macOS 14 or earlier, right-click the app and choose Open instead. Once allowed, the app opens like any other.',
+    older: "On macOS 14 or earlier it is shorter: right-click the app, then “Open”.",
+    note: "A question? <a href=\"#top\" data-contact-jump>Write to us</a>",
   },
 
   // Out to download and still being tuned.

@@ -106,20 +106,42 @@ function appIcon(p) {
 }
 
 /** One line of the store: icon, name and one sentence, the facts, then what you can do with it. */
-function appRow(p, c) {
+/**
+ * The picture at the top of a tile. A game shows its illustration edge to edge. Anything else shows a window of itself
+ * on a stage: its artwork when that is a screenshot, otherwise the first picture of its gallery (a wide banner made
+ * for a black page is not used here).
+ */
+function tileArt(p, t) {
+  const a = p.art;
+  if (!a) return '';
+  const sizes = '(min-width: 900px) 520px, 86vw';
+  if (p.tile) return `<figure class="app__art app__art--window app__art--drawing"><img src="${A}gallery/${p.tile.name}.svg" width="${p.tile.w}" height="${p.tile.h}" alt="${esc(t.tileAlt)}" loading="lazy" decoding="async"></figure>`;
+  if (p.kind === 'game' || a.kind === 'pipeline') return `<figure class="app__art">${projectArt(p, t, sizes)}</figure>`;
+  const g = a.w / a.h < 2 ? null : p.gallery?.[0];
+  let img = projectArt(p, t, sizes);
+  if (g) {
+    img = g.kind === 'svg'
+      ? `<img src="${A}gallery/${g.name}.svg" width="${g.w}" height="${g.h}" alt="${esc(t.gallery[0])}" loading="lazy" decoding="async">`
+      : `<img src="${A}gallery/${g.name}-${g.thumb}.webp" srcset="${A}gallery/${g.name}-${g.thumb}.webp ${g.thumb}w, ${A}gallery/${g.name}-${g.full}.webp ${g.full}w" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="${esc(t.gallery[0])}" loading="lazy" decoding="async">`;
+  }
+  return `<figure class="app__art app__art--window${g?.kind === 'svg' ? ' app__art--drawing' : ''}">${img}</figure>`;
+}
+
+function appRow(p, c, material) {
   const t = c.projects.items[p.id];
   const vars = projectVars(p, t);
   const repoKey = p.public
     ? `<a class="btn btn--icon" href="${repoUrl(p)}" aria-label="${esc(`${t.name}: ${c.projects.viewRepo}`)}">${GITHUB_MARK}</a>`
     : '';
-  const facts = [p.releases ? `v${p.version}` : '', p.platform].filter(Boolean);
+  const facts = [p.releases ? `<span class="app__version">v${esc(p.version)}</span>` : '', p.platform ? `<span>${esc(p.platform)}</span>` : ''];
   return `
-          <li class="app" data-project="${p.id}">
+          <li class="app ${material}" data-project="${p.id}" style="--tint:${p.tint}">
+            ${tileArt(p, t)}
             ${appIcon(p)}
             <div class="app__main">
               <h4 class="app__name">${esc(t.name)}</h4>
               <p class="app__tag">${fmt(t.tagline, vars)}</p>
-              <p class="app__meta"><span class="app__kind">${c.projects.kinds[p.kind]}</span>${facts.map((f) => `<span>${esc(f)}</span>`).join('')}</p>
+              <p class="app__meta"><span class="app__kind">${c.projects.kinds[p.kind]}</span>${facts.join('')}</p>
             </div>
             <div class="app__keys">
               ${downloadKey(p, c, c.projects.download, vars) || statusPill(p, c, ' status--slot')}
@@ -137,7 +159,7 @@ function appRow(p, c) {
 const inBeta = (p) => p.releases && p.status === 'beta';
 
 const productList = (list, c, material, label) => `
-        <ul class="shelf__list ${material} reveal" aria-labelledby="${label}">${list.map((p) => appRow(p, c)).join('')}
+        <ul class="shelf__list reveal" aria-labelledby="${label}">${list.map((p) => appRow(p, c, material)).join('')}
         </ul>`;
 
 function specRows(p, c, t, vars) {
@@ -262,6 +284,12 @@ function contactMenu(c) {
         </span>`;
 }
 
+/** How a section opens: its name set into a hairline that runs out on both sides, and a line of text when there is one. */
+const chapter = (id, title, note = '') => `<header class="chapter reveal">
+      <h2 class="chapter__title" id="${id}">${title}</h2>${note ? `
+      <p class="chapter__note">${note}</p>` : ''}
+    </header>`;
+
 // ---------------------------------------------------------------- page
 /** The EN | FR switch. Plain links between real pages: no script, no cookie, no stored choice. */
 function languageSwitch(c, here, up) {
@@ -340,7 +368,9 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
   <nav class="nav" aria-label="${c.a11y.mainNav}" data-nav>
     <ul class="nav__links">
       <li><a href="#top">${c.nav.home}</a></li>
-      <li><a href="#projects">${c.nav.projects}</a></li>
+      <li><a href="#projects">${c.nav.projects}</a></li>${projects.some(inBeta) ? `
+      <li><a href="#beta">${c.beta.eyebrow}</a></li>` : ''}
+      <li><a href="#bench">${c.bench.eyebrow}</a></li>
       <li><a href="#install">${c.nav.install}</a></li>
     </ul>
     ${languageSwitch(c, here, up)}
@@ -360,7 +390,6 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
     </div>
     <div class="container hero__copy">
       <h1 id="hero-title" class="hero__title reveal" style="--d:60ms"><span class="hero__line">${words(c.hero.title1, 0)}</span> <em class="hero__line hero__line--em">${words(c.hero.title2, c.hero.title1.split(' ').length)}</em></h1>
-      <p class="hero__lead reveal" style="--d:120ms">${c.hero.lead}</p>
       <div class="hero__cta reveal" style="--d:180ms">
         ${contactMenu(c)}
         <a class="btn btn--soft" href="${site.orgUrl}">${GITHUB_MARK}<span>${c.hero.ctaGithub}</span></a>
@@ -369,8 +398,8 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
   </section>
 
   <section class="section" id="projects" aria-labelledby="projects-title">
-    <h2 class="eyebrow" id="projects-title">${c.projects.eyebrow}</h2>
-    <div class="container">${productList(projects.filter((p) => p.releases && p.status !== 'beta'), c, 'plate', 'projects-title')}
+    <div class="container">
+      ${chapter('projects-title', c.projects.eyebrow)}${productList(projects.filter((p) => p.releases && p.status !== 'beta'), c, 'plate', 'projects-title')}
     </div>
     ${dialogsHtml}
     <dialog class="lightbox" id="lightbox" aria-label="${esc(c.projects.screenshots)}">
@@ -380,38 +409,33 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
   </section>
 
   ${projects.some(inBeta) ? `<section class="section" id="beta" aria-labelledby="beta-title">
-    <h2 class="eyebrow" id="beta-title">${c.beta.eyebrow}</h2>
     <div class="container">
-      <p class="section-note reveal">${c.beta.note}</p>${productList(projects.filter(inBeta), c, 'plate', 'beta-title')}
+      ${chapter('beta-title', c.beta.eyebrow, c.beta.note)}${productList(projects.filter(inBeta), c, 'plate', 'beta-title')}
     </div>
   </section>
 
   ` : ''}<section class="section" id="bench" aria-labelledby="bench-title">
-    <h2 class="eyebrow" id="bench-title">${c.bench.eyebrow}</h2>
     <div class="container">
-      <p class="section-note reveal">${c.bench.note}</p>${productList(projects.filter((p) => !p.releases), c, 'well', 'bench-title')}
+      ${chapter('bench-title', c.bench.eyebrow, c.bench.note)}${productList(projects.filter((p) => !p.releases), c, 'well', 'bench-title')}
     </div>
   </section>
 
   <section class="section section--last" id="install" aria-labelledby="install-title">
-    <p class="eyebrow">${c.nav.install}</p>
     <div class="container">
-      <header class="section-head reveal">
-        <h2 id="install-title">${c.install.title}</h2>
-        <p>${c.install.intro}</p>
-      </header>
-      <ol class="steps plate reveal">
-        ${c.install.steps
-          .map(
-            ([title, text], i) => `<li>
-          <span class="steps__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-          <h3>${title}</h3>
-          <p>${text}</p>
-        </li>`,
-          )
-          .join('')}
-      </ol>
-      <p class="steps__note reveal">${c.install.note}</p>
+      ${chapter('install-title', c.nav.install, c.install.title)}
+      <div class="faq plate reveal">
+        <details class="faq__item">
+          <summary>${c.install.why}</summary>
+          <p class="faq__answer">${c.install.intro}</p>
+        </details>
+        <details class="faq__item">
+          <summary>${c.install.how}</summary>
+          <ol class="steps">
+            ${c.install.steps.map(([title, text], i) => `<li><span class="steps__n" aria-hidden="true">${i + 1}</span><p><strong>${title}</strong> ${text}</p></li>`).join('\n            ')}
+          </ol>
+          <p class="steps__note">${c.install.older} ${c.install.note}</p>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -419,12 +443,8 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
 
 <footer class="footer">
   <div class="container footer__base">
-    <span class="footer__mark"><img src="${A}mark-160.webp" width="54" height="36" alt="" loading="lazy" decoding="async"><span>${fmt(c.footer.rights, vars)}</span></span>
+    <span class="footer__mark"><a class="footer__home" href="#top" aria-label="${esc(c.nav.home)}"><img src="${A}mark-160.webp" width="54" height="36" alt="" loading="lazy" decoding="async"></a><span>${fmt(c.footer.rights, vars)}</span></span>
     <nav class="footer__nav" aria-label="${esc(c.a11y.footerNav)}">
-      <a href="#projects">${c.nav.projects}</a>
-      ${projects.some(inBeta) ? `<a href="#beta">${c.beta.eyebrow}</a>` : ''}
-      <a href="#bench">${c.bench.eyebrow}</a>
-      <a href="#install">${c.nav.install}</a>
       <a href="#top" data-contact-jump>${c.hero.ctaContact}</a>
       <a href="${site.orgUrl}">${GITHUB_MARK}<span>GitHub</span></a>
       ${languages.filter((l) => l !== here).map((l) => `<a href="${`${up}${l.path}` || './'}" lang="${l.code}" hreflang="${l.code}">${esc(l.native)}</a>`).join('')}

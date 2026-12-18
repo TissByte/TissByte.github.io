@@ -110,6 +110,7 @@
       btn.addEventListener('click', () => {
         btn.focus({ preventScroll: true }); // Safari doesn't focus buttons on click; closing returns focus here
         openSheet(dlg);
+        history.pushState({ sheet: dlg.id }, '', `#${dlg.id.slice(4)}`);
       });
       // the whole line is clickable for pointer users (the button stays the keyboard / screen-reader path)
       row?.addEventListener('click', (e) => {
@@ -127,6 +128,13 @@
       dlg.addEventListener('cancel', (e) => {
         if (lightbox?.open) e.preventDefault(); // Esc belongs to the enlarged screenshot on top; the sheet stays
       });
+      // an open sheet is a step in the history, so Back closes it instead of leaving the site
+      dlg.addEventListener('close', () => {
+        const step = history.state;
+        if (step?.sheet !== dlg.id) return;
+        if (step.landed) history.replaceState(null, '', location.pathname + location.search);
+        else history.back();
+      });
       dlg.addEventListener('toggle', () => {
         if (!dlg.open) return;
         $('.sheet__scroll', dlg).scrollTop = 0;
@@ -134,6 +142,18 @@
         if (rail) rail.scrollLeft = 0;
       });
     });
+
+    addEventListener('popstate', () => {
+      const wanted = history.state?.sheet;
+      if (lightbox?.open) lightbox.close();
+      $$('dialog.sheet').forEach((dlg) => (dlg.id === wanted ? openSheet(dlg) : closeSheet(dlg)));
+    });
+    // a product's address (/#supervisor) opens its sheet
+    const landed = location.hash.length > 1 && document.getElementById(`dlg-${location.hash.slice(1)}`);
+    if (landed instanceof HTMLDialogElement) {
+      history.replaceState({ sheet: landed.id, landed: true }, '');
+      openSheet(landed);
+    }
 
     // the two keys above a picture rail: one picture at a time; they go away when everything already fits
     $$('.media').forEach((media) => {
@@ -228,31 +248,53 @@
     status.setAttribute('role', 'status');
     panel.append(shown, write, copy, gmail, status);
 
-    const setOpen = (open) => {
-      panel.hidden = !open;
-      btn.setAttribute('aria-expanded', String(open));
-      // opened near the bottom of the window, the menu scrolls into view instead of hiding below it
-      if (open) panel.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    // The menu opens where it was asked for: under the key, or beside the link that called it further down the page
+    // (above it when there is no room below). Nobody is carried back to the top for having clicked "contact".
+    let from = btn;
+    const setOpen = (open, trigger = from) => {
+      if (open) {
+        from = trigger;
+        const floating = from !== btn;
+        (floating ? document.body : contact).append(panel);
+        panel.classList.toggle('is-floating', floating);
+        panel.hidden = false;
+        if (floating) {
+          const r = from.getBoundingClientRect();
+          const w = panel.offsetWidth;
+          const h = panel.offsetHeight;
+          const below = r.bottom + 12 + h <= innerHeight;
+          panel.style.setProperty('--px', `${clamp(r.left + r.width / 2 - w / 2, 16, root.clientWidth - w - 16) + scrollX}px`);
+          panel.style.setProperty('--py', `${(below ? r.bottom + 12 : r.top - 12 - h) + scrollY}px`);
+          write.focus({ preventScroll: true });
+        }
+        // opened near the edge of the window, the menu scrolls into view instead of hiding beyond it
+        panel.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      } else {
+        panel.hidden = true;
+      }
+      btn.setAttribute('aria-expanded', String(open && from === btn));
     };
-    btn.addEventListener('click', () => setOpen(panel.hidden));
-    // the footer's contact link goes back up to the key and opens its menu
-    $('[data-contact-jump]')?.addEventListener('click', (e) => {
+    const toggle = (trigger) => setOpen(panel.hidden || from !== trigger, trigger);
+    btn.addEventListener('click', () => toggle(btn));
+    for (const jump of $$('[data-contact-jump]')) jump.addEventListener('click', (e) => {
       e.preventDefault();
-      btn.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-      btn.focus({ preventScroll: true });
-      setOpen(true);
+      toggle(jump);
     });
+    const inside = (el) => el instanceof Node && (panel.contains(el) || from.contains(el));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !panel.hidden) {
         setOpen(false);
-        btn.focus();
+        from.focus();
       }
     });
     document.addEventListener('pointerdown', (e) => {
-      if (!panel.hidden && !contact.contains(e.target)) setOpen(false);
+      if (!panel.hidden && !inside(e.target)) setOpen(false);
     });
-    contact.addEventListener('focusout', (e) => {
-      if (!panel.hidden && e.relatedTarget && !contact.contains(e.relatedTarget)) setOpen(false);
+    document.addEventListener('focusin', (e) => {
+      if (!panel.hidden && !inside(e.target)) setOpen(false);
+    });
+    addEventListener('resize', () => {
+      if (!panel.hidden && from !== btn) setOpen(false);
     });
 
     const flash = () => {

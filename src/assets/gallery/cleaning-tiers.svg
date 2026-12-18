@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- files found on the disk, each with how sure the cleaner is; the sure ones go to a bin, and an arrow brings them back -->
+  <style>* { vector-effect: non-scaling-stroke; } .i { stroke: #e8edf7; stroke-opacity: .62; stroke-width: 1; } .q { stroke: #e8edf7; stroke-opacity: .28; stroke-width: 1; } .t { stroke: #35c4b2; stroke-width: 1.25; } .d { fill: #35c4b2; }</style>
+  <rect class="i" x="120" y="34" width="430" height="252" rx="12"/>
+  <path class="t" d="M148 60h13l8 8v22h-21zM161 60v8h8"/>
+  <path class="i" d="M188 75h110"/>
+  <path class="q" d="M330 75h150"/><path class="t" d="M330 75h142"/>
+  <circle class="t" cx="516" cy="75" r="11"/><path class="t" d="m510.500 75.5 4 4 7-8"/>
+  <path class="t" d="M148 120h13l8 8v22h-21zM161 120v8h8"/>
+  <path class="i" d="M188 135h110"/>
+  <path class="q" d="M330 135h150"/><path class="t" d="M330 135h128"/>
+  <circle class="t" cx="516" cy="135" r="11"/><path class="t" d="m510.500 135.5 4 4 7-8"/>
+  <path class="q" d="M148 180h13l8 8v22h-21zM161 180v8h8"/>
+  <path class="q" d="M188 195h90"/>
+  <path class="q" d="M330 195h150"/><path class="t" d="M330 195h70"/>
+  <circle class="q" cx="516" cy="195" r="11"/>
+  <path class="q" d="M148 240h13l8 8v22h-21zM161 240v8h8"/>
+  <path class="q" d="M188 255h90"/>
+  <path class="q" d="M330 255h150"/><path class="t" d="M330 255h26"/>
+  <circle class="q" cx="516" cy="255" r="11"/>
+  <path class="t" d="M566 75h56c26 0 30 34 30 56M566 135h34"/><path class="t" d="m643 123 9 10 9-10"/>
+  <path class="i" d="M690 150h110l-9 112a12 12 0 0 1-12 11h-68a12 12 0 0 1-12-11zM676 150h138M724 150v-10a8 8 0 0 1 8-8h26a8 8 0 0 1 8 8v10"/>
+  <path class="q" d="M722 182l4 62M745 182v62M768 182l-4 62"/>
+  <path class="t" stroke-dasharray="3 7" d="M800 108a70 70 0 0 0-118-40"/><path class="t" d="m680 50 0 20 20-2"/>
+  <circle class="t" cx="828" cy="92" r="19"/><path class="t" d="M828 81v12l8 5"/>
+</svg>

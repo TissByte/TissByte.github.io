@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- three displays side by side: the Dock of macOS stays on the main one, and each of the others gets its own -->
+  <style>* { vector-effect: non-scaling-stroke; } .i { stroke: #e8edf7; stroke-opacity: .62; stroke-width: 1; } .q { stroke: #e8edf7; stroke-opacity: .28; stroke-width: 1; } .t { stroke: #4f7fe6; stroke-width: 1.25; } .d { fill: #4f7fe6; }</style>
+  <rect class="i" x="96" y="72" width="230" height="150" rx="11"/>
+  <path class="q" d="M211 222v24M175 248h72"/>
+  <rect class="t" x="140" y="182" width="142" height="29" rx="9"/><rect class="t" x="148" y="189" width="15" height="15" rx="4"/><rect class="t" x="170" y="189" width="15" height="15" rx="4"/><rect class="t" x="192" y="189" width="15" height="15" rx="4"/><rect class="t" x="214" y="189" width="15" height="15" rx="4"/><rect class="t" x="236" y="189" width="15" height="15" rx="4"/><rect class="t" x="258" y="189" width="15" height="15" rx="4"/>
+  <rect class="i" x="350" y="42" width="260" height="182" rx="11"/>
+  <path class="q" d="M480 224v24M444 250h72"/>
+  <rect class="q" x="398" y="184" width="164" height="29" rx="9"/><rect class="q" x="406" y="191" width="15" height="15" rx="4"/><rect class="q" x="428" y="191" width="15" height="15" rx="4"/><rect class="q" x="450" y="191" width="15" height="15" rx="4"/><rect class="q" x="472" y="191" width="15" height="15" rx="4"/><rect class="q" x="494" y="191" width="15" height="15" rx="4"/><rect class="q" x="516" y="191" width="15" height="15" rx="4"/><rect class="q" x="538" y="191" width="15" height="15" rx="4"/>
+  <rect class="i" x="634" y="72" width="230" height="150" rx="11"/>
+  <path class="q" d="M749 222v24M713 248h72"/>
+  <rect class="t" x="678" y="182" width="142" height="29" rx="9"/><rect class="t" x="686" y="189" width="15" height="15" rx="4"/><rect class="t" x="708" y="189" width="15" height="15" rx="4"/><rect class="t" x="730" y="189" width="15" height="15" rx="4"/><rect class="t" x="752" y="189" width="15" height="15" rx="4"/><rect class="t" x="774" y="189" width="15" height="15" rx="4"/><rect class="t" x="796" y="189" width="15" height="15" rx="4"/>
+  <path class="q" d="M372 62h58M532 62h24M566 62h24"/>
+  <path class="t" d="m343 141-8 7 8 7M617 141l8 7-8 7"/>
+</svg>

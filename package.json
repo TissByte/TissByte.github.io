@@ -11,6 +11,8 @@
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve.mjs",
     "contrast": "node scripts/contrast.mjs",
+    "studio": "node scripts/studio.mjs",
+    "check": "npm run -s build && npm run -s contrast && npm run -s studio",
     "standalone": "node scripts/build.mjs && node scripts/standalone.mjs"
   }
 }
