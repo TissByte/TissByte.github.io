@@ -65,7 +65,7 @@ const onSurface = tinted;
 const onPlate = lift(T.plateLight);
 const onWell = lift(T.wellLight);
 // a card's plate catches its project's colour: at most 7 % of the accent, in the bottom-left corner
-const ACCENTS = { castlebomb: '#ee8a3c', supervisor: '#6fb0f2', cleaning: '#5ad1c4', dock: '#e0b25e', mobimount: '#4cc2ff', studio: '#a99dff' };
+const ACCENTS = { castlebomb: '#ee8a3c', turretgarden: '#f2c063', supervisor: '#6fb0f2', cleaning: '#5ad1c4', dock: '#e0b25e', mobimount: '#4cc2ff', studio: '#a99dff' };
 for (const [name, h] of Object.entries(ACCENTS)) {
   const bg = lift(over(hex(h), 0.07, T.plateLight));
   check(`ink-2 on the ${name} card (accent glow)`, T.ink2, bg, 7);

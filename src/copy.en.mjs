@@ -10,7 +10,7 @@ export default {
   meta: {
     title: 'TissByte: Hand-woven software. Built for fun.',
     description:
-      'TissByte is a small software initiative from France. We make Mac tools and games: CastleBomb, Claude AI Supervisor, MacOS Dock, TissByte Cleaning and MobiMount.',
+      'TissByte is a small software initiative from France. We make Mac tools and games: CastleBomb, Turret Garden, Claude AI Supervisor, MacOS Dock, TissByte Cleaning and MobiMount.',
     ogAlt: 'TissByte: a chrome italic “TB” monogram on a black background.',
   },
 
@@ -77,6 +77,28 @@ export default {
         specs: [
           ['Engine', 'Godot 4.7.2, statically typed GDScript'],
           ['Platforms', 'macOS first (Apple silicon and Intel), Android later'],
+        ],
+      },
+      turretgarden: {
+        name: 'Turret Garden',
+        tagline: 'Hold the road: raise turrets of liquid metal, step down into the street yourself, and stop the Convoy before it reaches the heart of each world.',
+        summary:
+          'Turret Garden is our second game, a tower defence across ten worlds. Each one has a heart it cannot lose (a keep, a lighthouse, the rocket home), and a Convoy of armoured vehicles is on its way to flatten it. You set turrets along the road, send a warden down to fight beside them, and every victory weaves a cloth of its own that you keep. It is still on the bench: it plays from start to finish, but nobody outside the studio has tried it yet.',
+        artAlt: 'Turret Garden: by night, a control tower with a lit ring under its cab stands under a column of teal light, in front of a city of lit windows and flying taxis.',
+        versionLabel: 'Current build',
+        versionNote: 'not published yet',
+        highlights: [
+          ['Ten worlds, ten rules', 'A medieval town, a corsair archipelago, a giants’ forge, a base on the moon. Each has its own convoy, its own machine to work and a Leviathan of its own.'],
+          ['The Convoy shoots back', 'Rams, guns and drones break your turrets. Mend them, move them, or lose the road.'],
+          ['A warden on foot', 'Four wardens to choose from. Walk the street, aim by hand and use their power at the right moment.'],
+          ['Every win weaves a cloth', 'Each card you pick leaves a thread. Win, and the cloth is yours to wear on the next run, to unravel or to weave again.'],
+          ['The Long Night', 'A run with no last wave: the Leviathans come one after another, and each one you fell costs you a pact.'],
+          ['Never the same run twice', 'Roads, waves and omens are drawn again every time.'],
+        ],
+        specs: [
+          ['Engine', 'Godot 4.7.2, statically typed GDScript'],
+          ['Platforms', 'macOS first (Apple silicon and Intel)'],
+          ['Languages', 'French and English'],
         ],
       },
       supervisor: {

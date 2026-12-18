@@ -12,7 +12,7 @@ export default {
   meta: {
     title: 'TissByte : Des logiciels tissés main. Faits pour le plaisir.',
     description:
-      'TissByte est une petite initiative logicielle française. Nous faisons des outils et des jeux pour Mac : CastleBomb, Claude AI Supervisor, MacOS Dock, TissByte Cleaning et MobiMount.',
+      'TissByte est une petite initiative logicielle française. Nous faisons des outils et des jeux pour Mac : CastleBomb, Turret Garden, Claude AI Supervisor, MacOS Dock, TissByte Cleaning et MobiMount.',
     ogAlt: 'TissByte : un monogramme « TB » chromé, en italique, sur fond noir.',
   },
 
@@ -79,6 +79,28 @@ export default {
         specs: [
           ['Moteur', 'Godot 4.7.2, GDScript à typage statique'],
           ['Plateformes', 'macOS d’abord (Apple silicon et Intel), Android ensuite'],
+        ],
+      },
+      turretgarden: {
+        name: 'Turret Garden',
+        tagline: 'Tenez la route : dressez des tourelles de métal liquide, descendez vous-même dans la rue et arrêtez le Convoi avant qu’il n’atteigne le cœur de chaque monde.',
+        summary:
+          'Turret Garden est notre deuxième jeu, un tower defense à travers dix mondes. Chacun a un cœur qu’il ne peut pas perdre (un donjon, un phare, la fusée du retour), et un Convoi de véhicules blindés vient le mettre à plat. Vous posez des tourelles le long de la route, vous envoyez un gardien se battre à leurs côtés, et chaque victoire tisse une étoffe unique que vous gardez. Il est encore sur l’établi : il se joue du début à la fin, mais personne en dehors du studio ne l’a encore essayé.',
+        artAlt: 'Turret Garden : de nuit, une tour de contrôle à l’anneau éclairé se dresse sous une colonne de lumière turquoise, devant une ville aux fenêtres allumées et ses taxis volants.',
+        versionLabel: 'Version en cours',
+        versionNote: 'pas encore publiée',
+        highlights: [
+          ['Dix mondes, dix règles', 'Un bourg médiéval, un archipel corsaire, une forge de géants, une base sur la Lune. Chacun a son convoi, sa machine à actionner et son propre Léviathan.'],
+          ['Le Convoi riposte', 'Béliers, canons et drones cassent vos tourelles. Réparez-les, déplacez-les, ou perdez la route.'],
+          ['Un gardien à pied', 'Quatre gardiens au choix. Marchez dans la rue, visez à la main et lancez leur capacité au bon moment.'],
+          ['Chaque victoire tisse une étoffe', 'Chaque carte choisie laisse un fil. Gagnez, et l’étoffe est à vous : à porter à la partie suivante, à défaire ou à retisser.'],
+          ['La Longue Nuit', 'Une partie sans dernière vague : les Léviathans se succèdent, et chacun de ceux que vous abattez vous coûte un pacte.'],
+          ['Jamais deux fois la même partie', 'Routes, vagues et dépêches sont tirées à nouveau à chaque fois.'],
+        ],
+        specs: [
+          ['Moteur', 'Godot 4.7.2, GDScript à typage statique'],
+          ['Plateformes', 'macOS d’abord (Apple silicon et Intel)'],
+          ['Langues', 'Français et anglais'],
         ],
       },
       supervisor: {
