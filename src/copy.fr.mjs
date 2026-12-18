@@ -1,5 +1,5 @@
 // Copie française. Même structure que copy.en.mjs (le build compare les deux et échoue au moindre écart).
-// Les valeurs sont du HTML de confiance : seuls <abbr>, <code>, <em>, <strong>, &amp; sont utilisés.
+// Les valeurs sont du HTML de confiance : seuls <a>, <abbr>, <code>, <em>, <strong>, &amp; sont utilisés.
 // Placeholders : {dockLanguages} {year} {version} {name}
 //
 // Voix : simple, un peu pince-sans-rire, « nous », vouvoiement. On dit la chose précise, pas de slogans.
@@ -19,6 +19,7 @@ export default {
   a11y: {
     skip: 'Aller au contenu',
     mainNav: 'Navigation principale',
+    footerNav: 'Pied de page',
     close: 'Fermer',
     language: 'Langue',
     details: 'Détails : {name}',
@@ -27,12 +28,12 @@ export default {
     download: 'Télécharger {name} pour macOS',
   },
 
-  nav: { home: 'Accueil', projects: 'Produits', principles: 'Principes' },
+  nav: { home: 'Accueil', projects: 'Produits', install: 'Installer' },
 
   hero: {
     title1: 'Des logiciels tissés main.',
     title2: 'Faits pour le plaisir.',
-    lead: 'Nous faisons des outils et des jeux pour Mac, pour le plaisir, et pour nous simplifier un peu la vie.',
+    lead: 'Des apps et des jeux pour Mac, faits en France. Les apps se téléchargent juste en dessous.',
     ctaGithub: 'Nous suivre sur GitHub',
     ctaContact: 'Nous contacter',
     bannerAlt: 'TissByte : un monogramme « TB » chromé, en italique, sur fond noir.',
@@ -45,14 +46,11 @@ export default {
     sourceLabel: 'Source',
     download: 'Télécharger',
     details: 'Détails',
-    shelfReady: { title: 'Prêtes à télécharger', note: 'Signées ad hoc, pas notarisées : chaque page de téléchargement explique comment les ouvrir.' },
-    shelfBench: { title: 'Encore sur l’établi', note: 'Pas encore de téléchargement public. L’un d’eux vous intéresse ? Écrivez-nous.' },
     viewRepo: 'Voir sur GitHub',
-    kinds: { game: 'Jeu', app: 'App macOS', utility: 'Utilitaire', lab: 'Expérience' },
+    kinds: { game: 'Jeu', app: 'App macOS', utility: 'Utilitaire' },
     statuses: {
       development: 'En développement',
       released: 'Disponible',
-      lab: 'Au labo',
       unpublished: 'Non publié',
     },
     labels: { version: 'Version', status: 'Statut', platform: 'Plateforme' },
@@ -72,8 +70,6 @@ export default {
           ['La ville fait l’économie', 'Maisons, fermes et ateliers sortent de terre pendant que la bataille se déroule. Perdez un bâtiment et vous perdez ce qu’il produisait.'],
           ['Les soldats sont vos propres gens', 'Chaque compagnie entraînée, ce sont quelques bras de moins à la maison : impossible d’avoir à la fois une armée et une ville. Il faut choisir.'],
           ['Les machines de siège visent seules', 'Vous les hissez en position et leur désignez une cible. Elles tirent d’elles-mêmes, et le vent dévie chaque tir.'],
-          ['Brouillard de guerre', 'Vous ne voyez que ce que voient vos gens. Envoyez des éclaireurs d’abord, ou avancez à l’aveugle.'],
-          ['Pas de triche', 'L’ordinateur joue avec la même économie, les mêmes règles et le même brouillard que vous.'],
           ['Jamais deux fois la même carte', 'Chaque bataille est générée : collines, eau, forêts, météo et saison.'],
         ],
         specs: [
@@ -83,7 +79,7 @@ export default {
       },
       turretgarden: {
         name: 'Turret Garden',
-        tagline: 'Tenez la route : dressez des tourelles de métal liquide, descendez vous-même dans la rue et arrêtez le Convoi avant qu’il n’atteigne le cœur de chaque monde.',
+        tagline: 'Un tower defense à travers dix mondes : posez vos tourelles, descendez dans la rue et arrêtez le Convoi.',
         summary:
           'Turret Garden est notre deuxième jeu, un tower defense à travers dix mondes. Chacun a un cœur qu’il ne peut pas perdre (un donjon, un phare, la fusée du retour), et un Convoi de véhicules blindés vient le mettre à plat. Vous posez des tourelles le long de la route, vous envoyez un gardien se battre à leurs côtés, et chaque victoire tisse une étoffe unique que vous gardez. Il est encore sur l’établi : il se joue du début à la fin, mais personne en dehors du studio ne l’a encore essayé.',
         artAlt: 'Turret Garden : de nuit, une tour de contrôle à l’anneau éclairé se dresse sous une colonne de lumière turquoise, devant une ville aux fenêtres allumées et ses taxis volants.',
@@ -94,8 +90,6 @@ export default {
           ['Le Convoi riposte', 'Béliers, canons et drones cassent vos tourelles. Réparez-les, déplacez-les, ou perdez la route.'],
           ['Un gardien à pied', 'Quatre gardiens au choix. Marchez dans la rue, visez à la main et lancez leur capacité au bon moment.'],
           ['Chaque victoire tisse une étoffe', 'Chaque carte choisie laisse un fil. Gagnez, et l’étoffe est à vous : à porter à la partie suivante, à défaire ou à retisser.'],
-          ['La Longue Nuit', 'Une partie sans dernière vague : les Léviathans se succèdent, et chacun de ceux que vous abattez vous coûte un pacte.'],
-          ['Jamais deux fois la même partie', 'Routes, vagues et dépêches sont tirées à nouveau à chaque fois.'],
         ],
         specs: [
           ['Moteur', 'Godot 4.7.2, GDScript à typage statique'],
@@ -105,7 +99,7 @@ export default {
       },
       supervisor: {
         name: 'Claude AI Supervisor',
-        tagline: 'La tour de contrôle de Claude Code : chaque agent, chaque modèle, chaque token, d’un coup d’œil.',
+        tagline: 'Suivez vos projets Claude Code depuis la barre des menus : quota, agents en cours et réglages.',
         summary:
           'Claude AI Supervisor garde un œil sur tous les projets Claude Code qui tournent sur votre Mac. Il montre quelle part de votre quota hebdomadaire chacun consomme, quels agents sont occupés en ce moment et quand le quota se réinitialise, et il vous laisse régler les paramètres projet par projet. C’est une application de barre des menus, le cockpit, posée sur un petit outil en ligne de commande appelé <code>sup</code>.',
         artAlt:
@@ -123,13 +117,10 @@ export default {
           'La fenêtre À propos.',
         ],
         highlights: [
-          ['Tout voir', 'La semaine et la session de 5 heures, telles que les montre <code>/usage</code>, avec un compte à rebours en direct. Chaque session et chaque sous-agent aussi : sa tâche, son modèle, ses tokens, sa vitesse et le remplissage de son contexte.'],
-          ['Un tableau de bord à votre façon', 'Déplacez, redimensionnez et colorez les widgets, retirez ceux dont vous n’avez pas besoin ou créez les vôtres. Le panneau de la barre des menus se personnalise aussi.'],
-          ['Répartir la semaine', 'Donnez à chaque projet une part du quota avec une barre à faire glisser, et repérez ceux qui seront à sec avant la réinitialisation.'],
-          ['Piloter', 'Changez le modèle, le modèle des sous-agents, l’effort ou les permissions d’un projet en un clic. Ou laissez le pilote automatique ménager un projet dont le quota s’épuise.'],
-          ['Des conseils concrets', 'Ralentir. Lancer <code>/compact</code> sur un contexte surchargé. Réveiller une session endormie.'],
-          ['Il ne coûte rien à faire tourner', 'Il lit des fichiers sur votre Mac, n’ouvre aucune connexion réseau et n’appelle aucun modèle : il ne consomme donc aucun token par lui-même. La boîte d’instructions, facultative et désactivée par défaut, peut lancer un tour qui en consomme. La désinstallation retire tout.'],
-          ['Un mot sur la signature', 'L’application est signée ad hoc, pas notarisée : macOS vous demande donc de confirmer le premier lancement. La page de téléchargement vous guide pas à pas.'],
+          ["Tout voir", "La semaine et la session de 5 heures, avec un compte à rebours en direct. Pour chaque session et sous-agent : sa tâche, son modèle, ses tokens et le remplissage de son contexte."],
+          ["Répartir la semaine", "Donnez à chaque projet une part du quota, et repérez ceux qui seront à sec avant la réinitialisation."],
+          ["Piloter", "Changez le modèle, l’effort ou les permissions d’un projet en un clic, ou laissez le pilote automatique ménager un projet dont le quota s’épuise."],
+          ["Local", "Par lui-même, il n’ouvre aucune connexion réseau et n’appelle aucun modèle : il lit des fichiers sur votre Mac."],
         ],
         specs: [
           ['Prérequis', 'Apple silicon, macOS 14 ou plus récent, Claude Code, python3 3.9+'],
@@ -150,12 +141,11 @@ export default {
           'Le vrai Dock reste sur votre écran principal. MacOS Dock en garde un sur chacun des autres.',
         ],
         highlights: [
-          ['Liquid Glass', 'Le même matériau que le Dock de macOS 26, avec une transparence réglable (un simple flou sur les systèmes plus anciens) et la teinte de votre choix.'],
-          ['Vos apps y sont déjà', 'Tout ce qui est épinglé dans votre Dock au premier lancement, plus tout ce qui tourne, avec un point sous les apps ouvertes.'],
-          ['Se comporte comme l’original', 'Agrandissement, icônes qui rebondissent, piles, Corbeille, masquage automatique et apps récentes.'],
-          ['Extras facultatifs', 'Garder les fenêtres agrandies à l’écart de la barre, donner une vignette aux fenêtres réduites, afficher les pastilles de notification. Ils demandent l’autorisation Accessibilité, et c’est à vous de décider de l’accorder.'],
-          ['{dockLanguages} langues', 'Anglais, français, allemand, espagnol, italien, japonais et chinois simplifié.'],
-          ['Écrit très peu', 'Seulement ses propres préférences et ses rapports de plantage.'],
+          ["Liquid Glass", "Le matériau du Dock de macOS 26, avec une transparence réglable et la teinte de votre choix. Un simple flou sur les systèmes plus anciens."],
+          ["Se comporte comme l’original", "Agrandissement, icônes qui rebondissent, piles, Corbeille, masquage automatique et apps récentes."],
+          ["Vos apps y sont déjà", "Tout ce qui est épinglé dans votre Dock au premier lancement, plus tout ce qui tourne."],
+          ["Extras facultatifs", "Fenêtres agrandies tenues à l’écart de la barre, vignettes des fenêtres réduites, pastilles de notification. Ils demandent l’autorisation Accessibilité."],
+          ["{dockLanguages} langues", "Anglais, français, allemand, espagnol, italien, japonais et chinois simplifié."],
         ],
         specs: [
           ['Prérequis', 'macOS 13 ou plus récent, Apple silicon ou Intel, au moins deux écrans'],
@@ -167,9 +157,9 @@ export default {
       },
       cleaning: {
         name: 'TissByte Cleaning',
-        tagline: 'Un nettoyeur de Mac qui sait ce qu’il sait, dit où il doute, et peut toujours tout remettre en place.',
+        tagline: 'Un nettoyeur de Mac qui indique sa certitude pour chaque élément, et ne supprime que ce qu’il peut restaurer.',
         summary:
-          'TissByte Cleaning trouve ce dont votre Mac n’a plus besoin, vous dit à quel point il en est sûr et pourquoi, et ne supprime que ce qu’il peut remettre en place. C’est une app macOS, avec un jumeau en ligne de commande appelé <code>tbclean</code>, construite sur une idée : un nettoyeur ne mérite la confiance que s’il sait dire « j’en suis sûr » et « je n’en suis pas sûr », et le pense dans les deux cas. Tout est parti d’un vrai grand ménage, le Mac d’un développeur rempli à 92 %, dont 80 Go de traces de profilage dans un dossier temporaire qu’aucun nettoyeur n’affiche.',
+          "TissByte Cleaning trouve ce dont votre Mac n’a plus besoin, vous dit à quel point il en est sûr et pourquoi, et ne supprime que ce qu’il peut remettre en place. C’est une app macOS, avec un jumeau en ligne de commande appelé <code>tbclean</code>.",
         artAlt:
           'TissByte Cleaning : une icône d’app noir mat montrant un disque chromé rempli à l’échelle, à côté du monogramme TissByte, du nom en chrome et des quatre niveaux de confiance : Sûr, Probable, Pas sûr et Protégé.',
         galleryLabel: 'Captures d’écran (données de démonstration)',
@@ -185,13 +175,11 @@ export default {
           'Statistiques : l’espace libre dans le temps avec sa prévision, la santé du stockage et un repère à chaque nettoyage.',
         ],
         highlights: [
-          ['Quatre niveaux', 'Chaque résultat tombe dans Sûr, Probable, Pas sûr ou Protégé. Seul « Sûr » est coché pour le nettoyage en un clic, et ce que le moteur ne sait pas identifier n’est jamais proposé à la suppression. Les trois premiers sont côte à côte, chacun avec son total ; les éléments protégés se replient dessous.'],
-          ['Il montre son raisonnement', 'Chaque résultat vient avec les indices derrière sa confiance (« son outil le régénère », « non ouvert depuis 94 jours », « un script ailleurs le mentionne ») et ses doutes nommés. Quand un oui ou un non peut en lever un, il pose la question, s’en souvient et réévalue sur-le-champ.'],
-          ['Sûr par construction', 'Neuf contrôles, le Guardian, décident quand un résultat est construit, puis de nouveau, de zéro, à l’instant de la suppression. Tout ce qui n’est pas strictement régénérable va dans le Safety Net : restaurable 30 jours, annulation en un clic. Quand l’un refuse, les étapes pour débloquer l’élément sont indiquées.'],
-          ['Malin pour les développeurs', 'Dossiers de build repérés par leur fichier marqueur, conscient de git (le travail non commité protège un dossier), worktrees obsolètes, Xcode, caches de paquets, Docker et tous les modèles d’IA locaux, avec qui les référence encore.'],
-          ['Où est passé le disque ?', 'Tout le volume à l’échelle, Space Lens en blocs ou en bulles, et de vraies statistiques : l’espace libre dans le temps avec prévision de disque plein, la santé du stockage et ce qui grossit. On peut aussi nettoyer depuis la carte : le Guardian juge l’élément d’abord.'],
-          ['Un désinstallateur qui montre son travail', 'Une app et tout ce qu’elle a laissé dans votre Bibliothèque, chaque chemin avec la façon dont il a été rattaché. Ce qui ressemble à vos données n’est jamais coché pour vous.'],
-          ['Privé', 'Il lit des fichiers sur votre Mac et n’en envoie rien. Pas de compte, pas de mesure d’audience : il ne se connecte que si vous lui demandez de chercher une mise à jour, et la désinstallation retire tout ce qu’il a écrit.'],
+          ["Quatre niveaux de confiance", "Chaque résultat est classé Sûr, Probable, Pas sûr ou Protégé. Seul « Sûr » est coché d’avance."],
+          ["Il montre son raisonnement", "Chaque résultat vient avec les indices derrière sa confiance, et ses doutes. Quand un oui ou un non peut en lever un, il pose la question."],
+          ["Tout peut revenir", "Ce qui n’est pas strictement régénérable va dans le Safety Net : restaurable 30 jours, annulation en un clic."],
+          ["Pensé aussi pour les développeurs", "Dossiers de build, worktrees obsolètes, Xcode, caches de paquets, Docker et modèles d’IA locaux. Le travail non commité protège un dossier."],
+          ["Privé", "Il lit des fichiers sur votre Mac et n’en envoie rien. Pas de compte, pas de mesure d’audience."],
         ],
         specs: [
           ['Prérequis', 'macOS 14 ou plus récent (le rendu Liquid Glass demande macOS 26, les systèmes plus anciens ont un flou)'],
@@ -202,7 +190,7 @@ export default {
       },
       mobimount: {
         name: 'MobiMount',
-        tagline: 'Les fichiers de votre téléphone Android dans une fenêtre et dans le Finder. Sans extension du noyau, sans mot de passe administrateur, sans option développeur.',
+        tagline: 'Les fichiers de votre téléphone Android, dans une fenêtre et dans le Finder.',
         summary:
           'macOS ne gère pas Android : branchez un téléphone et rien ne se passe. MobiMount relie deux choses déjà présentes, le cadre logiciel d’Apple pour les appareils photo, capable de parler MTP (le protocole de transfert de fichiers d’Android) à un téléphone branché, et le client WebDAV intégré à macOS. Une petite app de barre des menus et un serveur local font la traduction : le téléphone s’ouvre dans sa propre fenêtre et apparaît dans le Finder.',
         highlights: [
@@ -220,25 +208,6 @@ export default {
           ['Limites', 'Un téléphone à la fois, et seulement son premier espace de stockage'],
         ],
       },
-      studio: {
-        name: 'TissByte Gaming Studio',
-        tagline: 'Un studio de jeux à base d’IA : des agents spécialisés, un seul pipeline et un niveau d’exigence visuel.',
-        summary:
-          'Un ensemble de rôles d’agents spécialisés, avec un processus commun et un niveau d’exigence, qui fabriquent des jeux sous la direction d’un humain. Il vit pour l’instant dans CastleBomb, et aura son propre dépôt dès qu’un deuxième projet en aura besoin.',
-        artAlt: 'Un schéma du pipeline du studio en six étapes : diriger, réaliser, relire, contrôler, valider et fusionner.',
-        pipeline: ['Diriger', 'Réaliser', 'Relire', 'Contrôler', 'Valider', 'Fusionner'],
-        highlights: [
-          ['Le propriétaire décide', 'Un humain donne la direction et choisit entre des options rendues à l’écran. Le studio conteste, conçoit, construit, relit et livre.'],
-          ['Beaucoup de rôles', 'Une soixantaine : directeurs, concepteurs, artistes, programmeurs, relecteurs, <abbr title="assurance qualité">QA</abbr> et juges, chacun avec ses propres consignes, ses outils et son modèle.'],
-          ['Un seul pipeline', 'Construction, relecture indépendante, barrière de fusion, validation, pull request fusionnée en squash. Rien n’est fusionné parce qu’un constructeur l’a dit.'],
-          ['Une exigence visuelle', 'L’art est jugé par rapport à une banque d’images approuvée, et il ne sort qu’à 9 sur 10, sinon pas du tout.'],
-        ],
-        specs: [
-          ['Statut', 'Un espace réservé pour l’instant ; la sortie de CastleBomb est prévue'],
-          ['Vit aujourd’hui dans', 'Le dossier <code>.studio</code> de CastleBomb'],
-          ['Fournira', 'Un studio installable, une barrière de fusion pour les projets Godot, un jugement visuel et une chaîne d’assets sans risque de licence'],
-        ],
-      },
     },
   },
 
@@ -253,35 +222,22 @@ export default {
     plain: 'Nous contacter :',
   },
 
-  // La bande de clôture : ce sur quoi vous pouvez compter. La vie privée d’abord, exprès.
-  promises: {
-    title: 'Ce sur quoi vous pouvez compter',
-    items: [
-      {
-        icon: 'lock',
-        title: 'Rien ne quitte votre Mac',
-        text: 'Nos apps n’envoient rien sur vous ni sur vos fichiers. Tout changement vous est annoncé avant d’être fait, et la désinstallation ne laisse rien.',
-        more: 'Ni compte ni statistiques d’usage. TissByte Cleaning ne se connecte que si vous lui demandez de chercher une mise à jour, et chez lui ce qui ne se reconstruit pas à coup sûr attend 30 jours dans un Safety Net, à un clic du retour.',
-      },
-      {
-        icon: 'chip',
-        title: 'Natives, par choix',
-        text: 'Du Swift et de l’AppKit, sans Xcode à installer. Quand un script suffit, du Python pur, sans aucune dépendance.',
-        more: 'macOS Dock est écrit en Swift 6. MobiMount ne demande ni extension du noyau ni mot de passe administrateur : rien ne touche votre téléphone sans vous.',
-      },
-      {
-        icon: 'check',
-        title: 'Les limites, dites d’emblée',
-        text: 'Chaque README expose les siennes. Nos builds sont signés ad hoc, non notarisés : nous le disons, et montrons comment les ouvrir.',
-        more: 'Au premier lancement, macOS vous demande de confirmer. Chaque produit affiche aussi où il en est : disponible, en développement ou encore au labo.',
-      },
-      {
-        icon: 'flask',
-        title: 'Éprouvé avant d’être montré',
-        text: 'Les règles du jeu reposent sur un moteur déterministe, testé et équilibré machine contre machine. Dans son code, un avertissement vaut une erreur.',
-        more: 'Dans notre studio de jeux, une relecture indépendante et une validation précèdent toute fusion. Rien n’entre sur la seule parole de son auteur.',
-      },
+  // Ce qu’il faut une fois le téléchargement fait : passer le premier lancement d’une app non notarisée.
+  install: {
+    title: 'Ouvrir une app la première fois',
+    intro: 'Nos apps sont signées ad hoc et ne passent pas par la notarisation d’Apple : macOS bloque donc le premier lancement. Cela n’arrive qu’une fois par app.',
+    steps: [
+      ['Installez-la', 'Ouvrez l’image disque ou le zip, puis glissez l’app dans Applications.'],
+      ['Lancez-la une fois', 'macOS indique qu’il ne peut pas vérifier l’app. Fermez ce message.'],
+      ['Autorisez-la', 'Dans Réglages Système, Confidentialité et sécurité, descendez jusqu’à Sécurité et choisissez « Ouvrir quand même ».'],
     ],
+    note: 'Sur macOS 14 ou plus ancien, faites plutôt un clic droit sur l’app, puis Ouvrir. Une fois autorisée, elle s’ouvre comme n’importe quelle autre.',
+  },
+
+  // What is still being made: no download yet.
+  bench: {
+    eyebrow: 'Sur l’établi',
+    note: 'Pas encore de téléchargement public. L’un d’eux vous intéresse ? Écrivez-nous.',
   },
 
   footer: {

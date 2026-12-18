@@ -15,8 +15,7 @@ export const site = {
   year: 2026,
 };
 
-// accent = the card's glow (never used for text, so contrast is unaffected).
-// The status badge does not use it: its colour belongs to the status (released, development, lab), not to the project.
+// The status badge's colour belongs to the status (released, development), never to the project.
 // releases: the public "<Product>-Releases" repository that only carries a project's builds. Every project that has one
 // gets the same "Download" key, on its card and in its sheet, pointing at the latest release there.
 // public:true shows a "View on GitHub" link to https://github.com/TissByte/<repo>; false shows nothing about the sources.
@@ -28,7 +27,6 @@ export const projects = [
     version: '0.1.1',
     repo: 'CastleBomb',
     public: false,
-    accent: '#ee8a3c',
     stack: ['Godot 4', 'GDScript', 'macOS'],
     platform: 'macOS',
     icon: 'photo', // cut from the project's own artwork
@@ -41,7 +39,6 @@ export const projects = [
     version: '0.0.1',
     repo: 'TurretGarden',
     public: false,
-    accent: '#f2c063',
     stack: ['Godot 4', 'GDScript', 'macOS'],
     platform: 'macOS',
     icon: 'photo', // cut from the project's own artwork
@@ -55,7 +52,6 @@ export const projects = [
     repo: 'claude-ai-supervisor',
     public: false,
     releases: 'Claude-AI-Supervisor-Releases',
-    accent: '#6fb0f2',
     stack: ['Swift + Python', 'macOS 14+', 'Menu bar + CLI'], // the app's own About window credits Swift, SwiftUI and Python
     platform: 'macOS 14+',
     icon: 'app',
@@ -82,7 +78,6 @@ export const projects = [
     repo: 'TissByte-MacOs-Cleaning',
     public: false,
     releases: 'TissByte-Cleaning-Releases',
-    accent: '#5ad1c4',
     stack: ['Swift', 'macOS 14+', 'App + CLI'],
     platform: 'macOS 14+',
     icon: 'app',
@@ -108,7 +103,6 @@ export const projects = [
     repo: 'MacOS-Dock',
     public: false,
     releases: 'MacOS-Dock-Releases',
-    accent: '#e0b25e',
     stack: ['Swift 6', 'macOS 13+', 'Liquid Glass'],
     platform: 'macOS 13+',
     icon: 'app',
@@ -128,22 +122,10 @@ export const projects = [
     repo: 'MobiMount',
     public: false,
     releases: 'MobiMount-Releases',
-    accent: '#4cc2ff',
     stack: ['Swift + Python', 'macOS 14+', 'Android'],
     platform: 'macOS 14+ · Android',
     icon: 'app',
     art: { kind: 'img', name: 'mobimount-window', w: 1600, h: 1057, small: 900, pos: '50% 0%', ratio: '1600 / 1057' },
-  },
-  {
-    id: 'studio',
-    kind: 'lab',
-    status: 'lab',
-    version: null,
-    repo: 'tissbyte-gaming-studio',
-    public: false,
-    accent: '#a99dff',
-    stack: ['AI agents', 'Claude Code', 'Godot'],
-    art: { kind: 'pipeline', ratio: '3 / 1' },
   },
 ];
 
