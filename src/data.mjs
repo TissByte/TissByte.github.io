@@ -35,10 +35,11 @@ export const projects = [
   {
     id: 'turretgarden',
     kind: 'game',
-    status: 'development',
-    version: '0.0.1',
+    status: 'released',
+    version: '0.1.0',
     repo: 'TurretGarden',
     public: false,
+    releases: 'TurretGarden-Releases',
     stack: ['Godot 4', 'GDScript', 'macOS'],
     platform: 'macOS',
     icon: 'photo', // cut from the project's own artwork
