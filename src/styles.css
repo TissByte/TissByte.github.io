@@ -8,9 +8,9 @@
    ===================================================================== */
 
 :root {
-  --pass: 10s linear(0, .19, .32, .395, .45, .5, .55, .605, .68, .81, 1) .8s infinite backwards; /* the clock of the one light: it
-    crosses in 4s, braking over the monogram, then rests 6s. main.js (BRAKE) follows the same curve */
-  --line: linear-gradient(90deg, transparent 44%, rgb(255 248 230 / .95) 50%, transparent 56%) 100% 0 / 300% 100% no-repeat,
+  --pass: 18s linear(0, .19, .32, .395, .45, .5, .55, .605, .68, .81, 1) 1.4s infinite backwards; /* the clock of the one light: it
+    crosses in 7s, braking over the monogram, then rests 11s. Slow and rare: it should be noticed, not watched. main.js (BRAKE) follows the same curve */
+  --line: linear-gradient(90deg, transparent 44%, rgb(255 248 230 / .6) 50%, transparent 56%) 100% 0 / 300% 100% no-repeat,
     linear-gradient(90deg, transparent, var(--rule) 7%, rgb(251 233 192 / .9) 50%, var(--rule) 93%, transparent);
   --rule: rgb(251 233 192 / .5);  /* every dividing line: at least 3:1 on the page and on a plate, see scripts/contrast.mjs */
   --gap-section: clamp(44px, 5vw, 64px);  /* the space above and below every section line */
@@ -33,21 +33,21 @@
 
   /* relief. Every plate casts the same shadow toward the bottom right and catches the same light on its
      top left edge; the 1px rim is what keeps it crisp instead of blurry. */
-  --raise-xs: 3px 3px 7px rgb(var(--shade) / .5), -2px -2px 6px rgb(var(--lit) / .05), inset 1px 1px 0 rgb(var(--lit) / .07), 0 0 0 1px rgb(var(--lit) / .1);
-  --raise-sm: 5px 7px 16px rgb(var(--shade) / .36), -4px -4px 12px rgb(var(--lit) / .035), inset 1px 1px 0 rgb(var(--lit) / .08), inset -1px -1px 0 rgb(var(--shade) / .22), 0 0 0 1px rgb(var(--lit) / .1);
-  --raise-md: 14px 18px 44px rgb(var(--shade) / .38), -10px -10px 32px rgb(var(--lit) / .03), inset 1px 1px 0 rgb(var(--lit) / .08), inset -1px -1px 0 rgb(var(--shade) / .25), 0 0 0 1px rgb(var(--lit) / .1);
-  --raise-hover: 16px 18px 34px rgb(var(--shade) / .6), -10px -10px 26px rgb(var(--lit) / .06), inset 1px 1px 0 rgb(var(--lit) / .1), inset -1px -1px 0 rgb(var(--shade) / .25), 0 0 0 1px rgb(var(--lit) / .1);
-  --raise-lg: 24px 26px 54px rgb(var(--shade) / .6), -14px -14px 36px rgb(var(--lit) / .045), inset 1px 1px 0 rgb(var(--lit) / .08), inset -1px -1px 0 rgb(var(--shade) / .25), 0 0 0 1px rgb(var(--lit) / .1);
-  --cut-xs: inset 2px 2px 5px rgb(var(--shade) / .6), inset -2px -2px 4px rgb(var(--lit) / .045), 1px 1px 0 rgb(var(--lit) / .05), 0 0 0 1px rgb(var(--lit) / .13);
-  --cut-sm: inset 4px 4px 9px rgb(var(--shade) / .62), inset -3px -3px 8px rgb(var(--lit) / .045), 1px 1px 0 rgb(var(--lit) / .055), 0 0 0 1px rgb(var(--lit) / .13);
-  --cut-md: inset 8px 10px 24px rgb(var(--shade) / .5), inset -6px -6px 18px rgb(var(--lit) / .04), 1px 1px 0 rgb(var(--lit) / .06), 0 0 0 1px rgb(var(--lit) / .13);
+  --raise-xs: inset 0 1px 0 rgb(var(--lit) / .07), 0 0 0 1px rgb(var(--lit) / .14);
+  --raise-sm: inset 0 1px 0 rgb(var(--lit) / .07), 0 0 0 1px rgb(var(--lit) / .16), 0 6px 12px -8px rgb(var(--shade) / .7);
+  --raise-md: inset 0 1px 0 rgb(var(--lit) / .06), 0 0 0 1px rgb(var(--lit) / .13), 0 28px 48px -36px rgb(var(--shade) / .9);
+  --raise-hover: inset 0 1px 0 rgb(var(--lit) / .1), 0 0 0 1px rgb(var(--lit) / .28), 0 8px 16px -8px rgb(var(--shade) / .8);
+  --raise-lg: inset 0 1px 0 rgb(var(--lit) / .07), 0 0 0 1px rgb(var(--lit) / .16), 0 40px 80px -30px rgb(var(--shade) / .9);
+  --cut-xs: inset 0 1px 2px rgb(var(--shade) / .5), 0 0 0 1px rgb(var(--lit) / .12);
+  --cut-sm: inset 0 2px 4px rgb(var(--shade) / .5), 0 0 0 1px rgb(var(--lit) / .12);
+  --cut-md: inset 0 2px 8px rgb(var(--shade) / .45), 0 0 0 1px rgb(var(--lit) / .11);
 
   /* shape */
-  --r-xs: 9px;    /* a label, a tag */
-  --r-sm: 14px;   /* a key */
-  --r-md: 18px;   /* a well, a menu */
-  --r-lg: 24px;
-  --r-xl: 30px;   /* a plate */
+  --r-xs: 4px;    /* a label, a tag */
+  --r-sm: 7px;    /* a key */
+  --r-md: 10px;   /* a well, a menu */
+  --r-lg: 12px;
+  --r-xl: 14px;   /* a plate */
 
   /* type */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -101,12 +101,12 @@ body::before {
    itself it travels low, under the monogram. The audit (scripts/contrast.mjs, GLOWS) counts its brightest pixel. */
 body::after {
   content: ""; position: fixed; inset: 0 -40vw; /* wider than the screen: it never shows an edge as it moves */ z-index: -1; pointer-events: none;
-  background: radial-gradient(46vmax 30vmax at 50% 100%, rgb(247 226 180 / .1), rgb(247 226 180 / .035) 40%, transparent 70%);
+  background: radial-gradient(46vmax 30vmax at 50% 100%, rgb(247 226 180 / .07), rgb(247 226 180 / .025) 40%, transparent 70%);
   opacity: 0; animation: light-pass var(--pass);
 }
 @keyframes light-pass { 0% { translate: -70vw 0; opacity: 0; } 9.6%, 30.4% { opacity: 1; } 40%, 100% { translate: 70vw 0; opacity: 0; } }
 /* a champagne line catches the light: a bright spot over its resting gradient, moving with it */
-.section::before, .hero__copy::before, .footer::before { animation: line-pass var(--pass); }
+.hero__copy::before, .footer::before { animation: line-pass var(--pass); }
 @keyframes line-pass { 0% { background-position: 100% 0, 0 0; } 40%, 100% { background-position: 0% 0, 0 0; } }
 img, svg, picture { display: block; max-width: 100%; }
 img { height: auto; }
@@ -141,7 +141,7 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: .2em; cu
 /* ------------------------------------------------------------ type */
 h1, h2, h3, h4 { color: var(--ink); text-wrap: balance; }
 /* One scale, each step about a quarter smaller than the one above: hero 1.875rem, section 1.75rem, sheet 1.625rem, shelf 1.5rem, product and step about 1.1rem. Text is 15 to 16px. */
-h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); line-height: 1.15; letter-spacing: -.022em; }
+h2 { font-family: var(--font-serif); font-weight: 300; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem); line-height: 1.1; letter-spacing: -.028em; }
 h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.125rem; line-height: 1.2; letter-spacing: -.005em; }
 p, li { text-wrap: pretty; }
 h1, h2, h3, .kicker span, .stack { font-optical-sizing: auto; font-variant-numeric: lining-nums tabular-nums; }
@@ -154,32 +154,22 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
 :root {
   --pill: linear-gradient(180deg, #162137, #101828);
 }
-.eyebrow {
-  position: absolute; z-index: 1; top: .5px; left: 50%; transform: translate(-50%, -50%); margin: 0; white-space: nowrap;
-  display: inline-flex; align-items: center; min-height: 28px; padding: 0 16px 0 calc(16px + .32em); /* the last letter's spacing counts toward the right side */
-  border: 1px solid transparent; border-radius: var(--r-xs);
-  font-family: var(--font-serif); font-size: .6875rem; line-height: 1; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--champagne);
-  background: var(--pill) padding-box, linear-gradient(90deg, rgb(251 233 192 / .7), rgb(251 233 192 / .3) 28% 72%, rgb(251 233 192 / .7)) border-box;
-  box-shadow: 0 0 0 6px var(--surface), 0 0 0 6px rgb(251 233 192 / 0), 0 0 0 0 rgb(251 233 192 / 0), inset 0 1px 0 rgb(var(--lit) / .06), inset 0 0 0 0 rgb(251 233 192 / 0);
-  animation: pill-glow var(--pass);
+.section { position: relative; padding-block: clamp(34px, 3.6vw, 52px) clamp(18px, 2vw, 28px); } /* about 70px between the end of a list and the next section's hairlines */
+/* A section opens with its name set into a hairline: the line runs up to the word on each side and stops short of
+   it, so the name both belongs to the line and interrupts it. The name is in the light serif, in a metal that runs
+   from platinum to gold. It stays below the headline: the brand comes first. */
+.chapter { position: relative; margin-bottom: clamp(32px, 4vw, 52px); text-align: center; }
+.chapter__title {
+  display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2.4vw, 32px);
+  font-family: var(--font-serif); font-weight: 300; font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2rem); line-height: 1.1; letter-spacing: -.028em;
+  color: transparent; text-shadow: none; background: linear-gradient(180deg, #fdfaf2 12%, #f4e6c0 56%, #e8d3a0 100%); -webkit-background-clip: text; background-clip: text;
 }
-/* as the light passes along the line, the pill lights up all around */
-@keyframes pill-glow {
-  8%, 34%, 100% { box-shadow: 0 0 0 6px var(--surface), 0 0 0 6px rgb(251 233 192 / 0), 0 0 0 0 rgb(251 233 192 / 0), inset 0 1px 0 rgb(var(--lit) / .06), inset 0 0 0 0 rgb(251 233 192 / 0); text-shadow: 0 0 0 transparent; }
-  20% { box-shadow: 0 0 0 6px var(--surface), 0 0 0 6px rgb(251 233 192 / 0), 0 0 16px 2px rgb(251 233 192 / .16), inset 0 1px 0 rgb(var(--lit) / .14), inset 0 0 10px 0 rgb(251 233 192 / .12); text-shadow: 0 0 8px rgb(255 240 204 / .45); }
-}
-
-.section { position: relative; padding-block: var(--gap-section); }
+.chapter__title::before, .chapter__title::after { content: ""; flex: 1 1 0; min-width: 28px; height: 1px; }
+.chapter__title::before { background: linear-gradient(90deg, transparent, var(--rule) 35%, rgb(251 233 192 / .8)); }
+.chapter__title::after { background: linear-gradient(90deg, rgb(251 233 192 / .8), var(--rule) 65%, transparent); }
+.chapter__note { max-width: 46ch; margin: 20px auto 0; font-size: 1.0625rem; line-height: 1.65; color: var(--ink-2); text-wrap: balance; }
 .section--last { padding-bottom: var(--gap-section); }
-/* where a section starts: a lit line, like a thread of champagne */
-.section::before {
-  content: ""; position: absolute; top: 0; left: 50%; width: min(100% - var(--gutter) * 2, var(--maxw)); height: 1px; transform: translateX(-50%);
-  background: var(--line);
-  pointer-events: none;
-}
 /* A section opens with its name on the line above, then a serif title and one plain paragraph. */
-.section-head { margin-bottom: clamp(24px, 3vw, 36px); padding-inline: 8px; }
-.section-head p { max-width: 62ch; margin-top: 10px; font-size: 1rem; line-height: 1.6; }
 /* a link inside a sentence: champagne and underlined, so it never relies on colour alone */
 .steps__note a { color: var(--champagne); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; white-space: nowrap; }
 .steps__note a:hover { text-decoration-thickness: 2px; }
@@ -242,7 +232,7 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
 .status[data-status="development"] .dot::after { animation: halo 3.4s cubic-bezier(.22, .61, .36, 1) infinite; }
 .status[data-status="lab"] .dot::after { animation: halo 3.4s cubic-bezier(.22, .61, .36, 1) 1.7s infinite; }
 @keyframes halo { 0% { transform: scale(1); opacity: .75; } 65%, 100% { transform: scale(3); opacity: 0; } }
-.kicker { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .6875rem; font-weight: 600; line-height: 1.4; letter-spacing: .16em; text-transform: uppercase; color: var(--champagne); }
+.kicker { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .6875rem; font-weight: 500; line-height: 1.4; letter-spacing: .16em; text-transform: uppercase; color: var(--champagne); }
 .kicker span { font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
 
 .tricolor { display: inline-flex; width: 26px; height: 16px; border-radius: 4px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgb(var(--shade) / .5), 1px 1px 0 1px rgb(var(--lit) / .06); }
@@ -298,25 +288,28 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
   color: var(--ink-2); text-decoration: none; transition: color .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease);
 }
 .nav__links a::after, .lang a::after { content: ""; position: absolute; inset: -6px 0; } /* a 44px target around a 32px key */
-.nav__links a { min-width: 44px; padding: 0 16px; font-size: .8125rem; font-weight: 500; letter-spacing: .035em; }
+.nav__links a { min-width: 44px; padding: 0 16px; white-space: nowrap; font-size: .8125rem; font-weight: 500; letter-spacing: .035em; }
 .nav__links a:hover, .lang a:hover { color: var(--ink); }
 .nav__links a[aria-current="true"], .lang a[aria-current="page"] { color: var(--champagne); background: rgb(var(--lit) / .08); box-shadow: inset 0 0 0 1px rgb(var(--lit) / .14); }
 
 /* the language switch, EN | FR: plain links to real pages, nothing is stored */
 .lang { grid-column: 3; justify-self: end; }
 .lang a { min-width: 44px; font-size: .75rem; font-weight: 600; letter-spacing: .09em; }
-@media (max-width: 400px) {
-  .nav__links { gap: 0; }
-  .nav__links a { padding: 0 9px; }
+@media (max-width: 620px) { /* a narrow screen keeps the sections in the menu and drops the way back to the top */
+  .nav__links li:first-child { display: none; }
 }
-@media (max-width: 479px) { /* phones: one row. The switch offers only the other language, beside the centred menu */
+@media (max-width: 539px) {
+  .nav__links { gap: 0; }
+  .nav__links a { padding: 0 6px; font-size: .75rem; letter-spacing: 0; }
+}
+@media (max-width: 479px) { /* phones: one row. The switch offers only the other language, beside the centred menu; the menu keeps the sections and drops the way back to the top */
   .lang a[aria-current="page"] { display: none; }
 }
 @media (max-width: 359px) {
   .nav { grid-template-columns: auto auto; justify-content: space-between; }
   .nav__links { grid-column: 1; }
   .lang { grid-column: 2; }
-  .nav__links a { padding: 0 7px; }
+  .nav__links a { padding: 0 2px; }
 }
 
 /* ------------------------------------------------------------ hero */
@@ -325,7 +318,7 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
    sits on the next line, so the padding below also counts the half of the section pill that rises above that line, with its ring (34px with air),
    and the padding above discounts the room the headline keeps over its letters (2px). overflow-x: the cloth runs past
    the screen edges. */
-.hero { --hero-gap: clamp(20px, 2.8vh, 30px); position: relative; overflow-x: clip; padding-block: calc(var(--nav-h) + 14px) calc(var(--hero-gap) + 34px); }
+.hero { --hero-gap: clamp(20px, 2.8vh, 30px); position: relative; overflow-x: clip; padding-block: calc(var(--nav-h) + 14px) clamp(18px, 2vw, 28px); } /* the same foot as a section, so every title has the same room above it */
 /* The banner is a display, not a framed picture: no border, no recess. The artwork's black melts into the black surface
    (lighten), and its edges dissolve (mask). It develops on load like a
    screen powering up (blur to sharp). */
@@ -348,7 +341,7 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
   mask-image: var(--clear), linear-gradient(transparent, #000 30% 68%, transparent);
 }
 .hero__display::after { /* the same cloth where the light falls */
-  opacity: .72; animation: raking var(--pass);
+  opacity: .4; animation: raking var(--pass);
   -webkit-mask-image: var(--clear), radial-gradient(34% 72% at var(--lx) 46%, #000 12%, transparent 80%);
   mask-image: var(--clear), radial-gradient(34% 72% at var(--lx) 46%, #000 12%, transparent 80%);
 }
@@ -393,10 +386,10 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
 @keyframes display-on { from { opacity: 0; scale: 1.06; filter: blur(16px); } to { opacity: 1; scale: 1; filter: blur(0); } }
 @media (max-width: 700px) {
   /* On a phone the artwork is cropped to its centre so the monogram stays large, with a margin of cloth on each side. */
-  .hero { --hero-gap: 22px; }
+  .hero { --hero-gap: 34px; }
   .hero__display { --h: calc(min(62vw, 280px) * .75); --clear: radial-gradient(calc(var(--h) * .85) calc(var(--h) * .8) at 50% 50%, transparent 55%, #000); padding-block: 20px 8px; }
   .hero__display::before, .hero__display::after { background-size: 12px 12px; } /* a finer weave, so it reads as cloth up close */
-  .hero__display::after { opacity: .55; }
+  .hero__display::after { opacity: .3; }
   .hero__window { width: min(62vw, 280px); margin-inline: auto; }
 }
 .hero__name { /* the name, set small and wide under the monogram: it signs the first screen without competing with the letters */
@@ -406,7 +399,7 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
   background: linear-gradient(100deg, transparent 38%, #fff 47% 53%, transparent 62%) 133% 0 / 300% 100% no-repeat, linear-gradient(#cdbf9d, #cdbf9d);
   -webkit-background-clip: text; background-clip: text; animation: name-shine var(--pass);
 }
-@keyframes name-shine { 0% { background-position: 133% 0, 0 0; } 7.5% { filter: drop-shadow(0 0 0 transparent); } 20% { filter: drop-shadow(0 0 7px rgb(255 240 204 / .55)); } 32.5% { filter: drop-shadow(0 0 0 transparent); } 40%, 100% { background-position: -33% 0, 0 0; } }
+@keyframes name-shine { 0% { background-position: 133% 0, 0 0; } 7.5% { filter: drop-shadow(0 0 0 transparent); } 20% { filter: drop-shadow(0 0 5px rgb(255 240 204 / .28)); } 32.5% { filter: drop-shadow(0 0 0 transparent); } 40%, 100% { background-position: -33% 0, 0 0; } }
 .hero__copy { position: relative; z-index: 5; text-align: center; margin-top: clamp(8px, 1vw, 14px); padding-top: calc(var(--hero-gap) - 2px); } /* z-index: the contact menu opens above what follows */
 .hero__copy::before { /* the section line between the monogram and the headline, like the others */
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
@@ -415,7 +408,7 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
 }
 .hero__title {
   font-family: var(--font-serif); font-weight: 400;
-  font-size: clamp(1.375rem, .95rem + 1.2vw, 1.875rem); /* quieter than the monogram: the first line stays narrower than the logo */
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 1.875rem); /* quieter than the monogram: the first line stays narrower than the logo */
   line-height: 1.02; letter-spacing: -.026em;
 }
 .hero__line { display: block; text-wrap: balance; } /* one sentence per line; each wraps by itself on a phone */
@@ -428,7 +421,6 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
   transition: opacity .9s var(--ease) calc(var(--i) * 80ms + 160ms), translate 1s var(--ease) calc(var(--i) * 80ms + 160ms);
 }
 .js-reveal .hero__title.is-in .w { opacity: 1; translate: 0 0; }
-.hero__lead { margin: clamp(10px, 1.5vh, 16px) auto 0; max-width: 48ch; text-wrap: balance; font-size: clamp(1rem, .97rem + .15vw, 1.0625rem); line-height: 1.55; color: var(--ink-2); }
 .hero__cta { --cta-w: 224px; margin-top: clamp(18px, 2.4vh, 26px); display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 /* both actions: one width, one height, one icon size, one rhythm */
 .hero__cta > .btn, .hero__cta > .contact { width: var(--cta-w); max-width: 100%; }
@@ -444,7 +436,7 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
 }
 .hero__cta .contact .btn {
   color: #161412;
-  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .7) 50%, transparent 60%) 172% 0 / 300% 100% no-repeat, linear-gradient(180deg, #f1ede5, #ddd7cb) border-box;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .38) 50%, transparent 60%) 172% 0 / 300% 100% no-repeat, linear-gradient(180deg, #f1ede5, #ddd7cb) border-box;
   box-shadow: inset 0 1px 0 #fff, 0 14px 26px -16px rgb(var(--shade));
   animation: cta-first var(--pass);
 }
@@ -461,6 +453,34 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
 @keyframes cta-first { 0% { background-position: 172% 0, 0 0; } 40%, 100% { background-position: -122% 0, 0 0; } }
 @keyframes cta-second { 0% { background-position: 222% 0, 0 0, 0 0; } 40%, 100% { background-position: -72% 0, 0 0, 0 0; } }
 
+/* On a wide screen the monogram and the words face each other across a vertical hairline, so neither sits on top of
+   the other: the monogram keeps its presence, the headline its size, and the products show sooner. */
+@media (min-width: 960px) {
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+    padding-inline: max(var(--gutter), calc(50% - var(--maxw) / 2)); padding-block: calc(var(--nav-h) + clamp(44px, 7vh, 76px)) clamp(16px, 3vh, 32px);
+  }
+  .hero__display, .hero__copy { width: auto; margin: 0; }
+  .hero__display { --h: clamp(190px, 21vw, 300px); overflow: visible; }
+  .hero__display::before, .hero__display::after { inset: -30% -20%; }
+  .hero__display::before {
+    -webkit-mask-image: var(--clear), radial-gradient(56% 60% at 50% 50%, #000 30%, transparent 76%);
+    mask-image: var(--clear), radial-gradient(56% 60% at 50% 50%, #000 30%, transparent 76%);
+  }
+  .hero__display::after {
+    -webkit-mask-image: var(--clear), radial-gradient(34% 72% at var(--lx) 46%, #000 12%, transparent 80%), radial-gradient(56% 60% at 50% 50%, #000 30%, transparent 76%);
+    mask-image: var(--clear), radial-gradient(34% 72% at var(--lx) 46%, #000 12%, transparent 80%), radial-gradient(56% 60% at 50% 50%, #000 30%, transparent 76%);
+  }
+  .hero__name { margin-bottom: 0; }
+  .hero__copy { text-align: left; margin-top: 0; padding: 8px 0 8px clamp(48px, 5.5vw, 88px); }
+  .hero__copy::before { top: 0; bottom: 0; left: 0; right: auto; width: 1px; height: auto; animation: none; background: linear-gradient(transparent, var(--rule) 14%, rgb(251 233 192 / .85) 50%, var(--rule) 86%, transparent); }
+  .hero__title { font-size: clamp(1.75rem, 1rem + 1.7vw, 2.5rem); font-weight: 300; line-height: 1.06; letter-spacing: -.03em; }
+  .hero__line--em { font-weight: 300; }
+  .hero__cta { --cta-w: 212px; flex-wrap: nowrap; justify-content: flex-start; margin-top: 34px; }
+  .hero__cta .btn { min-height: 46px; }
+  .contact__panel { left: 0; translate: none; }
+}
+
 /* Contact: a small menu instead of a bare mailto (write, copy, open in Gmail). The address is joined by main.js. */
 .contact { position: relative; display: inline-block; }
 .contact .contact__btn { width: 100%; }
@@ -468,6 +488,7 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
 html:not(.js) .contact__plain { display: inline-flex; }
 html:not(.js) .contact__btn { display: none; }
 .contact__panel { --r: var(--r-md); scroll-margin-block: 16px; position: absolute; z-index: 30; top: calc(100% + 16px); left: 50%; translate: -50% 0; width: min(340px, calc(100vw - 32px)); padding: 10px; text-align: left; box-shadow: var(--raise-lg); }
+.contact__panel.is-floating { top: var(--py); left: var(--px); translate: none; }
 .contact__panel:not([hidden]) { display: grid; gap: 4px; animation: pop-in .3s var(--settle) both; }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-6px); } }
 .contact__addr { margin-bottom: 4px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--concave); box-shadow: var(--cut-sm); font-family: var(--font-mono); font-size: .9375rem; color: var(--ink); word-break: break-all; user-select: all; }
@@ -482,73 +503,75 @@ html:not(.js) .contact__btn { display: none; }
 /* ------------------------------------------------------------ the store
    One column, one line per project, read left to right: icon, name and one sentence, facts, action. The downloadable
    products are one plate under "Products"; the others are a well in their own section, further down. */
-.shelf__list { --r: var(--r-xl); padding: 8px; }
-.shelf__list.well .app:hover { background: rgb(var(--lit) / .02); }
-.section-note { max-width: 62ch; margin-bottom: clamp(20px, 2.6vw, 28px); padding-inline: 8px; }
-#projects .shelf__list { margin-top: clamp(4px, 1vw, 12px); }
+/* A grid of tiles, one per product: the artwork on top, then the icon beside the name, one sentence, the facts and the
+   keys. A product alone on its shelf takes the full width, picture and words side by side. */
+/* Small tiles, one per product, narrower than the monogram: the brand is the large thing on the page, its products a
+   row of objects under it. Four to a row on a desk, two on a phone; a shelf with fewer centres them. Each tile: a
+   picture, the name, one sentence, the facts, one key and a "Details" link. The app's icon is kept for its sheet. */
+/* Tiles of one width, wrapped and centred, so a row that is not full sits in the middle and never leaves a hole on
+   one side. Up to 1040px a shelf is two tiles wide; beyond, it is one row of four, and the tiles grow a little with
+   the screen without ever nearing the monogram. */
+.shelf__list { --tile: 248px; --gap: clamp(16px, 2vw, 24px); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); max-width: calc(var(--tile) * 2 + var(--gap)); margin-inline: auto; }
+.shelf__list > .app { flex: 0 1 var(--tile); min-width: 0; }
+@media (min-width: 1040px) { .shelf__list { --tile: clamp(212px, 15.6vw, 264px); max-width: calc(var(--tile) * 4 + var(--gap) * 3); } }
 .app {
-  position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 14px 22px;
-  padding: 24px clamp(14px, 2.2vw, 26px); border-radius: calc(var(--r-xl) - 8px);
-  cursor: pointer; /* the whole line opens its details (main.js); the button is the keyboard / screen-reader path */
-  transition: background-color .3s var(--ease);
+  --r: var(--r-lg); position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 0 14px 12px;
+  cursor: pointer; /* the whole tile opens its details (main.js); the link is the keyboard / screen-reader path */
+  transition: box-shadow .3s var(--ease), translate .4s var(--settle);
 }
-.app + .app::before { /* a clear line between two products, dissolving before the plate's edges */
-  content: ""; position: absolute; top: 0; left: clamp(14px, 2.2vw, 26px); right: clamp(14px, 2.2vw, 26px); height: 1px;
-  background: linear-gradient(90deg, transparent, var(--rule) 9%, var(--rule) 91%, transparent);
-}
-.app:hover { background: rgb(var(--lit) / .03); }
-.app__icon { width: 64px; height: 64px; transition: transform .35s var(--settle); }
-.app:hover .app__icon { transform: scale(1.05); }
+/* each product in its own colour (--tint, from data.mjs), used sparingly: a hairline along the top of its tile, the
+   one coloured line of its drawing, its kind label. The rim only takes the colour under the pointer. */
+.app::after { content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--tint), transparent); }
+.app:hover { box-shadow: inset 0 1px 0 rgb(var(--lit) / .1), 0 0 0 1px color-mix(in srgb, var(--tint) 70%, rgb(var(--lit) / .2)), 0 14px 30px -14px color-mix(in srgb, var(--tint) 45%, rgb(var(--shade))); translate: 0 -2px; }
+.app__art { flex: none; margin: 0 -14px 14px; aspect-ratio: 16 / 9; overflow: hidden; background: #0b111c; border-bottom: 1px solid rgb(var(--lit) / .1); }
+.app__art img, .app__art svg { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--settle); }
+.app:hover .app__art img { scale: 1.025; }
+/* a game's picture is brought into the page's light: a little less colour, and a foot that melts into the tile */
+.app__art:not(.app__art--window) { position: relative; }
+.app__art:not(.app__art--window) img { filter: saturate(.82) brightness(1.14) contrast(1.04); }
+.app__art:not(.app__art--window)::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(14 21 35 / 0) 55%, rgb(14 21 35 / .55)); }
+/* an app's drawing, whole, on a stage barely touched by its colour */
+.app__art--window { display: grid; place-items: center; padding: 0 5%; background: radial-gradient(90% 120% at 50% 0%, color-mix(in srgb, var(--tint) 9%, #0d1422), #0d1422 78%); }
+.app__art--window img { width: 100%; height: auto; object-fit: fill; object-position: 50% 0 !important; }
+.app > .app__icon { display: none; }
+.app__icon { width: 56px; height: 56px; }
 /* the apps' own icons carry their macOS margin; pictures and drawings are cut to the same visible size */
-.app__icon--photo, .app__icon--drawn { width: 54px; height: 54px; margin: 5px; border-radius: 13px; object-fit: cover; box-shadow: 0 8px 16px -6px rgb(var(--shade) / .7), inset 0 0 0 1px rgb(var(--lit) / .1); }
+.app__icon--photo, .app__icon--drawn { width: 47px; height: 47px; margin: 4.5px; border-radius: 11px; object-fit: cover; box-shadow: 0 8px 16px -6px rgb(var(--shade) / .7), inset 0 0 0 1px rgb(var(--lit) / .1); }
 .app__icon--drawn { background: linear-gradient(145deg, #2f3463, #141a30); }
-.app__name { font-family: var(--font-serif); font-weight: 500; font-size: 1.5rem; letter-spacing: -.01em; line-height: 1.2; color: var(--ink); }
-.app__tag { max-width: 62ch; margin-top: 6px; font-size: .9375rem; line-height: 1.6; color: var(--ink-2); }
+.app__main { flex: 1; display: flex; flex-direction: column; }
+.app__name { font-family: var(--font-serif); font-weight: 400; font-size: 1.0625rem; letter-spacing: -.018em; line-height: 1.25; color: var(--ink); }
+.app__tag { margin-top: 6px; font-size: .8125rem; line-height: 1.5; color: var(--ink-2); }
 /* The facts are separated by a dot that leads each one; the line is shifted and clipped by a dot's width, so a line
-   never starts or ends with a stray dot, wherever it wraps. */
-.app__meta { --dot: 20px; display: flex; flex-wrap: wrap; align-items: center; row-gap: 2px; margin: 10px 0 0 calc(var(--dot) * -1); clip-path: inset(0 0 0 var(--dot)); font-size: .8125rem; line-height: 1.5; color: var(--ink-2); }
+   never starts or ends with a stray dot, wherever it wraps. They sit at the foot of the text, at the same height on
+   every tile of a row. */
+.app__meta { --dot: 16px; display: flex; flex-wrap: wrap; align-items: center; row-gap: 1px; margin: auto 0 0 calc(var(--dot) * -1); padding-top: 12px; clip-path: inset(0 0 0 var(--dot)); font-size: .75rem; line-height: 1.6; color: var(--ink-2); }
+.app__version { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .02em; }
 .app__meta span { position: relative; padding-left: var(--dot); white-space: nowrap; }
-.app__meta span::before { content: ""; position: absolute; left: 8px; top: 50%; width: 3px; height: 3px; margin-top: -1.5px; border-radius: 50%; background: rgb(var(--lit) / .5); }
-.app__kind { font-weight: 600; color: var(--ink); }
-.app__keys { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
-.app__keys > * { flex: none; }
+.app__meta span::before { content: ""; position: absolute; left: 6px; top: 50%; width: 3px; height: 3px; margin-top: -1.5px; border-radius: 50%; background: rgb(var(--lit) / .5); }
+.app__kind { font-size: .6875rem; font-weight: 500; color: color-mix(in srgb, var(--tint) 34%, #fff); text-transform: uppercase; letter-spacing: .12em; }
+.app__keys { display: flex; flex-direction: column; margin-top: 12px; }
 .status--slot { white-space: nowrap; }
-.app__keys > .btn--get, .status--slot { width: 10.5rem; min-height: 44px; justify-content: center; text-align: center; }
+.app__keys > .btn--get, .status--slot { width: 100%; min-height: 44px; justify-content: center; text-align: center; }
 .app__more {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 12px;
   border: 0; border-radius: var(--r-sm); background: none; color: var(--ink);
-  font-size: .875rem; font-weight: 500; letter-spacing: .01em; line-height: 1; white-space: nowrap; cursor: pointer;
+  font-size: .8125rem; font-weight: 500; letter-spacing: .01em; line-height: 1; white-space: nowrap; cursor: pointer;
   transition: color .25s var(--ease), background-color .25s var(--ease);
 }
 .app__more:hover { color: var(--champagne); background: rgb(var(--lit) / .05); }
-.app__more .icon { color: var(--champagne); }
-.btn--get { min-height: 44px; padding-inline: 18px; gap: 8px; font-size: .875rem; }
+.app__more .icon { color: var(--champagne); transition: translate .3s var(--settle); }
 .app:hover .app__more .icon { translate: 3px 0; }
-.app__more .icon { transition: translate .3s var(--settle); }
-@media (max-width: 900px) {
-  .app { grid-template-columns: 52px minmax(0, 1fr); align-items: start; gap: 12px 14px; }
-  .app > .app__icon { width: 52px; height: 52px; }
-  .app > .app__icon--photo, .app > .app__icon--drawn { width: 44px; height: 44px; margin: 4px; border-radius: 10px; }
-  .app__keys { grid-column: 2; justify-content: flex-start; }
-}
+.btn--get { min-height: 44px; padding-inline: 18px; gap: 8px; font-size: .875rem; }
+/* on a tile the download key is the one filled thing: platinum, like on the first screen. "Details" stays a link. */
+.app__keys > .btn--get { padding-inline: 8px; font-size: .8125rem; font-weight: 600; }
 @media (max-width: 560px) {
-  /* On a phone the icon sits beside the name only; the sentence, the facts and the keys take the row's whole width,
-     so nothing is set in a narrow column. */
-  :root { --r-xl: 24px; }
-  .shelf__list { padding: 6px; }
-  .app { grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 0 12px; padding: 22px 14px 24px; }
-  .app + .app::before { left: 14px; right: 14px; }
-  .app__main { display: contents; }
-  .app > .app__icon { width: 44px; height: 44px; }
-  .app > .app__icon--photo, .app > .app__icon--drawn { width: 37px; height: 37px; margin: 3.5px; border-radius: 9px; }
-  .app__name { font-size: 1.3125rem; }
-  .app__tag, .app__meta, .app__keys { grid-column: 1 / -1; }
-  .app__tag { margin-top: 10px; }
-  .app__keys { margin-top: 14px; }
-  .app__keys > .btn--get, .app__keys > .status--slot { flex: 1.35 1 0; }
-  .app__keys > .app__more { flex: 1 1 0; }
-  .app__keys > .btn--get, .app__keys > .status--slot, .app__keys > .app__more { width: auto; min-width: 0; justify-content: center; padding-inline: 10px; }
-  .status--slot { gap: 8px; letter-spacing: 0; white-space: nowrap; }
+  /* two tiles to a row: each is narrower than the monogram above them. A tile alone on its shelf keeps that width. */
+  :root { --r-xl: 12px; }
+  .shelf__list { --gap: 12px; --tile: calc(50% - 6px); max-width: none; }
+  .app { padding: 0 12px 10px; }
+  .app__art { margin: 0 -12px 12px; }
+  .app__name { font-size: 1rem; }
+  .status--slot { gap: 8px; padding-inline: 8px; letter-spacing: 0; font-size: .75rem; }
 }
 .sheet__art::after { /* the recess, painted over the picture */
   content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
@@ -594,8 +617,8 @@ html:has(dialog[open]) { overflow: hidden; }
   display: flex; flex-wrap: wrap; margin: 0 clamp(20px, 3.6vw, 48px);
   border-block: 1px solid var(--rule);
 }
-.facts > div { flex: 1 1 130px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 4px; }
-.facts dt { font-size: .75rem; font-weight: 500; letter-spacing: .04em; color: var(--ink-2); }
+.facts > div { flex: 1 1 130px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 0; }
+.facts dt { font-size: .6875rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
 .facts dd { display: flex; align-items: center; min-height: 24px; font-size: .9375rem; font-weight: 500; line-height: 1.3; color: var(--ink); }
 .facts .status { min-height: 0; padding: 0; gap: 9px; font-size: .9375rem; letter-spacing: 0; background: none; box-shadow: none; }
 .facts .repo-note { font-size: .9375rem; color: var(--ink); }
@@ -614,26 +637,18 @@ html:has(dialog[open]) { overflow: hidden; }
 .pn-num { fill: var(--ink-2); font: 700 15px var(--font-mono); }
 .pn-label { fill: var(--ink); font: 600 15px var(--font-sans); }
 .sheet__body { padding: clamp(22px, 3vw, 34px) clamp(20px, 3.6vw, 48px) clamp(28px, 3.6vw, 48px); display: flex; flex-direction: column; gap: 16px; }
-.sheet__title { font-size: clamp(1.375rem, 1.25rem + .5vw, 1.625rem); line-height: 1.05; }
+.sheet__title { font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem); font-weight: 300; line-height: 1.05; letter-spacing: -.028em; }
 .sheet__tag { font-family: var(--font-serif); font-style: italic; font-size: clamp(1rem, .97rem + .15vw, 1.125rem); line-height: 1.4; color: var(--champagne); max-width: 56ch; }
 .sheet__summary { max-width: 68ch; }
 .sheet__cols { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 52px); }
-.sheet__h { font-family: var(--font-sans); font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--champagne); margin-bottom: 16px; }
+.sheet__h { font-family: var(--font-sans); font-size: .6875rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--champagne); margin-bottom: 16px; }
 .sheet__h--inline { display: block; margin-bottom: 6px; }
-.ticks { display: grid; gap: 20px; }
-.ticks li { position: relative; display: flex; flex-direction: column; gap: 3px; padding-left: 42px; }
-.ticks li::before { /* a small raised disc... */
-  content: ""; position: absolute; left: 0; top: .12em; width: 26px; height: 26px; border-radius: 50%;
-  background: var(--convex); box-shadow: var(--raise-xs);
-}
-.ticks li::after { /* ...with a champagne tick */
-  content: ""; position: absolute; left: 8px; top: calc(.12em + 7px); width: 10px; height: 5px;
-  border-left: 1.5px solid var(--champagne); border-bottom: 1.5px solid var(--champagne); transform: rotate(-48deg);
-}
+.ticks { display: grid; gap: 22px; }
+.ticks li { position: relative; display: flex; flex-direction: column; gap: 3px; padding-left: 28px; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .78em; width: 14px; height: 1px; background: var(--champagne); } /* a short rule, not a bullet */
 .ticks strong { color: var(--ink); font-weight: 600; }
-.specs { display: grid; gap: 0; --r: var(--r-md); overflow: hidden; box-shadow: var(--cut-sm); }
-.specs > div { padding: 15px 20px; }
-.specs > div + div { border-top: 1px solid var(--rule); }
+.specs { display: grid; gap: 0; background: none; box-shadow: none; border-top: 1px solid var(--rule); border-radius: 0; }
+.specs > div { padding: 14px 0; border-bottom: 1px solid rgb(var(--lit) / .12); }
 .specs dt { font-size: .8125rem; font-weight: 600; letter-spacing: .04em; color: var(--ink-2); margin-bottom: 2px; }
 .specs dd { color: var(--ink); }
 
@@ -689,15 +704,10 @@ dialog.lightbox[open] .lightbox__img { opacity: 1; transform: none; transition: 
 @media (max-width: 560px) {
   /* the facts as a short table: label on the left, value on the right */
   .facts { display: grid; }
-  .facts > div { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 4px; }
+  .facts > div { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; }
   .facts > div + div { border-top: 1px solid rgb(var(--lit) / .1); }
   .facts dd { justify-content: flex-end; text-align: right; }
   .media__head .sheet__h, .sheet__h { font-size: .6875rem; letter-spacing: .1em; }
-  .ticks { gap: 18px; }
-  .ticks li { padding-left: 34px; }
-  .ticks li::before { width: 22px; height: 22px; }
-  .ticks li::after { left: 6.5px; top: calc(.12em + 6px); width: 9px; height: 4.5px; }
-  .specs > div { padding: 13px 16px; }
 }
 /* no-JS: dialogs become plain inline sections */
 html:not(.js) dialog.sheet { display: block; position: static; width: min(1000px, 100% - 24px); margin: 24px auto; }
@@ -707,19 +717,22 @@ html:not(.js) .app__more { display: none; }
 
 /* ------------------------------------------------------------ closing strip + footer */
 /* The first launch, as three numbered steps on one plate: read left to right on a desk, top to bottom on a phone. */
-.steps { --r: var(--r-xl); display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px; }
-.steps li { position: relative; padding: 28px clamp(18px, 2.4vw, 32px) 32px; }
-.steps li + li::before { content: ""; position: absolute; left: 0; top: 24px; bottom: 24px; width: 1px; background: linear-gradient(transparent, var(--rule) 14%, var(--rule) 86%, transparent); }
-.steps__n { display: flex; align-items: center; gap: 14px; font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; letter-spacing: .1em; color: var(--champagne); }
-.steps__n::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--rule), transparent); }
-.steps h3 { margin-top: 18px; font-size: 1.375rem; font-weight: 500; letter-spacing: -.01em; }
-.steps p { margin-top: 8px; font-size: .9375rem; line-height: 1.65; }
-.steps__note { max-width: 62ch; margin-top: 18px; padding-inline: 8px; font-size: .9375rem; line-height: 1.6; }
-@media (max-width: 860px) {
-  .steps { grid-template-columns: 1fr; }
-  .steps li { padding: 24px 16px 26px; }
-  .steps li + li::before { left: 14px; right: 14px; top: 0; bottom: auto; width: auto; height: 1px; background: linear-gradient(90deg, transparent, var(--rule) 9%, var(--rule) 91%, transparent); }
-}
+/* A short FAQ in one block: why macOS asks for a confirmation, and how to open an app the first time. The second
+   answer is three numbered steps to read while doing them, nothing to click. Native details: no script. */
+.faq { --r: var(--r-xl); max-width: 620px; margin-inline: auto; padding: 4px clamp(18px, 2.6vw, 28px); }
+.faq__item + .faq__item { border-top: 1px solid rgb(var(--lit) / .12); }
+.faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 8px 2px; list-style: none; cursor: pointer; font-family: var(--font-serif); font-size: 1.125rem; letter-spacing: -.018em; line-height: 1.3; color: var(--ink); }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border-right: 1.5px solid var(--champagne); border-bottom: 1.5px solid var(--champagne); rotate: 45deg; translate: 0 -3px; transition: rotate .3s var(--settle), translate .3s var(--settle); }
+.faq__item[open] summary::after { rotate: 225deg; translate: 0 2px; }
+.faq__item summary:focus-visible { outline-offset: 2px; border-radius: var(--r-sm); }
+.faq__answer { padding: 0 2px 20px; max-width: 58ch; font-size: .9375rem; line-height: 1.65; color: var(--ink-2); }
+.steps { display: grid; }
+.steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 14px 2px; border-top: 1px solid rgb(var(--lit) / .12); }
+.steps__n { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1; text-align: center; color: var(--champagne); }
+.steps p { font-size: .9375rem; line-height: 1.65; color: var(--ink-2); }
+.steps strong { font-weight: 600; color: var(--ink); }
+.steps__note { padding: 14px 2px 20px; border-top: 1px solid rgb(var(--lit) / .12); font-size: .9375rem; line-height: 1.65; color: var(--ink-2); }
 
 .footer { position: relative; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 .footer::before { /* the same lit line as above each section */
@@ -730,6 +743,8 @@ html:not(.js) .app__more { display: none; }
 .footer__base { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px 28px; padding-block: 26px 12px; font-size: .875rem; }
 .footer__mark { display: inline-flex; align-items: center; gap: 14px; }
 .footer__mark img { width: 42px; height: auto; }
+.footer__home { display: inline-flex; align-items: center; min-height: 44px; border-radius: var(--r-sm); transition: opacity .25s var(--ease); }
+.footer__home:hover { opacity: .8; }
 .footer__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; }
 .footer__nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; border-radius: var(--r-sm); color: var(--ink); text-decoration: none; transition: color .25s var(--ease), background-color .25s var(--ease); }
 .footer__nav a:hover { color: var(--champagne); background: rgb(var(--lit) / .05); }
@@ -766,11 +781,11 @@ html:not(.js) .app__more { display: none; }
 @media (prefers-contrast: more) {
   :root { --ink-2: #fbf8f0; }
   /* the shadows give way to outlines: every object is drawn with a line */
-  .plate, .nav__links, .lang, .btn--soft, .btn--icon, .ticks li::before { box-shadow: 0 0 0 2px rgb(255 255 255 / .75); }
+  .plate, .nav__links, .lang, .btn--soft, .btn--icon { box-shadow: 0 0 0 2px rgb(255 255 255 / .75); }
   .well, .status, .contact__addr, .specs, .facts, .shot__frame, code { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .75); }
   .hero__window::after, .sheet__art::after { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .75); }
-  .btn--metal, .hero__cta > .btn, .hero__cta .contact .btn, .eyebrow { box-shadow: 0 0 0 2px #fff; }
-  .hero__cta > .btn, .hero__cta .contact .btn, .eyebrow { animation: none; }
+  .btn--metal, .hero__cta > .btn, .hero__cta .contact .btn { box-shadow: 0 0 0 2px #fff; }
+  .hero__cta > .btn, .hero__cta .contact .btn { animation: none; }
   .btn--soft:active, .btn--icon:active, .hero__cta .btn:active { box-shadow: inset 0 0 0 3px #fff; }
   .nav__links a[aria-current="true"], .lang a[aria-current="page"] { box-shadow: inset 0 0 0 2px var(--champagne); }
   body::after, body::before, html::before { display: none; }
@@ -778,26 +793,25 @@ html:not(.js) .app__more { display: none; }
   .nav__links.has-glider a[aria-current="true"] { box-shadow: inset 0 0 0 2px var(--champagne); }
 }
 @media (forced-colors: active) {
-  .plate, .well, .btn, .hero__cta .btn, .hero__cta > .btn, .hero__cta .contact .btn, .status, .specs, .facts, .eyebrow, .shot__frame, .contact__addr, .nav__links, .lang { border: 1px solid CanvasText; forced-color-adjust: none; background: Canvas; color: CanvasText; box-shadow: none; }
+  .plate, .well, .btn, .hero__cta .btn, .hero__cta > .btn, .hero__cta .contact .btn, .status, .specs, .facts, .shot__frame, .contact__addr, .nav__links, .lang { border: 1px solid CanvasText; forced-color-adjust: none; background: Canvas; color: CanvasText; box-shadow: none; }
   .hero__window { background: #000; }
   .hero__window img { mix-blend-mode: normal; }
   .hero__window, .hero__window::after, .sheet__art::after { box-shadow: none; }
   .hero__window { border: 1px solid CanvasText; mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; }
-  .nav-wrap::before, .nav__links::before, .nav__links::after, .lang::after, .section::before, .hero__copy::before, .footer::before, body::after, body::before, html::before, .eyebrow::before, .eyebrow::after, .hero__sheen, .hero__glint, .hero__liquid, .hero__display::before, .hero__display::after { display: none; }
+  .nav-wrap::before, .nav__links::before, .nav__links::after, .lang::after, .hero__copy::before, .footer::before, body::after, body::before, html::before, .hero__sheen, .hero__glint, .hero__liquid, .hero__display::before, .hero__display::after { display: none; }
   .nav__links a, .lang a { color: CanvasText; background: none; box-shadow: none; }
-  .steps li + li { border-top: 1px solid CanvasText; }
-  .steps li + li::before { display: none; }
-  .hero__cta > .btn, .hero__cta .contact .btn, .eyebrow { animation: none; filter: none; }
+  .hero__cta > .btn, .hero__cta .contact .btn { animation: none; filter: none; }
   .hero__cta .btn .icon { color: CanvasText; }
-  .hero__name { color: CanvasText; background: none; filter: none; }
+  .hero__name, .chapter__title { color: CanvasText; background: none; filter: none; }
+
   .nav__links a[aria-current="true"], .lang a[aria-current="page"] { text-decoration: underline; }
   .status .dot { background: Highlight; box-shadow: none; }
   .status .dot::after { display: none; }
-  .ticks li::before { border: 1px solid CanvasText; box-shadow: none; }
+  .ticks li::before { background: CanvasText; }
   :focus-visible { outline-color: Highlight; }
 }
 @media print {
-  .nav-wrap, .section::before, .hero__copy::before, .footer::before, body::after, body::before, html::before { display: none; }
+  .nav-wrap, .hero__copy::before, .footer::before, body::after, body::before, html::before { display: none; }
   body { background: #fff; color: #000; }
   .plate, .well { box-shadow: none; background: none; border: 1px solid #999; }
   h1, h2, h3, h4, .hero__title .w { color: #000; text-shadow: none; }

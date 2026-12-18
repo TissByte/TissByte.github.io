@@ -16,12 +16,14 @@ export const site = {
 };
 
 // The status badge's colour belongs to the status (released, development, lab), never to the project.
+// tint = the product's own colour, taken from its icon. It only dresses its tile (stage, rim, kind label), never body text.
 // releases: the public "<Product>-Releases" repository that only carries a project's builds. Every project that has one
 // gets the same "Download" key, on its card and in its sheet, pointing at the latest release there.
 // public:true shows a "View on GitHub" link to https://github.com/TissByte/<repo>; false shows nothing about the sources.
 export const projects = [
   {
     id: 'castlebomb',
+    tint: '#e08a3c',
     kind: 'game',
     status: 'development',
     version: '0.1.1',
@@ -34,6 +36,7 @@ export const projects = [
   },
   {
     id: 'turretgarden',
+    tint: '#2fb8c6',
     kind: 'game',
     status: 'beta', // out to try, on a shelf of its own until it is tuned
     version: '0.1.1',
@@ -47,6 +50,7 @@ export const projects = [
   },
   {
     id: 'supervisor',
+    tint: '#c9a45c',
     kind: 'app',
     status: 'released',
     version: '0.6.0',
@@ -56,6 +60,7 @@ export const projects = [
     stack: ['Swift + Python', 'macOS 14+', 'Menu bar + CLI'], // the app's own About window credits Swift, SwiftUI and Python
     platform: 'macOS 14+',
     icon: 'app',
+    tile: { name: 'supervisor-tower', w: 960, h: 320 },
     art: { kind: 'img', name: 'supervisor-cockpit', w: 1400, h: 985, small: 760, pos: '0% 0%', ratio: '3 / 2' },
     // the screenshots from the project's README (wide = windows, tall = the menu-bar panel); captions live in copy.mjs
     gallery: [
@@ -73,6 +78,7 @@ export const projects = [
   },
   {
     id: 'cleaning',
+    tint: '#35c4b2',
     kind: 'app',
     status: 'released',
     version: '0.7.2',
@@ -82,6 +88,7 @@ export const projects = [
     stack: ['Swift', 'macOS 14+', 'App + CLI'],
     platform: 'macOS 14+',
     icon: 'app',
+    tile: { name: 'cleaning-tiers', w: 960, h: 320 },
     art: { kind: 'img', name: 'cleaning-banner', w: 1280, h: 426, small: 760, pos: '50% 50%', ratio: '3 / 1' },
     // the screenshots from the project's README (all on its demo data); captions live in the copy files
     gallery: [
@@ -98,6 +105,7 @@ export const projects = [
   },
   {
     id: 'dock',
+    tint: '#4f7fe6',
     kind: 'app',
     status: 'released',
     version: '0.6.2',
@@ -108,6 +116,7 @@ export const projects = [
     platform: 'macOS 13+',
     icon: 'app',
     interfaceLanguages: 7,
+    tile: { name: 'dock-displays', w: 960, h: 320 },
     art: { kind: 'img', name: 'dock-banner', w: 1400, h: 467, small: 760, pos: '50% 50%', ratio: '3 / 1' },
     // illustrations: drawn for this site (dock-bar) and by the project itself (dock-screens, made for a light page)
     gallery: [
@@ -117,6 +126,7 @@ export const projects = [
   },
   {
     id: 'mobimount',
+    tint: '#58c27a',
     kind: 'app',
     status: 'released',
     version: '2.3.0',
@@ -124,12 +134,14 @@ export const projects = [
     public: false,
     releases: 'MobiMount-Releases',
     stack: ['Swift + Python', 'macOS 14+', 'Android'],
-    platform: 'macOS 14+ · Android',
+    platform: 'macOS 14+, Android',
     icon: 'app',
+    tile: { name: 'mobimount-link', w: 960, h: 320 }, // tile = a drawing made for the product's tile, saying in one picture what it does; screenshots stay in its sheet
     art: { kind: 'img', name: 'mobimount-window', w: 1600, h: 1057, small: 900, pos: '50% 0%', ratio: '1600 / 1057' },
   },
   {
     id: 'studio',
+    tint: '#9d8cf5',
     kind: 'lab',
     status: 'lab',
     version: null,

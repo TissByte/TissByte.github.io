@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- an Android phone on the left, a Finder window on the right, one cable between them -->
+  <style>* { vector-effect: non-scaling-stroke; } .i { stroke: #e8edf7; stroke-opacity: .62; stroke-width: 1; } .q { stroke: #e8edf7; stroke-opacity: .28; stroke-width: 1; } .t { stroke: #58c27a; stroke-width: 1.25; } .d { fill: #58c27a; }</style>
+  <rect class="i" x="150" y="44" width="132" height="232" rx="22"/>
+  <circle class="q" cx="216" cy="62" r="3"/><path class="q" d="M198 258h36"/>
+  <rect class="t" x="172" y="84" width="40" height="34" rx="6"/><rect class="t" x="220" y="84" width="40" height="34" rx="6"/><rect class="t" x="172" y="128" width="40" height="34" rx="6"/><rect class="q" x="220" y="128" width="40" height="34" rx="6"/><rect class="q" x="172" y="172" width="40" height="34" rx="6"/><rect class="q" x="220" y="172" width="40" height="34" rx="6"/>
+  <path class="t" d="M282 160h56c26 0 26-46 52-46h34c26 0 26 46 52 46h62"/>
+  <circle class="d" cx="282" cy="160" r="3.500"/><circle class="d" cx="538" cy="160" r="3.500"/>
+  <rect class="i" x="538" y="44" width="300" height="232" rx="13"/>
+  <path class="q" d="M538 78h300M628 78v198M556 100h56M556 120h42M556 140h50"/>
+  <circle class="q" cx="560" cy="61" r="4"/><circle class="q" cx="576" cy="61" r="4"/><circle class="q" cx="592" cy="61" r="4"/>
+  <path class="t" d="M556 170h56"/>
+  <path class="t" d="M652 108h20l6 7h30a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5h-56a5 5 0 0 1-5-5v-37a5 5 0 0 1 5-5z"/><path class="t" d="M740 108h20l6 7h30a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5h-56a5 5 0 0 1-5-5v-37a5 5 0 0 1 5-5z"/><path class="q" d="M652 188h20l6 7h30a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5h-56a5 5 0 0 1-5-5v-37a5 5 0 0 1 5-5z"/><path class="t" d="M740 188h20l6 7h30a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5h-56a5 5 0 0 1-5-5v-37a5 5 0 0 1 5-5z"/>
+</svg>
