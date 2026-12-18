@@ -35,6 +35,19 @@ export const projects = [
     art: { kind: 'img', name: 'castlebomb', w: 1920, h: 1080, small: 960, pos: '50% 0%', ratio: '16 / 9' },
   },
   {
+    id: 'turretgarden',
+    kind: 'game',
+    status: 'development',
+    version: '0.0.1',
+    repo: 'TurretGarden',
+    public: false,
+    accent: '#f2c063',
+    stack: ['Godot 4', 'GDScript', 'macOS'],
+    platform: 'macOS',
+    icon: 'photo', // cut from the project's own artwork
+    art: { kind: 'img', name: 'turretgarden', w: 1344, h: 756, small: 960, pos: '50% 50%', ratio: '16 / 9' },
+  },
+  {
     id: 'supervisor',
     kind: 'app',
     status: 'released',
