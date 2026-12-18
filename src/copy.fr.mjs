@@ -47,7 +47,7 @@ export default {
     download: 'Télécharger',
     details: 'Détails',
     viewRepo: 'Voir sur GitHub',
-    kinds: { game: 'Jeu', app: 'App macOS', utility: 'Utilitaire', lab: 'Expérience' },
+    kinds: { game: 'Jeu', app: 'App macOS', lab: 'Expérience' },
     statuses: {
       development: 'En développement',
       lab: 'Au labo',

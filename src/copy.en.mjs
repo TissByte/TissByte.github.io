@@ -45,7 +45,7 @@ export default {
     download: 'Download',
     details: 'Details',
     viewRepo: 'View on GitHub',
-    kinds: { game: 'Game', app: 'macOS app', utility: 'Utility', lab: 'Experiment' },
+    kinds: { game: 'Game', app: 'macOS app', lab: 'Experiment' },
     statuses: {
       development: 'In development',
       lab: 'In the lab',
