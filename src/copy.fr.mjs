@@ -86,7 +86,7 @@ export default {
         tagline: 'Tenez la route : dressez des tourelles de métal liquide, descendez vous-même dans la rue et arrêtez le Convoi avant qu’il n’atteigne le cœur de chaque monde.',
         summary:
           'Turret Garden est notre deuxième jeu, un tower defense à travers dix mondes. Chacun a un cœur qu’il ne peut pas perdre (un donjon, un phare, la fusée du retour), et un Convoi de véhicules blindés vient le mettre à plat. Vous posez des tourelles le long de la route, vous envoyez un gardien se battre à leurs côtés, et chaque victoire tisse une étoffe unique que vous gardez. Il est encore sur l’établi : il se joue du début à la fin, mais personne en dehors du studio ne l’a encore essayé.',
-        artAlt: 'Turret Garden : un donjon de pierre au crépuscule au bout d’une route pavée, des tourelles chromées sur des anneaux de laiton de chaque côté, des chariots de guerre rouges qui passent la porte dans la fumée, des maisons à colombages aux fenêtres éclairées.',
+        artAlt: 'Turret Garden : de nuit, une tour de contrôle à l’anneau éclairé se dresse sous une colonne de lumière turquoise, devant une ville aux fenêtres allumées et ses taxis volants.',
         versionLabel: 'Version en cours',
         versionNote: 'pas encore publiée',
         highlights: [

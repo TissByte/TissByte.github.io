@@ -84,7 +84,7 @@ export default {
         tagline: 'Hold the road: raise turrets of liquid metal, step down into the street yourself, and stop the Convoy before it reaches the heart of each world.',
         summary:
           'Turret Garden is our second game, a tower defence across ten worlds. Each one has a heart it cannot lose (a keep, a lighthouse, the rocket home), and a Convoy of armoured vehicles is on its way to flatten it. You set turrets along the road, send a warden down to fight beside them, and every victory weaves a cloth of its own that you keep. It is still on the bench: it plays from start to finish, but nobody outside the studio has tried it yet.',
-        artAlt: 'Turret Garden: a stone gatehouse keep at dusk at the end of a paved road, chrome turrets on brass rings lining both sides, red war wagons coming through the gate in smoke, timber-framed houses with lit windows.',
+        artAlt: 'Turret Garden: by night, a control tower with a lit ring under its cab stands under a column of teal light, in front of a city of lit windows and flying taxis.',
         versionLabel: 'Current build',
         versionNote: 'not published yet',
         highlights: [
