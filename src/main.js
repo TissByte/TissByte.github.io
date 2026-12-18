@@ -199,7 +199,7 @@
       s.setAttribute('class', 'icon');
       s.setAttribute('fill', 'none');
       s.setAttribute('stroke', 'currentColor');
-      s.setAttribute('stroke-width', '1.7');
+      s.setAttribute('stroke-width', '1.4');
       s.setAttribute('stroke-linecap', 'round');
       s.setAttribute('stroke-linejoin', 'round');
       s.setAttribute('aria-hidden', 'true');
@@ -235,6 +235,13 @@
       if (open) panel.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     };
     btn.addEventListener('click', () => setOpen(panel.hidden));
+    // the footer's contact link goes back up to the key and opens its menu
+    $('[data-contact-jump]')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      btn.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      btn.focus({ preventScroll: true });
+      setOpen(true);
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !panel.hidden) {
         setOpen(false);

@@ -20,14 +20,14 @@ const over = (top, a, base) => top.map((t, i) => t * a + base[i] * (1 - a)); // 
 
 // ---- tokens: keep in sync with src/styles.css (:root) ---------------------------------------------------------
 const T = {
-  surface: hex('#121110'),
-  plateLight: hex('#2a2723'), // lightest stop of --convex
-  wellLight: hex('#211f1c'), //  lightest stop of --concave
+  surface: hex('#0e1523'),
+  plateLight: [150, 178, 240].map((v, i) => v * 0.055 + hex('#162034')[i] * 0.945), // lightest stop of --convex, under the plate's cool sheen
+  wellLight: hex('#101827'), //  lightest stop of --concave
   ink: hex('#fbf8f0'),
   ink2: hex('#f0ebdf'),
   champagne: hex('#fbe9c0'),
-  metalText: hex('#1b1408'),
-  metalDark: hex('#efd69d'), // darkest stop of the champagne key
+  metalText: hex('#161412'),
+  metalDark: hex('#dcd7cd'), // darkest stop of the platinum key
 };
 const LIT = [255, 244, 226];
 const RIM = 0.1; // the brightest inner rim / hover highlight under or near text
@@ -60,18 +60,14 @@ const brightestLight = () => {
   }
   return best;
 };
+// the backdrop (html::before, body::before): the graphite light at its centre, with the brightest sphere over it, under
+// the passing light. Keep in sync with styles.css.
+const BACKDROP = { light: [29, 42, 71], lightAlpha: 0.7, sphere: [150, 178, 240], sphereAlpha: 0.1 };
 const tinted = brightestLight();
-const onSurface = tinted;
+const lit = over(BACKDROP.light, BACKDROP.lightAlpha, T.surface);
+const onSurface = over(BACKDROP.sphere, BACKDROP.sphereAlpha, tinted.map((v, i) => v + lit[i] - T.surface[i]));
 const onPlate = lift(T.plateLight);
 const onWell = lift(T.wellLight);
-// a card's plate catches its project's colour: at most 7 % of the accent, in the bottom-left corner
-const ACCENTS = { castlebomb: '#ee8a3c', turretgarden: '#f2c063', supervisor: '#6fb0f2', cleaning: '#5ad1c4', dock: '#e0b25e', mobimount: '#4cc2ff', studio: '#a99dff' };
-for (const [name, h] of Object.entries(ACCENTS)) {
-  const bg = lift(over(hex(h), 0.07, T.plateLight));
-  check(`ink-2 on the ${name} card (accent glow)`, T.ink2, bg, 7);
-  check(`champagne on the ${name} card (accent glow)`, T.champagne, bg, 7);
-}
-
 for (const [where, bg] of [['the page surface', onSurface], ['a plate (cards, sheet, menus)', onPlate], ['a well (labels, displays, specs)', onWell]]) {
   check(`ink on ${where}`, T.ink, bg, 7);
   check(`ink-2 on ${where}`, T.ink2, bg, 7);
@@ -87,21 +83,20 @@ check('headline italic (large) on the page surface', T.champagne, onSurface, 4.5
 check('ink-2 on the pushed-in menu key', T.ink2, onWell, 7);
 check('champagne on the pushed-in menu key', T.champagne, onWell, 7);
 
-// the champagne key: dark text on its darkest stop, also while pressed (inner shadow at most .32 of a dark brown at the edge, .15 at the text)
-check('key text on the champagne key', T.metalText, T.metalDark, 7);
-check('key text on the pressed champagne key', T.metalText, over([130, 85, 10], 0.15, T.metalDark), 7);
+// the platinum key: dark text on its darkest stop, also while pressed (a brown inner shadow, at most .15 under the text)
+check('key text on the platinum key', T.metalText, T.metalDark, 7);
+check('key text on the pressed platinum key', T.metalText, over([60, 50, 35], 0.15, T.metalDark), 7);
 // the first screen's two keys, on the least contrasted stop of each gradient
-check('the quieter detail under each promise', hex('#d9d3c5'), onPlate, 7);
 check('ink on the ivory key', hex('#161412'), hex('#ddd7cb'), 7);
-check('text on the ink blue key', hex('#eef1f7'), hex('#1a2030'), 7);
+check('ink on the graphite key', T.ink, hex('#19243d'), 7);
 
 // the LED beside each status word is decoration (the word carries the meaning)
-for (const [name, rgb] of [['released', [112, 224, 166]], ['development', [246, 185, 78]], ['lab', [169, 157, 255]], ['unpublished', [197, 205, 220]]]) {
+for (const [name, rgb] of [['released', [112, 224, 166]], ['development', [246, 185, 78]], ['unpublished', [197, 205, 220]]]) {
   check(`status LED "${name}" against its well (non-text, 3:1)`, rgb, T.wellLight, 3);
 }
 
 check('focus ring (white) vs page surface', hex('#ffffff'), T.surface, 3);
-check('focus ring (white) vs champagne key', hex('#ffffff'), T.metalDark, 1); // the 3px gap shows the surface; informational
+check('focus ring (white) vs platinum key', hex('#ffffff'), T.metalDark, 1); // the 3px gap shows the surface; informational
 
 const pad = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s.padEnd(n));
 const real = rows.filter((r) => r.target > 1);

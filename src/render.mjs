@@ -7,12 +7,6 @@ import { languages, defaultLanguage } from './langs.mjs';
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** A section title with its last word in italic, like the headline ("What's on the bench." / "Built for fun."). */
-const emph = (s) => {
-  const m = s.match(/^([\s\S]*[\s  ])(\S+)$/);
-  return m ? `${m[1]}<em>${m[2]}</em>` : s;
-};
-
 /** Replace {placeholders}; an unknown placeholder is a build error, never a silent typo. */
 export function fmt(str, vars) {
   return str.replace(/\{(\w+)\}/g, (m, k) => {
@@ -48,15 +42,10 @@ const ICONS = {
   download: '<path d="M12 4v11"/><path d="m6.5 10 5.5 5.5L17.5 10"/><path d="M5 20h14"/>',
   arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="m4 8 8 5.8L20 8"/>',
-  chip: '<rect x="7" y="7" width="10" height="10" rx="2.2"/><path d="M9.5 3v2.5M14.5 3v2.5M9.5 18.5V21M14.5 18.5V21M3 9.5h2.5M3 14.5h2.5M18.5 9.5H21M18.5 14.5H21"/>',
-  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/>',
-  check: '<circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/>',
-  flask: '<path d="M9.5 3h5M10.5 3v5.6L5 18.2A1.8 1.8 0 0 0 6.6 21h10.8a1.8 1.8 0 0 0 1.6-2.8l-5.5-9.6V3"/><path d="M7.8 15h8.4"/>',
-  out: '<path d="M7 17 17 7"/><path d="M8.500 7H17v8.500"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
 };
 const icon = (name, cls = '') =>
-  `<svg class="icon ${cls}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
+  `<svg class="icon ${cls}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 
 const GITHUB_MARK =
   '<svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.96c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>';
@@ -74,22 +63,7 @@ const ratioNumber = (ratio) => {
 
 function projectArt(p, t, sizes) {
   const a = p.art;
-  if (a.kind === 'pipeline') return pipelineArt(t);
   return `<img src="${A}${a.name}-${a.w}.webp" srcset="${A}${a.name}-${a.small}.webp ${a.small}w, ${A}${a.name}-${a.w}.webp ${a.w}w" sizes="${sizes}" width="${a.w}" height="${a.h}" alt="${esc(t.artAlt)}" loading="lazy" decoding="async" style="object-position:${a.pos}">`;
-}
-
-/** The studio has no picture: its pipeline is drawn from the step names in the copy files. */
-function pipelineArt(t) {
-  const labels = t.pipeline;
-  const n = 6;
-  const xs = Array.from({ length: n }, (_, i) => 60 + (i * 480) / (n - 1));
-  const nodes = xs
-    .map(
-      (x, i) =>
-        `<g><circle class="pn-ring" cx="${x}" cy="84" r="19"/><circle class="pn-dot" cx="${x}" cy="84" r="7"/><text class="pn-num" x="${x}" y="40" text-anchor="middle">${i + 1}</text>${labels[i] ? `<text class="pn-label" x="${x}" y="134" text-anchor="middle">${esc(labels[i])}</text>` : ''}</g>`,
-    )
-    .join('');
-  return `<svg class="pipeline-art" viewBox="0 0 600 168" role="img" aria-label="${esc(t.artAlt)}" focusable="false"><line class="pn-line" x1="60" y1="84" x2="540" y2="84"/><line class="pn-pulse" x1="60" y1="84" x2="540" y2="84" pathLength="100"/><g aria-hidden="true">${nodes}</g></svg>`;
 }
 
 const projectVars = (p, t) => ({ ...derived, version: p.version ?? '', name: t.name });
@@ -108,11 +82,8 @@ const repoLink = (p, c) =>
 const statusPill = (p, c, extra = '') =>
   `<p class="status${extra}" data-status="${p.status}"><span class="dot" aria-hidden="true"></span>${c.projects.statuses[p.status]}</p>`;
 
-/** A project's icon in the store list: its own app icon, or a drawn one for the studio. Decorative: the name sits beside it. */
+/** A project's icon in the store list. Decorative: the name sits beside it. */
 function appIcon(p) {
-  if (!p.icon) {
-    return '<svg class="app__icon app__icon--drawn" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path d="M24 62 48 34l24 28" fill="none" stroke="#cbc3ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="62" r="9" fill="#cbc3ff"/><circle cx="48" cy="34" r="9" fill="#fbf8f0"/><circle cx="72" cy="62" r="9" fill="#cbc3ff"/></svg>';
-  }
   return `<img class="app__icon${p.icon === 'photo' ? ' app__icon--photo' : ''}" src="${A}app-${p.id}-256.webp" width="256" height="256" alt="" loading="lazy" decoding="async">`;
 }
 
@@ -123,9 +94,9 @@ function appRow(p, c) {
   const repoKey = p.public
     ? `<a class="btn btn--icon" href="${repoUrl(p)}" aria-label="${esc(`${t.name}: ${c.projects.viewRepo}`)}">${GITHUB_MARK}</a>`
     : '';
-  const facts = [p.version ? `v${p.version}` : '', p.platform].filter(Boolean);
+  const facts = [p.releases ? `v${p.version}` : '', p.platform].filter(Boolean);
   return `
-          <li class="app" style="--accent:${p.accent}" data-project="${p.id}">
+          <li class="app" data-project="${p.id}">
             ${appIcon(p)}
             <div class="app__main">
               <h4 class="app__name">${esc(t.name)}</h4>
@@ -135,23 +106,18 @@ function appRow(p, c) {
             <div class="app__keys">
               ${downloadKey(p, c, c.projects.download, vars) || statusPill(p, c, ' status--slot')}
               ${repoKey}
-              <button class="btn btn--soft app__more" type="button" data-open="dlg-${p.id}" aria-haspopup="dialog" aria-label="${esc(fmt(c.a11y.details, vars))}"><span>${c.projects.details}</span>${icon('arrow', 'icon--sm')}</button>
+              <button class="app__more" type="button" data-open="dlg-${p.id}" aria-haspopup="dialog" aria-label="${esc(fmt(c.a11y.details, vars))}"><span>${c.projects.details}</span>${icon('arrow', 'icon--sm')}</button>
             </div>
           </li>`;
 }
 
-/** The store has two shelves: what you can download today, and the rest. A project moves up as soon as it has `releases`. */
-function shelf(id, copy, list, c) {
-  return `
-        <section class="shelf reveal" aria-labelledby="shelf-${id}">
-          <header class="shelf__head">
-            <h3 id="shelf-${id}">${copy.title}</h3>
-            <p>${copy.note}</p>
-          </header>
-          <ul class="shelf__list plate">${list.map((p) => appRow(p, c)).join('')}
-          </ul>
-        </section>`;
-}
+/**
+ * A list of products. What you can download today stands on a raised plate; what is still being made sits in a well
+ * cut into the surface. A project moves up as soon as it has `releases`.
+ */
+const productList = (list, c, material, label) => `
+        <ul class="shelf__list ${material} reveal" aria-labelledby="${label}">${list.map((p) => appRow(p, c)).join('')}
+        </ul>`;
 
 function specRows(p, c, t, vars) {
   const L = c.projects;
@@ -166,7 +132,7 @@ function specRows(p, c, t, vars) {
 function facts(p, c) {
   const L = c.projects;
   const rows = [
-    p.version ? [L.labels.version, `v${p.version}`] : null,
+    p.releases ? [L.labels.version, `v${p.version}`] : null,
     [L.labels.status, statusPill(p, c)],
     p.platform ? [L.labels.platform, esc(p.platform)] : null,
     p.public ? [L.sourceLabel, repoLink(p, c)] : null,
@@ -225,7 +191,7 @@ function dialog(p, c) {
   const L = c.projects;
   const vars = projectVars(p, t);
   return `
-    <dialog class="sheet" id="dlg-${p.id}" aria-labelledby="dlg-${p.id}-title" style="--accent:${p.accent}">
+    <dialog class="sheet" id="dlg-${p.id}" aria-labelledby="dlg-${p.id}-title">
       <div class="sheet__panel plate">
         <button class="sheet__close btn btn--icon" type="button" data-close aria-label="${c.a11y.close}">${icon('close')}</button>
         <div class="sheet__scroll">
@@ -310,8 +276,6 @@ export function renderPage(c, hashes) {
     knowsLanguage: languages.map((l) => l.code),
   };
 
-  const shelvesHtml = shelf('ready', c.projects.shelfReady, projects.filter((p) => p.releases), c)
-    + shelf('bench', c.projects.shelfBench, projects.filter((p) => !p.releases), c);
   const dialogsHtml = projects.map((p) => dialog(p, c)).join('');
 
   return `<!doctype html>
@@ -325,7 +289,7 @@ export function renderPage(c, hashes) {
 <meta name="supported-color-schemes" content="dark">
 <meta http-equiv="Content-Security-Policy" content="${csp([JS_FLAG])}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#121110">
+<meta name="theme-color" content="#0e1523">
 <link rel="canonical" href="${canonical}">
 ${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${site.url}/${l.path}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${site.url}/${defaultLanguage.path}">
@@ -356,7 +320,7 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
     <ul class="nav__links">
       <li><a href="#top">${c.nav.home}</a></li>
       <li><a href="#projects">${c.nav.projects}</a></li>
-      <li><a href="#promises">${c.nav.principles}</a></li>
+      <li><a href="#install">${c.nav.install}</a></li>
     </ul>
     ${languageSwitch(c, here, up)}
   </nav>
@@ -377,17 +341,15 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
       <h1 id="hero-title" class="hero__title reveal" style="--d:60ms"><span class="hero__line">${words(c.hero.title1, 0)}</span> <em class="hero__line hero__line--em">${words(c.hero.title2, c.hero.title1.split(' ').length)}</em></h1>
       <p class="hero__lead reveal" style="--d:120ms">${c.hero.lead}</p>
       <div class="hero__cta reveal" style="--d:180ms">
-        <a class="btn btn--soft" href="${site.orgUrl}">${GITHUB_MARK}<span>${c.hero.ctaGithub}</span></a>
         ${contactMenu(c)}
+        <a class="btn btn--soft" href="${site.orgUrl}">${GITHUB_MARK}<span>${c.hero.ctaGithub}</span></a>
       </div>
     </div>
   </section>
 
   <section class="section" id="projects" aria-labelledby="projects-title">
     <h2 class="eyebrow" id="projects-title">${c.projects.eyebrow}</h2>
-    <div class="container">
-      <div class="store">${shelvesHtml}
-      </div>
+    <div class="container">${productList(projects.filter((p) => p.releases), c, 'plate', 'projects-title')}
     </div>
     ${dialogsHtml}
     <dialog class="lightbox" id="lightbox" aria-label="${esc(c.projects.screenshots)}">
@@ -396,24 +358,32 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
     </dialog>
   </section>
 
-  <section class="section section--last" id="promises" aria-labelledby="promises-title">
-    <p class="eyebrow">${c.nav.principles}</p>
+  <section class="section" id="bench" aria-labelledby="bench-title">
+    <h2 class="eyebrow" id="bench-title">${c.bench.eyebrow}</h2>
+    <div class="container">
+      <p class="section-note reveal">${c.bench.note}</p>${productList(projects.filter((p) => !p.releases), c, 'well', 'bench-title')}
+    </div>
+  </section>
+
+  <section class="section section--last" id="install" aria-labelledby="install-title">
+    <p class="eyebrow">${c.nav.install}</p>
     <div class="container">
       <header class="section-head reveal">
-        <h2 id="promises-title">${emph(c.promises.title)}</h2>
+        <h2 id="install-title">${c.install.title}</h2>
+        <p>${c.install.intro}</p>
       </header>
-      <ul class="promises plate reveal">
-        ${c.promises.items
+      <ol class="steps plate reveal">
+        ${c.install.steps
           .map(
-            (it) => `<li>
-          <span class="roundel">${icon(it.icon)}</span>
-          <h3>${it.title}</h3>
-          <p>${fmt(it.text, vars)}</p>
-          <p class="promises__more">${fmt(it.more, vars)}</p>
+            ([title, text], i) => `<li>
+          <span class="steps__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+          <h3>${title}</h3>
+          <p>${text}</p>
         </li>`,
           )
           .join('')}
-      </ul>
+      </ol>
+      <p class="steps__note reveal">${c.install.note}</p>
     </div>
   </section>
 
@@ -422,6 +392,14 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
 <footer class="footer">
   <div class="container footer__base">
     <span class="footer__mark"><img src="${A}mark-160.webp" width="54" height="36" alt="" loading="lazy" decoding="async"><span>${fmt(c.footer.rights, vars)}</span></span>
+    <nav class="footer__nav" aria-label="${esc(c.a11y.footerNav)}">
+      <a href="#projects">${c.nav.projects}</a>
+      <a href="#bench">${c.bench.eyebrow}</a>
+      <a href="#install">${c.nav.install}</a>
+      <a href="#top" data-contact-jump>${c.hero.ctaContact}</a>
+      <a href="${site.orgUrl}">${GITHUB_MARK}<span>GitHub</span></a>
+      ${languages.filter((l) => l !== here).map((l) => `<a href="${`${up}${l.path}` || './'}" lang="${l.code}" hreflang="${l.code}">${esc(l.native)}</a>`).join('')}
+    </nav>
     <span class="madein">${tricolor}<span>${c.footer.madeIn}</span></span>
   </div>
 </footer>
@@ -455,7 +433,7 @@ export function renderNotFound(copies, hashes) {
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="${csp()}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#121110">
+<meta name="theme-color" content="#0e1523">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="stylesheet" href="/styles.css?v=${hashes.css}">
 </head>
