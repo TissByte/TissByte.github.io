@@ -51,6 +51,7 @@ export default {
       lab: 'In the lab',
       released: 'Released',
       unpublished: 'Not published',
+      beta: 'Beta',
     },
     labels: { version: 'Version', status: 'Status', platform: 'Platform' },
     screenshots: 'Screenshots',
@@ -80,10 +81,10 @@ export default {
         name: 'Turret Garden',
         tagline: 'A tower defence across ten worlds: set your turrets, step into the street and stop the Convoy.',
         summary:
-          'Turret Garden is our second game, a tower defence across ten worlds. Each one has a heart it cannot lose (a keep, a lighthouse, the rocket home), and a Convoy of armoured vehicles is on its way to flatten it. You set turrets along the road, send a warden down to fight beside them, and every victory weaves a cloth of its own that you keep. It is still on the bench: it plays from start to finish, but nobody outside the studio has tried it yet.',
+          'Turret Garden is our second game, a tower defence across ten worlds. Each one has a heart it cannot lose (a keep, a lighthouse, the rocket home), and a Convoy of armoured vehicles is on its way to flatten it. You set turrets along the road, send a warden down to fight beside them, and every victory weaves a cloth of its own that you keep. It is in beta: it plays from start to finish, and very few people have tried it yet. Twice a wave you can take the last eight seconds of the fight back and play them otherwise.',
         artAlt: 'Turret Garden: by night, a control tower with a lit ring under its cab stands under a column of teal light, in front of a city of lit windows and flying taxis.',
         versionLabel: 'Current build',
-        versionNote: 'not published yet',
+        versionNote: 'beta',
         highlights: [
           ['Ten worlds, ten rules', 'A medieval town, a corsair archipelago, a giants’ forge, a base on the moon. Each has its own convoy, its own machine to work and a Leviathan of its own.'],
           ['The Convoy shoots back', 'Rams, guns and drones break your turrets. Mend them, move them, or lose the road.'],
@@ -250,6 +251,12 @@ export default {
       ['Allow it', 'In System Settings, Privacy &amp; Security, scroll down to Security and choose “Open Anyway”.'],
     ],
     note: 'On macOS 14 or earlier, right-click the app and choose Open instead. Once allowed, the app opens like any other.',
+  },
+
+  // Out to download and still being tuned.
+  beta: {
+    eyebrow: 'In beta',
+    note: 'Playable today and still being tuned. Tell us what you find.',
   },
 
   // What is still being made: no download yet.
