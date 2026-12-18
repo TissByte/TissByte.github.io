@@ -31,7 +31,7 @@ export default {
   hero: {
     title1: 'Hand-woven software.',
     title2: 'Built for fun.',
-    lead: 'Mac apps and games, made in France. The apps are ready to download below.',
+    lead: 'Mac apps and games, made in France.',
     ctaGithub: 'Find us on GitHub',
     ctaContact: 'Contact us',
     bannerAlt: 'TissByte: a chrome, italic “TB” monogram on a black background.',
