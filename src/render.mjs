@@ -63,7 +63,22 @@ const ratioNumber = (ratio) => {
 
 function projectArt(p, t, sizes) {
   const a = p.art;
+  if (a.kind === 'pipeline') return pipelineArt(t);
   return `<img src="${A}${a.name}-${a.w}.webp" srcset="${A}${a.name}-${a.small}.webp ${a.small}w, ${A}${a.name}-${a.w}.webp ${a.w}w" sizes="${sizes}" width="${a.w}" height="${a.h}" alt="${esc(t.artAlt)}" loading="lazy" decoding="async" style="object-position:${a.pos}">`;
+}
+
+/** The studio has no picture: its pipeline is drawn from the step names in the copy files. */
+function pipelineArt(t) {
+  const labels = t.pipeline;
+  const n = 6;
+  const xs = Array.from({ length: n }, (_, i) => 60 + (i * 480) / (n - 1));
+  const nodes = xs
+    .map(
+      (x, i) =>
+        `<g><circle class="pn-ring" cx="${x}" cy="84" r="19"/><circle class="pn-dot" cx="${x}" cy="84" r="7"/><text class="pn-num" x="${x}" y="40" text-anchor="middle">${i + 1}</text>${labels[i] ? `<text class="pn-label" x="${x}" y="134" text-anchor="middle">${esc(labels[i])}</text>` : ''}</g>`,
+    )
+    .join('');
+  return `<svg class="pipeline-art" viewBox="0 0 600 168" role="img" aria-label="${esc(t.artAlt)}" focusable="false"><line class="pn-line" x1="60" y1="84" x2="540" y2="84"/><line class="pn-pulse" x1="60" y1="84" x2="540" y2="84" pathLength="100"/><g aria-hidden="true">${nodes}</g></svg>`;
 }
 
 const projectVars = (p, t) => ({ ...derived, version: p.version ?? '', name: t.name });
@@ -82,8 +97,11 @@ const repoLink = (p, c) =>
 const statusPill = (p, c, extra = '') =>
   `<p class="status${extra}" data-status="${p.status}"><span class="dot" aria-hidden="true"></span>${c.projects.statuses[p.status]}</p>`;
 
-/** A project's icon in the store list. Decorative: the name sits beside it. */
+/** A project's icon in the store list: its own app icon, or a drawn one for the studio. Decorative: the name sits beside it. */
 function appIcon(p) {
+  if (!p.icon) {
+    return '<svg class="app__icon app__icon--drawn" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path d="M24 62 48 34l24 28" fill="none" stroke="#cbc3ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="62" r="9" fill="#cbc3ff"/><circle cx="48" cy="34" r="9" fill="#fbf8f0"/><circle cx="72" cy="62" r="9" fill="#cbc3ff"/></svg>';
+  }
   return `<img class="app__icon${p.icon === 'photo' ? ' app__icon--photo' : ''}" src="${A}app-${p.id}-256.webp" width="256" height="256" alt="" loading="lazy" decoding="async">`;
 }
 

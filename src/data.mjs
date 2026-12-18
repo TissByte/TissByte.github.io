@@ -15,7 +15,7 @@ export const site = {
   year: 2026,
 };
 
-// The status badge's colour belongs to the status (released, development), never to the project.
+// The status badge's colour belongs to the status (released, development, lab), never to the project.
 // releases: the public "<Product>-Releases" repository that only carries a project's builds. Every project that has one
 // gets the same "Download" key, on its card and in its sheet, pointing at the latest release there.
 // public:true shows a "View on GitHub" link to https://github.com/TissByte/<repo>; false shows nothing about the sources.
@@ -126,6 +126,16 @@ export const projects = [
     platform: 'macOS 14+ · Android',
     icon: 'app',
     art: { kind: 'img', name: 'mobimount-window', w: 1600, h: 1057, small: 900, pos: '50% 0%', ratio: '1600 / 1057' },
+  },
+  {
+    id: 'studio',
+    kind: 'lab',
+    status: 'lab',
+    version: null,
+    repo: 'tissbyte-gaming-studio',
+    public: false,
+    stack: ['AI agents', 'Claude Code', 'Godot'],
+    art: { kind: 'pipeline', ratio: '3 / 1' },
   },
 ];
 
