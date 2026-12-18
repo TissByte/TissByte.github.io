@@ -211,7 +211,7 @@ export default {
         name: 'TissByte Gaming Studio',
         tagline: 'An AI game studio: specialised agents, one pipeline and a visual quality bar.',
         summary:
-          'A set of specialised agent roles with one shared process and a quality bar, making games under the direction of a human. It lives inside CastleBomb for now, and will get its own repository once a second project needs it.',
+          'A set of specialised agent roles with one shared process and a quality bar, making games under the direction of a human. It works on both of our games, CastleBomb and Turret Garden. Each one carries its own copy for now, until the studio moves into a repository of its own.',
         artAlt: 'A diagram of the studio pipeline in six steps: direct, build, review, gate, sign off and merge.',
         pipeline: ['Direct', 'Build', 'Review', 'Gate', 'Sign off', 'Merge'],
         highlights: [
@@ -221,8 +221,8 @@ export default {
           ['A visual bar', 'Art is judged against an approved image bank, and it ships at 9 out of 10 or not at all.'],
         ],
         specs: [
-          ['Status', 'A placeholder for now; the move out of CastleBomb is planned'],
-          ['Lives today in', 'CastleBomb’s <code>.studio</code> folder'],
+          ['Status', 'Its own repository is a placeholder for now; the move out of the games is planned'],
+          ['Lives today in', 'The <code>.studio</code> folder of CastleBomb and of Turret Garden'],
           ['Will provide', 'An installable studio, a merge gate for Godot projects, visual judging and a licence-safe asset pipeline'],
         ],
       },

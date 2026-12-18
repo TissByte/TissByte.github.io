@@ -213,7 +213,7 @@ export default {
         name: 'TissByte Gaming Studio',
         tagline: 'Un studio de jeux à base d’IA : des agents spécialisés, un seul pipeline et un niveau d’exigence visuel.',
         summary:
-          'Un ensemble de rôles d’agents spécialisés, avec un processus commun et un niveau d’exigence, qui fabriquent des jeux sous la direction d’un humain. Il vit pour l’instant dans CastleBomb, et aura son propre dépôt dès qu’un deuxième projet en aura besoin.',
+          'Un ensemble de rôles d’agents spécialisés, avec un processus commun et un niveau d’exigence, qui fabriquent des jeux sous la direction d’un humain. Il travaille sur nos deux jeux, CastleBomb et Turret Garden. Chacun en porte sa propre copie pour l’instant, en attendant que le studio ait son propre dépôt.',
         artAlt: 'Un schéma du pipeline du studio en six étapes : diriger, réaliser, relire, contrôler, valider et fusionner.',
         pipeline: ['Diriger', 'Réaliser', 'Relire', 'Contrôler', 'Valider', 'Fusionner'],
         highlights: [
@@ -223,8 +223,8 @@ export default {
           ['Une exigence visuelle', 'L’art est jugé par rapport à une banque d’images approuvée, et il ne sort qu’à 9 sur 10, sinon pas du tout.'],
         ],
         specs: [
-          ['Statut', 'Un espace réservé pour l’instant ; la sortie de CastleBomb est prévue'],
-          ['Vit aujourd’hui dans', 'Le dossier <code>.studio</code> de CastleBomb'],
+          ['Statut', 'Son propre dépôt est un espace réservé pour l’instant ; la sortie des jeux est prévue'],
+          ['Vit aujourd’hui dans', 'Le dossier <code>.studio</code> de CastleBomb et de Turret Garden'],
           ['Fournira', 'Un studio installable, une barrière de fusion pour les projets Godot, un jugement visuel et une chaîne d’assets sans risque de licence'],
         ],
       },
