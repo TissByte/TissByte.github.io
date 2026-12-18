@@ -36,7 +36,7 @@ export const projects = [
     id: 'turretgarden',
     kind: 'game',
     status: 'beta', // out to try, on a shelf of its own until it is tuned
-    version: '0.1.0',
+    version: '0.1.1',
     repo: 'TurretGarden',
     public: false,
     releases: 'TurretGarden-Releases',
