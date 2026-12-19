@@ -8,6 +8,7 @@ export const site = {
   url: 'https://tissbyte.github.io',
   org: 'TissByte',
   orgUrl: 'https://github.com/TissByte',
+  youtubeUrl: 'https://www.youtube.com/@tissbyte',
   // The public contact address, kept in two halves on purpose: the page joins them in the browser, so neither the
   // generated HTML nor this file contains a ready-made "name@domain" string for address harvesters to match.
   emailUser: 'tissbyte',
