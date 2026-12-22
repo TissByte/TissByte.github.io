@@ -12,7 +12,7 @@ export default {
   meta: {
     title: 'TissByte : Des logiciels tissés main. Faits pour le plaisir.',
     description:
-      'TissByte est une petite initiative logicielle française. Nous faisons des outils et des jeux pour Mac : CastleBomb, Turret Garden, Claude AI Supervisor, MacOS Dock, TissByte Cleaning et MobiMount.',
+      'TissByte est une petite initiative logicielle française. Nous faisons des outils et des jeux pour Mac : CastleBomb, Turret Garden, IronShuttle, Claude AI Supervisor, MacOS Dock, TissByte Cleaning et MobiMount.',
     ogAlt: 'TissByte : un monogramme « TB » chromé, en italique, sur fond noir.',
   },
 
@@ -96,6 +96,37 @@ export default {
           ['Moteur', 'Godot 4.7.2, GDScript à typage statique'],
           ['Plateformes', 'macOS d’abord (Apple silicon et Intel)'],
           ['Langues', 'Français et anglais'],
+        ],
+      },
+      ironshuttle: {
+        name: 'IronShuttle',
+        tagline: 'Prenez les commandes de 40 engins sur deux vraies lignes des Alpes, de Cluses à Chamonix.',
+        summary:
+          'IronShuttle est notre troisième jeu, un simulateur de conduite ferroviaire. Ses deux lignes existent : l’une remonte la vallée de l’Arve, de Cluses à Saint-Gervais, l’autre grimpe du Fayet à Chamonix. Le tracé, les montagnes, les forêts et les maisons sont reconstruits à partir de données publiques. Vous choisissez un engin, un train, une heure et une météo, puis vous conduisez depuis la cabine. C’est un prototype : les deux lignes se jouent de bout en bout, et il n’est pas encore à télécharger.',
+        artAlt: 'IronShuttle : une navette de tisserand en métal poli, percée de fenêtres comme un train, file sur les fils tendus d’un métier à tisser, phares allumés, à côté du titre IronShuttle.',
+        versionLabel: 'Version en cours',
+        versionNote: 'prototype',
+        galleryLabel: 'Le jeu en images',
+        gallery: [
+          'Un train de voyageurs dans la vallée de l’Arve.',
+          'L’automotrice à voie étroite, près de Chamonix.',
+          'La cabine : manomètres, vitesse, effort et prochaines gares.',
+          'Une locomotive diesel et ses wagons-trémies.',
+          'Sous la pluie, le rail glisse et les distances de freinage s’allongent.',
+          'Le choix de la ligne, de l’engin, du train, de l’heure et de la météo.',
+        ],
+        highlights: [
+          ['Deux vraies lignes', 'Dix-neuf kilomètres de voie étroite jusqu’à Chamonix, vingt-deux de voie normale sous la caténaire, avec leurs vraies courbes et leurs vraies pentes.'],
+          ['40 engins', 'Une automotrice de montagne et 39 séries de locomotives, électriques et diesel, chacune avec sa puissance, sa masse et son effort de traction.'],
+          ['Le poids se sent', 'L’adhérence, la pente et le retard du frein à air comptent. Un long train de marchandises se freine bien avant la gare.'],
+          ['À l’heure et au bon endroit', 'Chaque arrêt est noté sur la précision et sur l’horaire. La conduite automatique peut montrer comment faire.'],
+        ],
+        specs: [
+          ['Moteur', 'Godot 4.7, physique du train en C++'],
+          ['Plateformes', 'macOS (Apple silicon)'],
+          ['Langue', 'Français'],
+          ['Livrées', 'Imaginées pour le jeu'],
+          ['Données', 'IGN (Licence Ouverte 2.0), © les contributeurs d’OpenStreetMap (ODbL)'],
         ],
       },
       supervisor: {
@@ -217,7 +248,7 @@ export default {
         name: 'TissByte Gaming Studio',
         tagline: 'Un studio de jeux à base d’IA : des agents spécialisés, un seul pipeline et un niveau d’exigence visuel.',
         summary:
-          'Un ensemble de rôles d’agents spécialisés, avec un processus commun et un niveau d’exigence, qui fabriquent des jeux sous la direction d’un humain. Il travaille sur nos deux jeux, CastleBomb et Turret Garden. Chacun en porte sa propre copie pour l’instant, en attendant que le studio ait son propre dépôt.',
+          'Un ensemble de rôles d’agents spécialisés, avec un processus commun et un niveau d’exigence, qui fabriquent des jeux sous la direction d’un humain. Il travaille sur deux de nos jeux, CastleBomb et Turret Garden. Chacun en porte sa propre copie pour l’instant, en attendant que le studio ait son propre dépôt.',
         artAlt: 'Un schéma du pipeline du studio en six étapes : diriger, réaliser, relire, contrôler, valider et fusionner.',
         pipeline: ['Diriger', 'Réaliser', 'Relire', 'Contrôler', 'Valider', 'Fusionner'],
         highlights: [

@@ -10,7 +10,7 @@ export default {
   meta: {
     title: 'TissByte: Hand-woven software. Built for fun.',
     description:
-      'TissByte is a small software initiative from France. We make Mac tools and games: CastleBomb, Turret Garden, Claude AI Supervisor, MacOS Dock, TissByte Cleaning and MobiMount.',
+      'TissByte is a small software initiative from France. We make Mac tools and games: CastleBomb, Turret Garden, IronShuttle, Claude AI Supervisor, MacOS Dock, TissByte Cleaning and MobiMount.',
     ogAlt: 'TissByte: a chrome italic “TB” monogram on a black background.',
   },
 
@@ -94,6 +94,37 @@ export default {
           ['Engine', 'Godot 4.7.2, statically typed GDScript'],
           ['Platforms', 'macOS first (Apple silicon and Intel)'],
           ['Languages', 'French and English'],
+        ],
+      },
+      ironshuttle: {
+        name: 'IronShuttle',
+        tagline: 'Take the controls of 40 engines on two real lines through the Alps, from Cluses to Chamonix.',
+        summary:
+          'IronShuttle is our third game, a train driving simulator. Both of its lines exist: one follows the Arve valley from Cluses to Saint-Gervais, the other climbs from Le Fayet to Chamonix. The track, the mountains, the woods and the houses are rebuilt from public data. You pick an engine, a train, an hour and the weather, then drive from the cab. It is a prototype: both lines play from end to end, and there is nothing to download yet.',
+        artAlt: 'IronShuttle: a weaver’s shuttle in polished metal, with windows down its side like a train, runs along the taut threads of a loom with its headlamps lit, beside the IronShuttle title.',
+        versionLabel: 'Current build',
+        versionNote: 'prototype',
+        galleryLabel: 'The game in pictures',
+        gallery: [
+          'A passenger train in the Arve valley.',
+          'The narrow-gauge railcar near Chamonix.',
+          'The cab: brake gauges, speed, effort and the stations ahead.',
+          'A diesel engine and its hopper wagons.',
+          'In the rain the rail is slippery and stopping takes longer.',
+          'Choosing the line, the engine, the train, the hour and the weather.',
+        ],
+        highlights: [
+          ['Two real lines', 'Nineteen kilometres of narrow gauge up to Chamonix and twenty-two of standard gauge under the wires, with their true curves and gradients.'],
+          ['40 engines', 'A mountain railcar and 39 classes of locomotive, electric and diesel, each with its own power, weight and pulling effort.'],
+          ['You feel the weight', 'Grip, gradient and the lag of the air brake all count. A long goods train has to be braked well before the station.'],
+          ['On time and on the mark', 'Every stop is scored for accuracy and punctuality. The automatic driver can show you how it is done.'],
+        ],
+        specs: [
+          ['Engine', 'Godot 4.7, train physics in C++'],
+          ['Platforms', 'macOS (Apple silicon)'],
+          ['Language', 'French'],
+          ['Liveries', 'Invented for the game'],
+          ['Data', 'IGN (Licence Ouverte 2.0), © OpenStreetMap contributors (ODbL)'],
         ],
       },
       supervisor: {
@@ -215,7 +246,7 @@ export default {
         name: 'TissByte Gaming Studio',
         tagline: 'An AI game studio: specialised agents, one pipeline and a visual quality bar.',
         summary:
-          'A set of specialised agent roles with one shared process and a quality bar, making games under the direction of a human. It works on both of our games, CastleBomb and Turret Garden. Each one carries its own copy for now, until the studio moves into a repository of its own.',
+          'A set of specialised agent roles with one shared process and a quality bar, making games under the direction of a human. It works on two of our games, CastleBomb and Turret Garden. Each one carries its own copy for now, until the studio moves into a repository of its own.',
         artAlt: 'A diagram of the studio pipeline in six steps: direct, build, review, gate, sign off and merge.',
         pipeline: ['Direct', 'Build', 'Review', 'Gate', 'Sign off', 'Merge'],
         highlights: [

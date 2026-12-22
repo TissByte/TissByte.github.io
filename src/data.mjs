@@ -50,6 +50,28 @@ export const projects = [
     art: { kind: 'img', name: 'turretgarden', w: 1344, h: 756, small: 960, pos: '50% 50%', ratio: '16 / 9' },
   },
   {
+    id: 'ironshuttle',
+    tint: '#ef7a62',
+    kind: 'game',
+    status: 'development',
+    version: '0.1.0',
+    repo: 'IronShuttle',
+    public: false,
+    stack: ['Godot 4', 'C++', 'macOS'],
+    platform: 'macOS',
+    icon: 'photo', // cut from the project's own artwork
+    art: { kind: 'img', name: 'ironshuttle', w: 1920, h: 1080, small: 960, pos: '50% 50%', ratio: '16 / 9' },
+    // captured in the game itself; captions live in the copy files
+    gallery: [
+      { name: 'iron-valley', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
+      { name: 'iron-mountain', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
+      { name: 'iron-cab', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
+      { name: 'iron-freight', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
+      { name: 'iron-rain', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
+      { name: 'iron-menu', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
+    ],
+  },
+  {
     id: 'supervisor',
     tint: '#c9a45c',
     kind: 'app',
