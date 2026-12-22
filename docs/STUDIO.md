@@ -121,6 +121,11 @@ Three voices, each with one job. System fonts only: nothing is downloaded.
 
 ## Publishing
 
+Before the first change to the site, previews come first. Nothing under `src/`, `docs/` or `scripts/` is edited, and
+nothing is committed, pushed, opened as a pull request or merged, until the owner has seen previews of the result and
+said yes. A preview is built from a copy, never from the repository, so the repository stays untouched while the owner
+decides. A yes covers what was previewed and nothing more.
+
 1. Work on a branch; never commit on `main`.
 2. `npm run check` passes.
 3. Show the owner the result in the preview before publishing, and say what was not looked at.
