@@ -69,8 +69,8 @@ export default {
         versionNote: 'le prototype au tour par tour',
         highlights: [
           ['La ville fait l’économie', 'Maisons, fermes et ateliers sortent de terre pendant que la bataille se déroule. Perdez un bâtiment et vous perdez ce qu’il produisait.'],
-          ['Les soldats sont vos propres gens', 'Chaque compagnie entraînée, ce sont quelques bras de moins à la maison : impossible d’avoir à la fois une armée et une ville. Il faut choisir.'],
-          ['Les machines de siège visent seules', 'Vous les hissez en position et leur désignez une cible. Elles tirent d’elles-mêmes, et le vent dévie chaque tir.'],
+          ['Vos soldats sont vos habitants', 'Chaque compagnie que vous entraînez, ce sont des bras en moins en ville. Entre l’armée et la ville, il faut choisir.'],
+          ['Les machines de siège visent toutes seules', 'Vous les hissez en position et leur désignez une cible. Elles tirent d’elles-mêmes, et le vent dévie chaque tir.'],
           ['Jamais deux fois la même carte', 'Chaque bataille est générée : collines, eau, forêts, météo et saison.'],
         ],
         specs: [
@@ -82,7 +82,7 @@ export default {
         name: 'Turret Garden',
         tagline: 'Un tower defense à travers dix mondes : posez vos tourelles, descendez dans la rue et arrêtez le Convoi.',
         summary:
-          'Turret Garden est notre deuxième jeu, un tower defense à travers dix mondes. Chacun a un cœur qu’il ne peut pas perdre (un donjon, un phare, la fusée du retour), et un Convoi de véhicules blindés vient le mettre à plat. Vous posez des tourelles le long de la route, vous envoyez un gardien se battre à leurs côtés, et chaque victoire tisse une étoffe unique que vous gardez. Il est en bêta : il se joue du début à la fin, et très peu de gens l’ont encore essayé. Deux fois par vague, vous pouvez reprendre les huit dernières secondes du combat et les jouer autrement.',
+          'Turret Garden est notre deuxième jeu, un tower defense à travers dix mondes. Chacun a un cœur qu’il ne peut pas perdre (un donjon, un phare, la fusée du retour), et un Convoi de véhicules blindés vient le raser. Vous posez des tourelles le long de la route, vous envoyez un gardien se battre à leurs côtés, et chaque victoire tisse une étoffe unique que vous gardez. Il est en bêta : il se joue du début à la fin, et très peu de gens l’ont encore essayé. Deux fois par vague, vous pouvez remonter le combat de huit secondes et le jouer autrement.',
         artAlt: 'Turret Garden : de nuit, une tour de contrôle à l’anneau éclairé se dresse sous une colonne de lumière turquoise, devant une ville aux fenêtres allumées et ses taxis volants.',
         versionLabel: 'Version en cours',
         versionNote: 'bêta',
@@ -103,7 +103,7 @@ export default {
         tileAlt: "Une barre des menus et son panneau : trois agents de code, chacun avec son état et sa consommation, et le quota de la semaine en anneau.",
         tagline: 'Suivez vos projets Claude Code depuis la barre des menus : quota, agents en cours et réglages.',
         summary:
-          'Claude AI Supervisor garde un œil sur tous les projets Claude Code qui tournent sur votre Mac. Il montre quelle part de votre quota hebdomadaire chacun consomme, quels agents sont occupés en ce moment et quand le quota se réinitialise, et il vous laisse régler les paramètres projet par projet. C’est une application de barre des menus, le cockpit, posée sur un petit outil en ligne de commande appelé <code>sup</code>.',
+          'Claude AI Supervisor garde un œil sur tous les projets Claude Code qui tournent sur votre Mac. Il montre quelle part de votre quota hebdomadaire chacun consomme, quels agents sont occupés en ce moment et quand le quota se réinitialise, et vous permet de régler chaque projet séparément. Le cockpit est une app de barre des menus, qui s’appuie sur un petit outil en ligne de commande appelé <code>sup</code>.',
         artAlt:
           'La fenêtre du cockpit : les limites du forfait, la consommation par modèle, la session et la semaine, puis la courbe hebdomadaire, devant un fond d’écran violet.',
         gallery: [
@@ -120,7 +120,7 @@ export default {
         ],
         highlights: [
           ["Tout voir", "La semaine et la session de 5 heures, avec un compte à rebours en direct. Pour chaque session et sous-agent : sa tâche, son modèle, ses tokens et le remplissage de son contexte."],
-          ["Répartir la semaine", "Donnez à chaque projet une part du quota, et repérez ceux qui seront à sec avant la réinitialisation."],
+          ["Répartir la semaine", "Donnez à chaque projet une part du quota, et repérez ceux qui auront épuisé la leur avant la réinitialisation."],
           ["Piloter", "Changez le modèle, l’effort ou les permissions d’un projet en un clic, ou laissez le pilote automatique ménager un projet dont le quota s’épuise."],
           ["Local", "Par lui-même, il n’ouvre aucune connexion réseau et n’appelle aucun modèle : il lit des fichiers sur votre Mac."],
         ],
@@ -147,7 +147,7 @@ export default {
           ["Liquid Glass", "Le matériau du Dock de macOS 26, avec une transparence réglable et la teinte de votre choix. Un simple flou sur les systèmes plus anciens."],
           ["Se comporte comme l’original", "Agrandissement, icônes qui rebondissent, piles, Corbeille, masquage automatique et apps récentes."],
           ["Vos apps y sont déjà", "Tout ce qui est épinglé dans votre Dock au premier lancement, plus tout ce qui tourne."],
-          ["Extras facultatifs", "Fenêtres agrandies tenues à l’écart de la barre, vignettes des fenêtres réduites, pastilles de notification. Ils demandent l’autorisation Accessibilité."],
+          ["Extras facultatifs", "Des fenêtres agrandies qui ne passent pas sous la barre, des vignettes pour les fenêtres réduites et des pastilles de notification. Ces options demandent l’autorisation Accessibilité."],
           ["{dockLanguages} langues", "Anglais, français, allemand, espagnol, italien, japonais et chinois simplifié."],
         ],
         specs: [
@@ -161,7 +161,7 @@ export default {
       cleaning: {
         name: 'TissByte Cleaning',
         tileAlt: "Des fichiers trouvés, chacun avec une jauge de certitude ; les plus sûrs partent vers une corbeille, d’où une flèche les ramène.",
-        tagline: 'Un nettoyeur de Mac qui indique sa certitude pour chaque élément, et ne supprime que ce qu’il peut restaurer.',
+        tagline: 'Un nettoyeur de Mac qui dit à quel point il est sûr de lui, et ne supprime que ce qu’il peut restaurer.',
         summary:
           "TissByte Cleaning trouve ce dont votre Mac n’a plus besoin, vous dit à quel point il en est sûr et pourquoi, et ne supprime que ce qu’il peut remettre en place. C’est une app macOS, avec un jumeau en ligne de commande appelé <code>tbclean</code>.",
         artAlt:
@@ -180,9 +180,9 @@ export default {
         ],
         highlights: [
           ["Quatre niveaux de confiance", "Chaque résultat est classé Sûr, Probable, Pas sûr ou Protégé. Seul « Sûr » est coché d’avance."],
-          ["Il montre son raisonnement", "Chaque résultat vient avec les indices derrière sa confiance, et ses doutes. Quand un oui ou un non peut en lever un, il pose la question."],
-          ["Tout peut revenir", "Ce qui n’est pas strictement régénérable va dans le Safety Net : restaurable 30 jours, annulation en un clic."],
-          ["Pensé aussi pour les développeurs", "Dossiers de build, worktrees obsolètes, Xcode, caches de paquets, Docker et modèles d’IA locaux. Le travail non commité protège un dossier."],
+          ["Il montre son raisonnement", "Chaque résultat est accompagné des indices qui le justifient, et des doutes qui restent. Si un oui ou un non suffit à lever un doute, l’app pose la question."],
+          ["Tout peut revenir", "Ce qui ne peut pas être recréé à l’identique va dans le Safety Net : vous pouvez le restaurer pendant 30 jours, ou tout annuler en un clic."],
+          ["Pensé aussi pour les développeurs", "Dossiers de build, worktrees obsolètes, Xcode, caches de paquets, Docker et modèles d’IA locaux. Un dossier qui contient du travail non commité est protégé."],
           ["Privé", "Il lit des fichiers sur votre Mac et n’en envoie rien. Pas de compte, pas de mesure d’audience."],
         ],
         specs: [
@@ -197,11 +197,11 @@ export default {
         tileAlt: 'Un téléphone Android relié par un câble à une fenêtre du Finder qui montre ses dossiers.',
         tagline: 'Les fichiers de votre téléphone Android, dans une fenêtre et dans le Finder.',
         summary:
-          'macOS ne gère pas Android : branchez un téléphone et rien ne se passe. MobiMount relie deux choses déjà présentes, le cadre logiciel d’Apple pour les appareils photo, capable de parler MTP (le protocole de transfert de fichiers d’Android) à un téléphone branché, et le client WebDAV intégré à macOS. Une petite app de barre des menus et un serveur local font la traduction : le téléphone s’ouvre dans sa propre fenêtre et apparaît dans le Finder.',
+          'macOS ne gère pas Android : branchez un téléphone et rien ne se passe. MobiMount s’appuie sur deux outils déjà présents dans macOS. Le premier, prévu pour les appareils photo, sait parler MTP, le protocole de transfert de fichiers d’Android. Le second est le client WebDAV. Une petite app de barre des menus et un serveur local font le lien : le téléphone s’ouvre dans sa propre fenêtre et apparaît dans le Finder.',
         highlights: [
           ['Brancher et parcourir', 'Les fichiers du téléphone s’affichent en grille, en liste ou en colonnes comme dans le Finder, avec des vignettes. Les photos s’ouvrent sur toute la fenêtre et les vidéos se lisent directement depuis le téléphone.'],
-          ['Glisser dans les deux sens', 'Entre le Mac et le téléphone, et d’un dossier à l’autre sur le téléphone. Rien n’est jamais remplacé : un nom déjà pris reçoit un numéro, ou le déplacement est refusé.'],
-          ['Un nettoyage réversible', 'Vignettes, corbeilles d’Android et de Samsung, anciens installateurs, médias WhatsApp et doublons. Ce qui ne peut pas être refait est d’abord copié dans un filet de sécurité sur le Mac.'],
+          ['Glisser dans les deux sens', 'Entre le Mac et le téléphone, et d’un dossier à l’autre sur le téléphone. Rien n’est jamais remplacé : si un nom est déjà pris, un numéro y est ajouté, ou le déplacement est refusé.'],
+          ['Un nettoyage réversible', 'Vignettes, corbeilles d’Android et de Samsung, anciens fichiers d’installation, médias WhatsApp et doublons. Ce qui ne peut pas être recréé est d’abord copié dans un filet de sécurité sur le Mac.'],
           ['Rien à activer', 'Pas d’extension du noyau, pas de mot de passe administrateur, pas d’option développeur sur le téléphone.'],
         ],
         artAlt: 'La fenêtre de MobiMount : le dossier de l’appareil photo d’un téléphone en grille, avec des fichiers inventés, à côté d’une barre latérale (emplacements, nettoyage, filet de sécurité).',
@@ -221,15 +221,15 @@ export default {
         artAlt: 'Un schéma du pipeline du studio en six étapes : diriger, réaliser, relire, contrôler, valider et fusionner.',
         pipeline: ['Diriger', 'Réaliser', 'Relire', 'Contrôler', 'Valider', 'Fusionner'],
         highlights: [
-          ['Le propriétaire décide', 'Un humain donne la direction et choisit entre des options rendues à l’écran. Le studio conteste, conçoit, construit, relit et livre.'],
+          ['Le propriétaire décide', 'Un humain donne la direction et choisit entre plusieurs rendus. Le studio remet en question, conçoit, réalise, relit et livre.'],
           ['Beaucoup de rôles', 'Une soixantaine : directeurs, concepteurs, artistes, programmeurs, relecteurs, <abbr title="assurance qualité">QA</abbr> et juges, chacun avec ses propres consignes, ses outils et son modèle.'],
-          ['Un seul pipeline', 'Construction, relecture indépendante, barrière de fusion, validation, pull request fusionnée en squash. Rien n’est fusionné parce qu’un constructeur l’a dit.'],
-          ['Une exigence visuelle', 'L’art est jugé par rapport à une banque d’images approuvée, et il ne sort qu’à 9 sur 10, sinon pas du tout.'],
+          ['Un seul pipeline', 'Réalisation, relecture indépendante, contrôle avant fusion, validation, puis pull request fusionnée en squash. L’avis de celui qui a réalisé le travail ne suffit jamais pour fusionner.'],
+          ['Une exigence visuelle', 'Chaque visuel est comparé à une banque d’images approuvée. En dessous de 9 sur 10, il n’est pas retenu.'],
         ],
         specs: [
-          ['Statut', 'Son propre dépôt est un espace réservé pour l’instant ; la sortie des jeux est prévue'],
+          ['Statut', 'Son propre dépôt est un espace réservé pour l’instant ; le studio quittera ensuite le dossier des jeux'],
           ['Vit aujourd’hui dans', 'Le dossier <code>.studio</code> de CastleBomb et de Turret Garden'],
-          ['Fournira', 'Un studio installable, une barrière de fusion pour les projets Godot, un jugement visuel et une chaîne d’assets sans risque de licence'],
+          ['Fournira', 'Un studio installable, un contrôle avant fusion pour les projets Godot, une évaluation visuelle et une chaîne de production d’assets aux licences vérifiées'],
         ],
       },
     },
@@ -264,7 +264,7 @@ export default {
   // What is still being made: no download yet.
   beta: {
     eyebrow: 'En bêta',
-    note: 'Jouable dès aujourd’hui, encore en réglage. Dites-nous ce que vous y trouvez.',
+    note: 'Jouable dès aujourd’hui, encore en cours de réglage. Dites-nous ce que vous en pensez.',
   },
 
   bench: {
