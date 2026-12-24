@@ -75,6 +75,27 @@ export const projects = [
     ],
   },
   {
+    id: 'alambic',
+    tint: '#ea6a86',
+    kind: 'app',
+    status: 'beta', // its reading has not met many real scales yet
+    version: '0.1.0',
+    repo: 'Alambic',
+    public: false,
+    releases: 'Alambic-Releases',
+    stack: ['Swift 6', 'macOS 14+', 'Camera'],
+    platform: 'macOS 14+',
+    icon: 'app',
+    tile: { name: 'alambic-scale', w: 960, h: 320 },
+    art: { kind: 'img', name: 'alambic-live', w: 1600, h: 1025, small: 900, pos: '50% 0%', ratio: '1600 / 1025' },
+    // sample recipes, no one's own
+    gallery: [
+      { name: 'alb-workshop', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
+      { name: 'alb-cellar', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
+      { name: 'alb-booster', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
+    ],
+  },
+  {
     id: 'supervisor',
     tint: '#c9a45c',
     kind: 'app',
