@@ -64,10 +64,12 @@ export const projects = [
     // captured in the game itself; captions live in the copy files
     gallery: [
       { name: 'iron-valley', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
+      { name: 'iron-steam', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
       { name: 'iron-mountain', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
       { name: 'iron-cab', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
       { name: 'iron-freight', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
       { name: 'iron-rain', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
+      { name: 'iron-fleet', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
       { name: 'iron-menu', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
     ],
   },
