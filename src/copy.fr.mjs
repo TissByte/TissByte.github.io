@@ -102,10 +102,10 @@ export default {
         name: 'IronShuttle',
         tagline: 'Conduisez 192 séries de locomotives, de la vapeur à nos jours, sur deux vraies lignes des Alpes.',
         summary:
-          'IronShuttle est notre troisième jeu, un simulateur de conduite ferroviaire. Ses deux lignes existent : l’une remonte la vallée de l’Arve, de Cluses à Saint-Gervais, l’autre grimpe du Fayet à Chamonix. Le tracé, les montagnes, les forêts et les maisons sont reconstruits à partir de données publiques. Vous choisissez une machine, un train, une heure et une météo, puis vous conduisez depuis la cabine. C’est un prototype : les deux lignes se jouent de bout en bout, et il n’est pas encore à télécharger.',
+          'IronShuttle est notre troisième jeu, un simulateur de conduite ferroviaire. Ses deux lignes existent : l’une remonte la vallée de l’Arve, de Cluses à Saint-Gervais, l’autre grimpe du Fayet à Chamonix. Le tracé, les montagnes, les forêts et les maisons sont reconstruits à partir de données publiques. Vous choisissez une machine, un train, une heure et une météo, puis vous conduisez depuis la cabine. Il est en bêta : les deux lignes se jouent de bout en bout, et très peu de gens l’ont encore essayé.',
         artAlt: 'IronShuttle : au soleil couchant, un autorail vert sombre aux portes orange, phares allumés, traverse un haut viaduc de pierre entre des versants boisés, devant les montagnes.',
         versionLabel: 'Version en cours',
-        versionNote: 'prototype',
+        versionNote: 'bêta',
         galleryLabel: 'Le jeu en images',
         gallery: [
           'Une BB 26000 et ses voitures dans la vallée de l’Arve.',
@@ -126,7 +126,7 @@ export default {
         ],
         specs: [
           ['Moteur', 'Godot 4.7, physique du train et son en C++'],
-          ['Plateformes', 'macOS (Apple silicon)'],
+          ['Prérequis', 'Apple silicon, macOS 14 ou plus récent, 7 Go d’espace libre'],
           ['Langue', 'Français'],
           ['Livrées', 'D’époque, en teintes approchées et sans logo ; celle de l’automotrice est imaginée'],
           ['Données', 'IGN (Licence Ouverte 2.0), © les contributeurs d’OpenStreetMap (ODbL)'],
