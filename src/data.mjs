@@ -53,10 +53,11 @@ export const projects = [
     id: 'ironshuttle',
     tint: '#ef7a62',
     kind: 'game',
-    status: 'development',
+    status: 'beta',
     version: '0.1.0',
     repo: 'IronShuttle',
     public: false,
+    releases: 'IronShuttle-Releases',
     stack: ['Godot 4', 'C++', 'macOS'],
     platform: 'macOS',
     icon: 'photo', // cut from the project's own artwork
