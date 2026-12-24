@@ -135,7 +135,7 @@ export default {
         tileAlt: 'A phone watching the display of a kitchen scale while a bottle fills on it; the beeps draw closer, then one long note says stop.',
         tagline: 'E-liquid recipes, weighed as you pour: a camera reads your kitchen scale and one long note says stop.',
         summary:
-          'Alambic DIY works out an e-liquid recipe in milliliters and in grams, then stays with you while you mix it. Point an iPhone or a webcam at the display of a kitchen scale: what is left to pour counts down on the screen, soft beeps draw closer, and one long note says stop. It is in beta: the reading has been tested on simulated displays so far, so keep an eye on the scale itself.',
+          'Alambic DIY works out an e-liquid recipe in milliliters and in grams, then stays with you while you mix it. Point an iPhone or a webcam at the display of a kitchen scale: what is left to pour counts down on the screen, the sound climbs as in a bottle being filled, beeps draw closer, and one long note says stop. Every ingredient has its note, and every recipe its tune. It is in beta: the reading has been tested on simulated displays so far, so keep an eye on the scale itself.',
         artAlt: 'Alambic DIY while a bottle is being filled: a stream of propylene glycol falls into it, 3.74 g are left to pour in large figures, and the display read by the camera shows 46.03 g.',
         versionLabel: 'Current build',
         versionNote: 'beta',

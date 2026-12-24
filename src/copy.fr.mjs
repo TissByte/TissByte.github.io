@@ -137,7 +137,7 @@ export default {
         tileAlt: 'Un téléphone tourné vers l’écran d’une balance de cuisine pendant qu’un flacon s’y remplit ; les bips se rapprochent, puis une note longue dit d’arrêter.',
         tagline: 'Des recettes d’e-liquide pesées pendant que vous versez : une caméra lit la balance, une note longue dit stop.',
         summary:
-          'Alambic DIY calcule une recette d’e-liquide en millilitres et en grammes, puis vous accompagne pendant que vous la préparez. Tournez un iPhone ou une webcam vers l’écran d’une balance de cuisine : ce qu’il reste à verser se décompte à l’écran, des bips se rapprochent, et une note longue dit stop. Il est en bêta : la lecture n’a été testée que sur des écrans simulés pour l’instant, alors gardez un œil sur la balance elle-même.',
+          'Alambic DIY calcule une recette d’e-liquide en millilitres et en grammes, puis vous accompagne pendant que vous la préparez. Tournez un iPhone ou une webcam vers l’écran d’une balance de cuisine : ce qu’il reste à verser se décompte à l’écran, le son monte comme dans une bouteille qu’on remplit, des bips se rapprochent, et une note longue dit stop. Chaque ingrédient a sa note, et chaque recette son air. Il est en bêta : la lecture n’a été testée que sur des écrans simulés pour l’instant, alors gardez un œil sur la balance elle-même.',
         artAlt: 'Alambic DIY pendant le remplissage d’un flacon : un filet de propylène glycol y tombe, il reste 3,74 g à verser en grands chiffres, et l’écran lu par la caméra affiche 46,03 g.',
         versionLabel: 'Version en cours',
         versionNote: 'bêta',
