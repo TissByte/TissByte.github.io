@@ -10,7 +10,7 @@ export default {
   meta: {
     title: 'TissByte: Hand-woven software. Built for fun.',
     description:
-      'TissByte is a small software initiative from France. We make Mac tools and games: CastleBomb, Turret Garden, Claude AI Supervisor, MacOS Dock, TissByte Cleaning and MobiMount.',
+      'TissByte is a small software initiative from France. We make Mac tools and games: CastleBomb, Turret Garden, IronShuttle, Claude AI Supervisor, MacOS Dock, TissByte Cleaning and MobiMount.',
     ogAlt: 'TissByte: a chrome italic “TB” monogram on a black background.',
   },
 
@@ -94,6 +94,40 @@ export default {
           ['Engine', 'Godot 4.7.2, statically typed GDScript'],
           ['Platforms', 'macOS first (Apple silicon and Intel)'],
           ['Languages', 'French and English'],
+        ],
+      },
+      ironshuttle: {
+        name: 'IronShuttle',
+        tagline: 'Drive 192 classes of locomotive, from steam to the present day, on two real lines in the Alps.',
+        summary:
+          'IronShuttle is our third game, a train driving simulator. Both of its lines exist: one follows the Arve valley from Cluses to Saint-Gervais, the other climbs from Le Fayet to Chamonix. The track, the mountains, the woods and the houses are rebuilt from public data. You pick an engine, a train, an hour and the weather, then drive from the cab. It is a prototype: both lines play from end to end, and there is nothing to download yet.',
+        artAlt: 'IronShuttle: at sunset, a dark green railcar with orange doors and its headlamps lit crosses a tall stone viaduct between wooded slopes, with mountains behind it.',
+        versionLabel: 'Current build',
+        versionNote: 'prototype',
+        galleryLabel: 'The game in pictures',
+        gallery: [
+          'A BB 26000 and its coaches in the Arve valley.',
+          'A 241 P late in the day, trailing its steam.',
+          'The narrow-gauge railcar, at the foot of the climb to Chamonix.',
+          'The cab: brake gauges, speed, effort and the stations ahead.',
+          'A diesel engine and its tank wagons.',
+          'In the rain the rail is slippery and stopping takes longer.',
+          'Twenty of the 192 classes, all to the same scale.',
+          'Choosing the line, the engine, the train, the hour and the weather.',
+        ],
+        highlights: [
+          ['Two real lines', 'Nineteen kilometres of narrow gauge up to Chamonix and twenty-two of standard gauge under the wires, with their true curves and gradients.'],
+          ['192 classes of locomotive', '92 electric, 63 diesel, 36 steam and one gas turbine, built from 1900 to 2023. Each has its own dimensions, weight, power and period livery. The Chamonix railcar makes up the rest of the fleet.'],
+          ['You feel the weight', 'Grip, gradient and the lag of the air brake all count. A long goods train has to be braked well before the station.'],
+          ['On time and on the mark', 'Every stop is scored for accuracy and punctuality. The automatic driver can show you how it is done.'],
+          ['A choice of picture', 'Smooth for speed, Ultra for detail, up to 3840 × 2160. One key saves a photograph of the train.'],
+        ],
+        specs: [
+          ['Engine', 'Godot 4.7, train physics and sound in C++'],
+          ['Platforms', 'macOS (Apple silicon)'],
+          ['Language', 'French'],
+          ['Liveries', 'Of their period, in approximate shades and without logos; the railcar’s is invented'],
+          ['Data', 'IGN (Licence Ouverte 2.0), © OpenStreetMap contributors (ODbL)'],
         ],
       },
       supervisor: {
@@ -215,7 +249,7 @@ export default {
         name: 'TissByte Gaming Studio',
         tagline: 'An AI game studio: specialised agents, one pipeline and a visual quality bar.',
         summary:
-          'A set of specialised agent roles with one shared process and a quality bar, making games under the direction of a human. It works on both of our games, CastleBomb and Turret Garden. Each one carries its own copy for now, until the studio moves into a repository of its own.',
+          'A set of specialised agent roles with one shared process and a quality bar, making games under the direction of a human. It works on two of our games, CastleBomb and Turret Garden. Each one carries its own copy for now, until the studio moves into a repository of its own.',
         artAlt: 'A diagram of the studio pipeline in six steps: direct, build, review, gate, sign off and merge.',
         pipeline: ['Direct', 'Build', 'Review', 'Gate', 'Sign off', 'Merge'],
         highlights: [
