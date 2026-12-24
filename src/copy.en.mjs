@@ -10,7 +10,7 @@ export default {
   meta: {
     title: 'TissByte: Hand-woven software. Built for fun.',
     description:
-      'TissByte is a small software initiative from France. We make Mac tools and games: CastleBomb, Turret Garden, IronShuttle, Claude AI Supervisor, MacOS Dock, TissByte Cleaning, MobiMount and Alambic.',
+      'TissByte is a small software initiative from France. We make Mac tools and games: CastleBomb, Turret Garden, IronShuttle, Claude AI Supervisor, MacOS Dock, TissByte Cleaning, MobiMount and Alambic DIY.',
     ogAlt: 'TissByte: a chrome italic “TB” monogram on a black background.',
   },
 
@@ -131,12 +131,12 @@ export default {
         ],
       },
       alambic: {
-        name: 'Alambic',
+        name: 'Alambic DIY',
         tileAlt: 'A phone watching the display of a kitchen scale while a bottle fills on it; the beeps draw closer, then one long note says stop.',
         tagline: 'E-liquid recipes, weighed as you pour: a camera reads your kitchen scale and one long note says stop.',
         summary:
-          'Alambic works out an e-liquid recipe in milliliters and in grams, then stays with you while you mix it. Point an iPhone or a webcam at the display of a kitchen scale: what is left to pour counts down on the screen, the beeps draw closer, and one long note says stop. It is in beta: the reading has been tested on simulated displays so far, so keep an eye on the scale itself.',
-        artAlt: 'Alambic while a bottle is being filled: a stream of propylene glycol falls into it, 3.74 g are left to pour in large figures, and the display read by the camera shows 46.03 g.',
+          'Alambic DIY works out an e-liquid recipe in milliliters and in grams, then stays with you while you mix it. Point an iPhone or a webcam at the display of a kitchen scale: what is left to pour counts down on the screen, soft beeps draw closer, and one long note says stop. It is in beta: the reading has been tested on simulated displays so far, so keep an eye on the scale itself.',
+        artAlt: 'Alambic DIY while a bottle is being filled: a stream of propylene glycol falls into it, 3.74 g are left to pour in large figures, and the display read by the camera shows 46.03 g.',
         versionLabel: 'Current build',
         versionNote: 'beta',
         galleryLabel: 'Screenshots (sample recipes)',
