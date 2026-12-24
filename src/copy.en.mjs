@@ -100,10 +100,10 @@ export default {
         name: 'IronShuttle',
         tagline: 'Drive 192 classes of locomotive, from steam to the present day, on two real lines in the Alps.',
         summary:
-          'IronShuttle is our third game, a train driving simulator. Both of its lines exist: one follows the Arve valley from Cluses to Saint-Gervais, the other climbs from Le Fayet to Chamonix. The track, the mountains, the woods and the houses are rebuilt from public data. You pick an engine, a train, an hour and the weather, then drive from the cab. It is a prototype: both lines play from end to end, and there is nothing to download yet.',
+          'IronShuttle is our third game, a train driving simulator. Both of its lines exist: one follows the Arve valley from Cluses to Saint-Gervais, the other climbs from Le Fayet to Chamonix. The track, the mountains, the woods and the houses are rebuilt from public data. You pick an engine, a train, an hour and the weather, then drive from the cab. It is in beta: both lines play from end to end, and very few people have tried it yet.',
         artAlt: 'IronShuttle: at sunset, a dark green railcar with orange doors and its headlamps lit crosses a tall stone viaduct between wooded slopes, with mountains behind it.',
         versionLabel: 'Current build',
-        versionNote: 'prototype',
+        versionNote: 'beta',
         galleryLabel: 'The game in pictures',
         gallery: [
           'A BB 26000 and its coaches in the Arve valley.',
@@ -124,7 +124,7 @@ export default {
         ],
         specs: [
           ['Engine', 'Godot 4.7, train physics and sound in C++'],
-          ['Platforms', 'macOS (Apple silicon)'],
+          ['Requirements', 'Apple silicon, macOS 14 or later, 7 GB of free space'],
           ['Language', 'French'],
           ['Liveries', 'Of their period, in approximate shades and without logos; the railcar’s is invented'],
           ['Data', 'IGN (Licence Ouverte 2.0), © OpenStreetMap contributors (ODbL)'],

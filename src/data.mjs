@@ -53,7 +53,7 @@ export const projects = [
     id: 'ironshuttle',
     tint: '#ef7a62',
     kind: 'game',
-    status: 'released',
+    status: 'beta',
     version: '0.1.0',
     repo: 'IronShuttle',
     public: false,
