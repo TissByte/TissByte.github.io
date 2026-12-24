@@ -12,7 +12,7 @@ export default {
   meta: {
     title: 'TissByte : Des logiciels tissés main. Faits pour le plaisir.',
     description:
-      'TissByte est une petite initiative logicielle française. Nous faisons des outils et des jeux pour Mac : CastleBomb, Turret Garden, IronShuttle, Claude AI Supervisor, MacOS Dock, TissByte Cleaning et MobiMount.',
+      'TissByte est une petite initiative logicielle française. Nous faisons des outils et des jeux pour Mac : CastleBomb, Turret Garden, IronShuttle, Claude AI Supervisor, MacOS Dock, TissByte Cleaning, MobiMount et Alambic.',
     ogAlt: 'TissByte : un monogramme « TB » chromé, en italique, sur fond noir.',
   },
 
@@ -130,6 +130,37 @@ export default {
           ['Langue', 'Français'],
           ['Livrées', 'D’époque, en teintes approchées et sans logo ; celle de l’automotrice est imaginée'],
           ['Données', 'IGN (Licence Ouverte 2.0), © les contributeurs d’OpenStreetMap (ODbL)'],
+        ],
+      },
+      alambic: {
+        name: 'Alambic',
+        tileAlt: 'Un téléphone tourné vers l’écran d’une balance de cuisine pendant qu’un flacon s’y remplit ; les bips se rapprochent, puis une note longue dit d’arrêter.',
+        tagline: 'Des recettes d’e-liquide pesées pendant que vous versez : une caméra lit la balance, une note longue dit stop.',
+        summary:
+          'Alambic calcule une recette d’e-liquide en millilitres et en grammes, puis vous accompagne pendant que vous la préparez. Tournez un iPhone ou une webcam vers l’écran d’une balance de cuisine : ce qu’il reste à verser se décompte à l’écran, les bips se rapprochent, et une note longue dit stop. Il est en bêta : la lecture n’a été testée que sur des écrans simulés pour l’instant, alors gardez un œil sur la balance elle-même.',
+        artAlt: 'Alambic pendant le remplissage d’un flacon : un filet de propylène glycol y tombe, il reste 3,74 g à verser en grands chiffres, et l’écran lu par la caméra affiche 46,03 g.',
+        versionLabel: 'Version en cours',
+        versionNote: 'bêta',
+        galleryLabel: 'Captures d’écran (recettes d’exemple)',
+        gallery: [
+          'L’atelier : une recette avec ses arômes, et chaque dose en millilitres et en grammes.',
+          'La cave : les jours qu’il reste avant que chaque flacon soit prêt, sa note et un avis de dégustation.',
+          'Booster ou diluer : ce qu’il faut ajouter à un flacon existant, en millilitres, en grammes et en boosters entiers.',
+        ],
+        highlights: [
+          ['Verser à l’oreille', 'Au bon poids, l’étape suivante vient toute seule. Si l’écran de la balance n’est plus visible, une voix vous dit d’arrêter.'],
+          ['Trop versé, rien de perdu', 'Si vous dépassez la dose, les ingrédients suivants s’adaptent, autant qu’ils le peuvent. Le flacon garde le taux qu’il a vraiment.'],
+          ['Il demande en cas de doute', 'Une main posée sur le flacon, une balance remise à zéro en route : quand le poids seul ne suffit pas, l’app vous pose la question.'],
+          ['Une cave qui compte les jours', 'Chaque flacon mûrit avec sa note et vos avis de dégustation, et garde les doses avec lesquelles il a été fait.'],
+          ['Privé', 'L’image de la caméra est lue sur votre Mac et n’est jamais enregistrée. L’app ne se connecte que pour chercher une nouvelle version.'],
+        ],
+        specs: [
+          ['Prérequis', 'macOS 14 ou plus récent, Apple silicon ou Intel'],
+          ['Pour être guidé', 'Un iPhone ou une webcam, et une balance dont les chiffres sont faits de segments, au dixième de gramme ou mieux. Sans eux, les poids se tapent à la main'],
+          ['Langues', 'Français et anglais'],
+          ['Nicotine', 'Réservé aux adultes. Mettez des gants, et gardez la base loin des enfants et des animaux'],
+          ['Installation', 'Une image disque : glisser l’app dans Applications'],
+          ['Premier lancement', 'Signée ad hoc, non notarisée : sur macOS 15 ou plus récent, l’ouvrir une fois puis choisir « Ouvrir quand même » dans Réglages Système, Confidentialité et sécurité. Sur macOS 14, clic droit sur l’app, puis Ouvrir'],
         ],
       },
       supervisor: {
@@ -298,7 +329,7 @@ export default {
   // What is still being made: no download yet.
   beta: {
     eyebrow: 'En bêta',
-    note: 'Jouable dès aujourd’hui, encore en cours de réglage. Dites-nous ce que vous en pensez.',
+    note: 'À essayer dès aujourd’hui, encore en cours de réglage. Dites-nous ce que vous en pensez.',
   },
 
   bench: {

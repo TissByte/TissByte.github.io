@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- a phone watches the display of a kitchen scale while a bottle fills on it; beeps draw closer, then one long note -->
+  <style>* { vector-effect: non-scaling-stroke; } .i { stroke: #e8edf7; stroke-opacity: .62; stroke-width: 1; } .q { stroke: #e8edf7; stroke-opacity: .28; stroke-width: 1; } .t { stroke: #ea6a86; stroke-width: 1.25; } .d { fill: #ea6a86; }</style>
+  <path class="q" d="M112 286h736"/>
+  <rect class="i" x="136" y="62" width="112" height="206" rx="18"/><path class="q" d="M178 78h28"/><path class="i" d="M166 268l-10 18M218 268l10 18"/>
+  <path class="t" d="M156 142v-10h12M228 142v-10h-12M156 178v10h12M228 178v10h-12"/>
+  <path class="i" d="M180 148h-12v12h12v12h-12M196 148v24M224 148h-12v24h12v-12h-12"/><circle class="d" cx="188" cy="172" r="1.500"/>
+  <path class="t" stroke-dasharray="3 7" d="M248 132 418 226M248 188l170 74"/>
+  <path class="i" d="M376 194h268v12H376z"/><path class="i" d="M394 206h232v66a14 14 0 0 1-14 14H408a14 14 0 0 1-14-14z"/>
+  <rect class="t" x="424" y="222" width="116" height="42" rx="6"/>
+  <path class="t" d="M456 231h-14v12h14v12h-14M478 231v24M510 231h-14v24h14v-12h-14"/><circle class="d" cx="466" cy="255" r="1.800"/>
+  <circle class="q" cx="572" cy="243" r="9"/><circle class="q" cx="600" cy="243" r="9"/>
+  <path class="i" d="M490 84v14c0 13-30 11-30 30v52a14 14 0 0 0 14 14h72a14 14 0 0 0 14-14v-52c0-19-30-17-30-30V84M485 84h50"/>
+  <path class="t" d="M460 152c17-6 33 6 50 0s33-6 50 0"/><path class="q" d="M460 172c17-5 33 5 50 0s33-5 50 0"/>
+  <path class="i" d="M499 24h22v20l-6 12h-10l-6-12z"/>
+  <path class="t" d="M510 104c5 8 8 12 8 16a8 8 0 0 1-16 0c0-4 3-8 8-16z"/>
+  <path class="t" d="M690 144v32M722 144v32M748 144v32M768 144v32M782 144v32M792 144v32M806 160h42"/>
+</svg>

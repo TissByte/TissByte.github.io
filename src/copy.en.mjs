@@ -10,7 +10,7 @@ export default {
   meta: {
     title: 'TissByte: Hand-woven software. Built for fun.',
     description:
-      'TissByte is a small software initiative from France. We make Mac tools and games: CastleBomb, Turret Garden, IronShuttle, Claude AI Supervisor, MacOS Dock, TissByte Cleaning and MobiMount.',
+      'TissByte is a small software initiative from France. We make Mac tools and games: CastleBomb, Turret Garden, IronShuttle, Claude AI Supervisor, MacOS Dock, TissByte Cleaning, MobiMount and Alambic.',
     ogAlt: 'TissByte: a chrome italic “TB” monogram on a black background.',
   },
 
@@ -128,6 +128,37 @@ export default {
           ['Language', 'French'],
           ['Liveries', 'Of their period, in approximate shades and without logos; the railcar’s is invented'],
           ['Data', 'IGN (Licence Ouverte 2.0), © OpenStreetMap contributors (ODbL)'],
+        ],
+      },
+      alambic: {
+        name: 'Alambic',
+        tileAlt: 'A phone watching the display of a kitchen scale while a bottle fills on it; the beeps draw closer, then one long note says stop.',
+        tagline: 'E-liquid recipes, weighed as you pour: a camera reads your kitchen scale and one long note says stop.',
+        summary:
+          'Alambic works out an e-liquid recipe in milliliters and in grams, then stays with you while you mix it. Point an iPhone or a webcam at the display of a kitchen scale: what is left to pour counts down on the screen, the beeps draw closer, and one long note says stop. It is in beta: the reading has been tested on simulated displays so far, so keep an eye on the scale itself.',
+        artAlt: 'Alambic while a bottle is being filled: a stream of propylene glycol falls into it, 3.74 g are left to pour in large figures, and the display read by the camera shows 46.03 g.',
+        versionLabel: 'Current build',
+        versionNote: 'beta',
+        galleryLabel: 'Screenshots (sample recipes)',
+        gallery: [
+          'The workshop: a recipe with its flavors, and every dose in milliliters and in grams.',
+          'The cellar: the days left before each bottle is ready, its rating and a tasting note.',
+          'Boost or dilute: what to add to a bottle you already have, in milliliters, in grams and in whole boosters.',
+        ],
+        highlights: [
+          ['Pour by ear', 'At the right weight the next step comes by itself. If the display goes out of sight, a voice tells you to stop.'],
+          ['Too much is not the end', 'Go past the mark and the next ingredients adapt, as far as they can. The bottle keeps the strength it really has.'],
+          ['It asks when in doubt', 'A hand on the bottle, a scale zeroed halfway: when the weight alone does not tell, the app puts the question to you.'],
+          ['A cellar that counts the days', 'Each bottle steeps with its rating and your tasting notes, and keeps the doses it was made with.'],
+          ['Private', 'The camera’s picture is read on your Mac and never saved. The app only goes online to look for a new version.'],
+        ],
+        specs: [
+          ['Requires', 'macOS 14 or later, Apple silicon or Intel'],
+          ['To be guided', 'An iPhone or a webcam, and a scale whose digits are made of segments, to a tenth of a gram or better. Without them, the weights are typed in by hand'],
+          ['Languages', 'English and French'],
+          ['Nicotine', 'For adults. Wear gloves, and keep the base away from children and pets'],
+          ['Install', 'A disk image: drag the app onto Applications'],
+          ['First launch', 'Signed ad hoc, not notarized: on macOS 15 or later, open it once, then choose Open Anyway in System Settings, Privacy &amp; Security. On macOS 14, right-click the app, then Open'],
         ],
       },
       supervisor: {
@@ -296,7 +327,7 @@ export default {
   // Out to download and still being tuned.
   beta: {
     eyebrow: 'In beta',
-    note: 'Playable today and still being tuned. Tell us what you find.',
+    note: 'Ready to try today and still being tuned. Tell us what you find.',
   },
 
   // What is still being made: no download yet.

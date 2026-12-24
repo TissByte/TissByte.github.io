@@ -69,7 +69,7 @@ const onSurface = over(BACKDROP.sphere, BACKDROP.sphereAlpha, tinted.map((v, i) 
 const onPlate = lift(T.plateLight);
 const onWell = lift(T.wellLight);
 // each product's colour (tint in data.mjs): its kind label, the tint mixed 34 % into white, on a plate
-const TINTS = {"castlebomb":"#e08a3c","turretgarden":"#2fb8c6","ironshuttle":"#ef7a62","supervisor":"#c9a45c","cleaning":"#35c4b2","dock":"#4f7fe6","mobimount":"#58c27a","studio":"#9d8cf5"};
+const TINTS = {"castlebomb":"#e08a3c","turretgarden":"#2fb8c6","ironshuttle":"#ef7a62","alambic":"#ea6a86","supervisor":"#c9a45c","cleaning":"#35c4b2","dock":"#4f7fe6","mobimount":"#58c27a","studio":"#9d8cf5"};
 for (const [name, h] of Object.entries(TINTS)) check(`kind label of ${name} on a plate`, hex(h).map((v) => v * 0.34 + 255 * 0.66), onPlate, 7);
 
 for (const [where, bg] of [['the page surface', onSurface], ['a plate (cards, sheet, menus)', onPlate], ['a well (labels, displays, specs)', onWell]]) {
