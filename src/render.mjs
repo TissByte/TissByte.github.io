@@ -53,6 +53,9 @@ const GITHUB_MARK =
 const YOUTUBE_MARK =
   '<svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>';
 
+const INSTAGRAM_MARK =
+  '<svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true" focusable="false"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8"/><circle cx="12" cy="12" r="4.9"/><circle cx="17.9" cy="6.1" r="1.35" fill="currentColor" stroke="none"/></svg>';
+
 /** Wrap each word in a span (own chrome gradient, staggered entrance). Spaces stay real spaces, so lines wrap and screen readers read normally. */
 const words = (s, from = 0) => s.split(' ').map((w, i) => `<span class="w" style="--i:${from + i}">${w}</span>`).join(' ');
 
@@ -323,7 +326,7 @@ export function renderPage(c, hashes) {
     logo: `${site.url}/assets/icon-192.png`,
     slogan: `${c.hero.title1} ${c.hero.title2}`,
     description: c.meta.description,
-    sameAs: [site.orgUrl, site.youtubeUrl],
+    sameAs: [site.orgUrl, site.youtubeUrl, site.instagramUrl],
     address: { '@type': 'PostalAddress', addressCountry: 'FR' },
     knowsLanguage: languages.map((l) => l.code),
   };
@@ -451,6 +454,7 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
       <a href="#top" data-contact-jump>${c.hero.ctaContact}</a>
       <a href="${site.orgUrl}">${GITHUB_MARK}<span>GitHub</span></a>
       <a href="${site.youtubeUrl}">${YOUTUBE_MARK}<span>YouTube</span></a>
+      <a href="${site.instagramUrl}">${INSTAGRAM_MARK}<span>Instagram</span></a>
       ${languages.filter((l) => l !== here).map((l) => `<a href="${`${up}${l.path}` || './'}" lang="${l.code}" hreflang="${l.code}">${esc(l.native)}</a>`).join('')}
     </nav>
     <span class="madein">${tricolor}<span>${c.footer.madeIn}</span></span>
