@@ -139,16 +139,16 @@ export default {
         tagline: 'Des recettes d’e-liquide, du stock à l’étiquette : une caméra lit la balance, une note longue dit stop.',
         summary:
           'Alambic DIY calcule une recette d’e-liquide en millilitres et en grammes, puis vous accompagne pendant que vous la préparez. Tournez un iPhone ou une webcam vers l’écran d’une balance de cuisine : ce qu’il reste à verser se décompte à l’écran, le son monte comme dans une bouteille qu’on remplit, des bips se rapprochent, et une note longue dit stop. Chaque ingrédient a sa note, et chaque recette son air. Une fois le flacon rangé, le stock baisse de ce qui a été versé, et l’app prépare le numéro de lot, l’étiquette et la fiche. Alambic DIY est en bêta : la lecture n’a été testée que sur des écrans simulés pour l’instant, alors gardez un œil sur la balance elle-même.',
-        artAlt: 'Alambic DIY pendant le remplissage d’un flacon : un filet de propylène glycol y tombe, il reste 3,74 g à verser en grands chiffres, et l’écran lu par la caméra affiche 46,03 g.',
+        artAlt: 'Alambic DIY pendant la préparation de dix flacons d’un coup : un filet de glycérine végétale tombe dans un récipient gradué en millilitres, il reste 46,39 g à verser en grands chiffres, et l’écran lu par la caméra affiche 388,39 g.',
         versionLabel: 'Version en cours',
         versionNote: 'bêta',
         galleryLabel: 'Captures d’écran (recettes d’exemple)',
         gallery: [
-          'L’atelier : une recette, chaque dose en millilitres et en grammes, et le coût du flacon.',
+          'L’atelier : une recette pour dix flacons, chaque dose en millilitres et en grammes, et le coût par flacon.',
           'Le stock : le lot, la date et le prix de chaque contenant, et ce qu’il en reste.',
           'L’étiquette : à taille réelle, avec ses mentions de danger, sur planche A4, sur rouleau ou en PDF.',
           'Le registre : tous les flacons, retrouvés par lot, par recette, par arôme ou par marque.',
-          'La cave : les jours qu’il reste avant que chaque flacon soit prêt, sa note et un avis de dégustation.',
+          'La cave : les jours et les flacons qu’il reste à chaque lot, sa note et un avis de dégustation.',
           'Booster ou diluer : ce qu’il faut ajouter à un flacon existant, en millilitres, en grammes et en boosters entiers.',
         ],
         highlights: [
