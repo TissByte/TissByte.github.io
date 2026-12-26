@@ -55,7 +55,7 @@ export const projects = [
     tint: '#ef7a62',
     kind: 'game',
     status: 'beta',
-    version: '0.1.0',
+    version: '0.2.0',
     repo: 'IronShuttle',
     public: false,
     releases: 'IronShuttle-Releases',
@@ -65,14 +65,14 @@ export const projects = [
     art: { kind: 'img', name: 'ironshuttle', w: 1920, h: 1080, small: 960, pos: '50% 50%', ratio: '16 / 9' },
     // captured in the game itself; captions live in the copy files
     gallery: [
+      { name: 'iron-viaduct', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
       { name: 'iron-valley', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
       { name: 'iron-steam', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
       { name: 'iron-mountain', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
       { name: 'iron-cab', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
-      { name: 'iron-freight', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
       { name: 'iron-rain', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
       { name: 'iron-fleet', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
-      { name: 'iron-menu', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
+      { name: 'iron-journeys', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 900 },
     ],
   },
   {
