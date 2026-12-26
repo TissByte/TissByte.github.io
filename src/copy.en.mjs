@@ -137,16 +137,16 @@ export default {
         tagline: 'E-liquid recipes, from stock to label: a camera reads your kitchen scale and one long note says stop.',
         summary:
           'Alambic DIY works out an e-liquid recipe in milliliters and in grams, then stays with you while you mix it. Point an iPhone or a webcam at the display of a kitchen scale: what is left to pour counts down on the screen, the sound climbs as in a bottle being filled, beeps draw closer, and one long note says stop. Every ingredient has its note, and every recipe its tune. Once the bottle is stored, what was poured comes off the stock, and the app prepares its batch number, its label and its record. Alambic DIY is in beta: the reading has been tested on simulated displays so far, so keep an eye on the scale itself.',
-        artAlt: 'Alambic DIY while a bottle is being filled: a stream of propylene glycol falls into it, 3.74 g are left to pour in large figures, and the display read by the camera shows 46.03 g.',
+        artAlt: 'Alambic DIY while ten bottles are being mixed in one go: a stream of vegetable glycerin falls into a vessel marked in milliliters, 46.39 g are left to pour in large figures, and the display read by the camera shows 388.39 g.',
         versionLabel: 'Current build',
         versionNote: 'beta',
         galleryLabel: 'Screenshots (sample recipes)',
         gallery: [
-          'The workshop: a recipe, every dose in milliliters and in grams, and what the bottle costs.',
+          'The workshop: a recipe for ten bottles, every dose in milliliters and in grams, and the cost per bottle.',
           'The stock: the lot, the date and the price of each container, and what is left in it.',
           'The label: at true size, with its hazard phrases, on A4 sheets, on a roll or as a PDF.',
           'The register: every bottle, found by lot, by recipe, by flavor or by brand.',
-          'The cellar: the days left before each bottle is ready, its rating and a tasting note.',
+          'The cellar: the days left before each batch is ready, the bottles left of it, its rating and a tasting note.',
           'Boost or dilute: what to add to a bottle you already have, in milliliters, in grams and in whole boosters.',
         ],
         highlights: [
