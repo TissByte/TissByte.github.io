@@ -92,6 +92,9 @@ export const projects = [
     // sample recipes, no one's own
     gallery: [
       { name: 'alb-workshop', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
+      { name: 'alb-stock', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
+      { name: 'alb-label', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1078 },
+      { name: 'alb-register', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
       { name: 'alb-cellar', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
       { name: 'alb-booster', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
     ],
