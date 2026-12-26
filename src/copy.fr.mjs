@@ -138,7 +138,7 @@ export default {
         tileAlt: 'Un téléphone tourné vers l’écran d’une balance de cuisine pendant qu’un flacon s’y remplit ; les bips se rapprochent, puis une note longue dit d’arrêter.',
         tagline: 'Des recettes d’e-liquide, du stock à l’étiquette : une caméra lit la balance, une note longue dit stop.',
         summary:
-          'Alambic DIY calcule une recette d’e-liquide en millilitres et en grammes, puis vous accompagne pendant que vous la préparez. Tournez un iPhone ou une webcam vers l’écran d’une balance de cuisine : ce qu’il reste à verser se décompte à l’écran, le son monte comme dans une bouteille qu’on remplit, des bips se rapprochent, et une note longue dit stop. Chaque ingrédient a sa note, et chaque recette son air. Une fois le flacon rangé, le stock baisse de ce qui a été versé, et l’app prépare le numéro de lot, l’étiquette et la fiche. Alambic DIY est en bêta : la lecture n’a été testée que sur des écrans simulés pour l’instant, alors gardez un œil sur la balance elle-même.',
+          'Alambic DIY calcule une recette d’e-liquide en millilitres et en grammes, avec du PG et de la VG ou avec une base toute prête, puis vous accompagne pendant que vous la préparez. Tournez un iPhone ou une webcam vers l’écran d’une balance de cuisine : ce qu’il reste à verser se décompte à l’écran, le son monte comme dans une bouteille qu’on remplit, des bips se rapprochent, et une note longue dit stop. Chaque ingrédient a sa note, et chaque recette son air. Une fois le flacon rangé, le stock baisse de ce qui a été versé, et l’app prépare le numéro de lot, l’étiquette et la fiche. Alambic DIY est en bêta : la lecture n’a été testée que sur des écrans simulés pour l’instant, alors gardez un œil sur la balance elle-même.',
         artAlt: 'Alambic DIY pendant la préparation de dix flacons d’un coup : un filet de glycérine végétale tombe dans un récipient gradué en millilitres, il reste 46,39 g à verser en grands chiffres, et l’écran lu par la caméra affiche 388,39 g.',
         versionLabel: 'Version en cours',
         versionNote: 'bêta',
@@ -161,6 +161,7 @@ export default {
         specs: [
           ['Prérequis', 'macOS 14 ou plus récent, Apple silicon ou Intel'],
           ['Pour être guidé', 'Un iPhone ou une webcam, et une balance dont les chiffres sont faits de segments, au dixième de gramme ou mieux. Sans eux, les poids se tapent à la main'],
+          ['Bases', 'PG et VG versés à part, ou une base achetée déjà mélangée, 50/50 ou autre'],
           ['Langues', 'Français et anglais'],
           ['Étiquettes', 'Trois formats. Les phrases de danger suivent le taux de nicotine ; ajoutez celles que demandent les fiches de sécurité de vos arômes'],
           ['Nicotine', 'Réservé aux adultes. Mettez des gants, et gardez la base loin des enfants et des animaux'],
