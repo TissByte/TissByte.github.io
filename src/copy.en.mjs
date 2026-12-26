@@ -136,7 +136,7 @@ export default {
         tileAlt: 'A phone watching the display of a kitchen scale while a bottle fills on it; the beeps draw closer, then one long note says stop.',
         tagline: 'E-liquid recipes, from stock to label: a camera reads your kitchen scale and one long note says stop.',
         summary:
-          'Alambic DIY works out an e-liquid recipe in milliliters and in grams, then stays with you while you mix it. Point an iPhone or a webcam at the display of a kitchen scale: what is left to pour counts down on the screen, the sound climbs as in a bottle being filled, beeps draw closer, and one long note says stop. Every ingredient has its note, and every recipe its tune. Once the bottle is stored, what was poured comes off the stock, and the app prepares its batch number, its label and its record. Alambic DIY is in beta: the reading has been tested on simulated displays so far, so keep an eye on the scale itself.',
+          'Alambic DIY works out an e-liquid recipe in milliliters and in grams, from PG and VG or from a ready-made base, then stays with you while you mix it. Point an iPhone or a webcam at the display of a kitchen scale: what is left to pour counts down on the screen, the sound climbs as in a bottle being filled, beeps draw closer, and one long note says stop. Every ingredient has its note, and every recipe its tune. Once the bottle is stored, what was poured comes off the stock, and the app prepares its batch number, its label and its record. Alambic DIY is in beta: the reading has been tested on simulated displays so far, so keep an eye on the scale itself.',
         artAlt: 'Alambic DIY while ten bottles are being mixed in one go: a stream of vegetable glycerin falls into a vessel marked in milliliters, 46.39 g are left to pour in large figures, and the display read by the camera shows 388.39 g.',
         versionLabel: 'Current build',
         versionNote: 'beta',
@@ -159,6 +159,7 @@ export default {
         specs: [
           ['Requires', 'macOS 14 or later, Apple silicon or Intel'],
           ['To be guided', 'An iPhone or a webcam, and a scale whose digits are made of segments, to a tenth of a gram or better. Without them, the weights are typed in by hand'],
+          ['Bases', 'PG and VG poured apart, or one base bought already mixed, 50/50 or any other ratio'],
           ['Languages', 'English and French'],
           ['Labels', 'Three sizes. The hazard phrases follow the nicotine strength; add those the safety sheets of your flavors call for'],
           ['Nicotine', 'For adults. Wear gloves, and keep the base away from children and pets'],
