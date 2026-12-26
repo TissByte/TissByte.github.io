@@ -154,8 +154,8 @@ export default {
         highlights: [
           ['Verser à l’oreille', 'Au bon poids, l’étape suivante vient toute seule. Si l’écran de la balance n’est plus visible, une voix vous dit d’arrêter.'],
           ['Trop versé, rien de perdu', 'Si vous dépassez la dose, les ingrédients suivants s’adaptent, autant qu’ils le peuvent. Le flacon garde le taux qu’il a vraiment.'],
-          ['Un stock qui se tient à jour', 'Chaque contenant a son lot, sa date et son prix. L’app propose d’abord celui qui expire le premier, et donne le coût du flacon.'],
-          ['Un numéro, une étiquette, une fiche', 'Chaque flacon garde la provenance de ce qu’il contient. Si un lot est en cause, le registre donne les flacons où il est entré.'],
+          ['Plusieurs flacons d’un coup', 'Dix flacons de 30 ml se préparent en un seul mélange. L’app donne le poids à mettre dans chacun, et la cave compte ceux qu’il reste.'],
+          ['Du stock au registre', 'L’app propose d’abord le lot qui expire le premier. Si un lot est en cause, le registre donne les flacons où il est entré.'],
           ['Privé', 'L’image de la caméra est lue sur votre Mac et n’est jamais enregistrée. L’app ne se connecte que pour chercher une nouvelle version.'],
         ],
         specs: [

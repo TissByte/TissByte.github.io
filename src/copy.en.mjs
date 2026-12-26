@@ -152,8 +152,8 @@ export default {
         highlights: [
           ['Pour by ear', 'At the right weight the next step comes by itself. If the display goes out of sight, a voice tells you to stop.'],
           ['Too much is not the end', 'Go past the mark and the next ingredients adapt, as far as they can. The bottle keeps the strength it really has.'],
-          ['A stock that keeps itself', 'Each container has its lot, its date and its price. The app puts forward the first to expire, and gives the cost of the bottle.'],
-          ['A number, a label, a record', 'Each bottle keeps the source of what is in it. If a lot turns out to be bad, the register gives the bottles it went into.'],
+          ['Several bottles in one go', 'Ten bottles of 30 ml are mixed as one liquid. The app gives the weight that goes into each, and the cellar counts those left.'],
+          ['From stock to register', 'The app puts forward the lot that expires first. If a lot turns out to be bad, the register gives the bottles it went into.'],
           ['Private', 'The camera’s picture is read on your Mac and never saved. The app only goes online to look for a new version.'],
         ],
         specs: [
