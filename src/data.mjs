@@ -41,7 +41,7 @@ export const projects = [
     tint: '#2fb8c6',
     kind: 'game',
     status: 'beta', // out to try, on a shelf of its own until it is tuned
-    version: '0.2.1',
+    version: '0.2.2',
     repo: 'TurretGarden',
     public: false,
     releases: 'TurretGarden-Releases',
