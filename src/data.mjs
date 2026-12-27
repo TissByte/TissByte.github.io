@@ -80,7 +80,7 @@ export const projects = [
     tint: '#ea6a86',
     kind: 'app',
     status: 'beta', // its reading has not met many real scales yet
-    version: '0.7.0',
+    version: '0.8.0',
     repo: 'Alambic',
     public: false,
     releases: 'Alambic-Releases',
@@ -92,7 +92,8 @@ export const projects = [
     // sample recipes, no one's own
     gallery: [
       { name: 'alb-workshop', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
-      { name: 'alb-tastes', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
+      { name: 'alb-create', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
+      { name: 'alb-components', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
       { name: 'alb-scale', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
       { name: 'alb-label', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1078 },
       { name: 'alb-stock', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
