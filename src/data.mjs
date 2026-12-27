@@ -80,7 +80,7 @@ export const projects = [
     tint: '#ea6a86',
     kind: 'app',
     status: 'beta', // its reading has not met many real scales yet
-    version: '0.6.0',
+    version: '0.7.0',
     repo: 'Alambic',
     public: false,
     releases: 'Alambic-Releases',
@@ -88,12 +88,14 @@ export const projects = [
     platform: 'macOS 14+',
     icon: 'app',
     tile: { name: 'alambic-scale', w: 960, h: 320 },
-    art: { kind: 'img', name: 'alambic-live', w: 1600, h: 1025, small: 900, pos: '50% 0%', ratio: '1600 / 1025' },
+    art: { kind: 'img', name: 'alambic-syringe', w: 1600, h: 1025, small: 900, pos: '50% 0%', ratio: '1600 / 1025' },
     // sample recipes, no one's own
     gallery: [
       { name: 'alb-workshop', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
-      { name: 'alb-stock', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
+      { name: 'alb-tastes', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
+      { name: 'alb-scale', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
       { name: 'alb-label', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1078 },
+      { name: 'alb-stock', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
       { name: 'alb-register', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
       { name: 'alb-cellar', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
       { name: 'alb-booster', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
