@@ -589,6 +589,7 @@ dialog.sheet {
 dialog.sheet::backdrop, dialog.lightbox::backdrop { background: rgb(8 12 20 / .78); }
 .sheet__panel {
   --r: var(--r-xl); box-shadow: var(--raise-lg);
+  --pad: clamp(20px, 3.6vw, 48px); --end: var(--pad);
   /* the plate itself never scrolls (its rim would scroll away); .sheet__scroll inside does */
   position: relative; display: flex; max-height: calc(100dvh - 24px); overflow: hidden;
   transition: opacity .4s var(--ease), transform .5s var(--settle);
@@ -604,8 +605,9 @@ dialog.sheet[open]::backdrop, dialog.lightbox[open]::backdrop { opacity: 1; tran
 html:has(dialog[open]) { overflow: hidden; }
 
 .sheet__close { position: absolute; top: 16px; right: 16px; z-index: 3; }
+/* the close key keeps the column it has beside the header, down the whole sheet: only the pictures run through it */
+@media (min-width: 701px) { .js .sheet__panel { --end: 84px; } }
 .sheet__head {
-  --pad: clamp(20px, 3.6vw, 48px);
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px 24px;
   padding: clamp(28px, 3.6vw, 44px) 84px 24px var(--pad);
 }
@@ -614,7 +616,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .sheet__id { display: flex; flex-direction: column; gap: 6px; }
 .sheet__get .btn { min-height: 44px; padding-inline: 24px; font-size: .9375rem; }
 .facts {
-  display: flex; flex-wrap: wrap; margin: 0 clamp(20px, 3.6vw, 48px);
+  display: flex; flex-wrap: wrap; margin: 0 var(--end) 0 var(--pad);
   border-block: 1px solid var(--rule);
 }
 .facts > div { flex: 1 1 130px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 0; }
@@ -636,7 +638,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .pn-dot { fill: #cbc3ff; }
 .pn-num { fill: var(--ink-2); font: 700 15px var(--font-mono); }
 .pn-label { fill: var(--ink); font: 600 15px var(--font-sans); }
-.sheet__body { padding: clamp(22px, 3vw, 34px) clamp(20px, 3.6vw, 48px) clamp(28px, 3.6vw, 48px); display: flex; flex-direction: column; gap: 16px; }
+.sheet__body { padding: clamp(22px, 3vw, 34px) var(--end) clamp(28px, 3.6vw, 48px) var(--pad); display: flex; flex-direction: column; gap: 16px; }
 .sheet__title { font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem); font-weight: 300; line-height: 1.05; letter-spacing: -.028em; }
 .sheet__tag { font-family: var(--font-serif); font-style: italic; font-size: clamp(1rem, .97rem + .15vw, 1.125rem); line-height: 1.4; color: var(--champagne); max-width: 56ch; }
 .sheet__summary { max-width: 68ch; }
@@ -655,14 +657,14 @@ html:has(dialog[open]) { overflow: hidden; }
 /* The pictures: one rail at a single height, swiped, scrolled or stepped with the two keys; each shot is mounted in a
    recess and opens full size. */
 .media { margin-top: 24px; }
-.media__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding-inline: clamp(20px, 3.6vw, 48px); }
+.media__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding-inline: var(--pad) var(--end); }
 .media__head .sheet__h { margin: 0; }
 .media__nav { display: flex; gap: 12px; }
 .media__nav[hidden] { display: none; }
 .media__key--back .icon { rotate: 180deg; }
 .media__key[aria-disabled="true"] { opacity: .4; box-shadow: var(--cut-xs); cursor: default; }
 .media__track {
-  --pad: clamp(20px, 3.6vw, 48px); --h: clamp(230px, 42vw, 440px);
+  --h: clamp(230px, 42vw, 440px);
   position: relative; display: flex; align-items: flex-start; gap: 18px; overflow-x: auto; overscroll-behavior-x: contain; container-type: inline-size;
   padding: 14px var(--pad) 18px; scroll-padding-inline: var(--pad); scroll-snap-type: x mandatory;
   scrollbar-width: thin; scrollbar-color: rgb(var(--lit) / .3) transparent;
