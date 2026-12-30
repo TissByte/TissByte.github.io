@@ -156,13 +156,14 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
 }
 .section { position: relative; padding-block: clamp(34px, 3.6vw, 52px) clamp(18px, 2vw, 28px); } /* about 70px between the end of a list and the next section's hairlines */
 /* A section opens with its name set into a hairline: the line runs up to the word on each side and stops short of
-   it, so the name both belongs to the line and interrupts it. The name is in the light serif, in a metal that runs
-   from platinum to gold. It stays below the headline: the brand comes first. */
+   it, so the name both belongs to the line and interrupts it. The name is in the light serif, in one plain champagne:
+   a browser that forces its own dark mode dims a gradient cut into letters. It stays below the headline: the brand
+   comes first. */
 .chapter { position: relative; margin-bottom: clamp(32px, 4vw, 52px); text-align: center; }
 .chapter__title {
   display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2.4vw, 32px);
   font-family: var(--font-serif); font-weight: 300; font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2rem); line-height: 1.1; letter-spacing: -.028em;
-  color: transparent; text-shadow: none; background: linear-gradient(180deg, #fdfaf2 12%, #f4e6c0 56%, #e8d3a0 100%); -webkit-background-clip: text; background-clip: text;
+  color: #f4e6c0; text-shadow: none;
 }
 .chapter__title::before, .chapter__title::after { content: ""; flex: 1 1 0; min-width: 28px; height: 1px; }
 .chapter__title::before { background: linear-gradient(90deg, transparent, var(--rule) 35%, rgb(251 233 192 / .8)); }
@@ -394,16 +395,19 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
 }
 .hero__name { /* the name, set small and wide under the monogram: it signs the first screen without competing with the letters */
   position: relative; margin-top: calc(var(--h) * -.045); margin-bottom: clamp(10px, 1.8vh, 18px); text-align: center; padding-left: .5em; /* balances the trailing letter space */
-  font-family: var(--font-serif); font-size: clamp(.8125rem, .72rem + .3vw, 1rem); line-height: 1; letter-spacing: .5em; text-transform: uppercase; width: max-content; margin-inline: auto; color: transparent;
-  /* the letters are cut out of two layers: a quiet champagne, and the passing light over it */
-  background: linear-gradient(100deg, transparent 38%, #fff 47% 53%, transparent 62%) 133% 0 / 300% 100% no-repeat, linear-gradient(#cdbf9d, #cdbf9d);
-  -webkit-background-clip: text; background-clip: text; animation: name-shine var(--pass);
+  font-family: var(--font-serif); font-size: clamp(.8125rem, .72rem + .3vw, 1rem); line-height: 1; letter-spacing: .5em; text-transform: uppercase; width: max-content; margin-inline: auto; color: #cdbf9d;
+  animation: name-glow var(--pass);
 }
-/* Some phone browsers repaint every page for their own dark mode and dim any light background, including the one
-   these letters are cut out of. main.js spots it; the letters then take a plain colour, which is left alone. */
-.is-darkened .chapter__title { color: #f4e6c0; background: none; }
-.is-darkened .hero__name { color: #cdbf9d; background: none; animation: none; }
-@keyframes name-shine { 0% { background-position: 133% 0, 0 0; } 7.5% { filter: drop-shadow(0 0 0 transparent); } 20% { filter: drop-shadow(0 0 5px rgb(255 240 204 / .28)); } 32.5% { filter: drop-shadow(0 0 0 transparent); } 40%, 100% { background-position: -33% 0, 0 0; } }
+/* The passing light is a second, white setting of the name seen through a moving mask, so the letters keep a plain
+   colour too. */
+.hero__name::after {
+  content: attr(data-name); content: attr(data-name) / ""; position: absolute; inset: 0; padding-left: inherit; color: #fff; pointer-events: none;
+  -webkit-mask: linear-gradient(100deg, transparent 38%, #000 47% 53%, transparent 62%) 133% 0 / 300% 100% no-repeat;
+  mask: linear-gradient(100deg, transparent 38%, #000 47% 53%, transparent 62%) 133% 0 / 300% 100% no-repeat;
+  animation: name-shine var(--pass);
+}
+@keyframes name-shine { 0% { -webkit-mask-position: 133% 0; mask-position: 133% 0; } 40%, 100% { -webkit-mask-position: -33% 0; mask-position: -33% 0; } }
+@keyframes name-glow { 7.5% { filter: drop-shadow(0 0 0 transparent); } 20% { filter: drop-shadow(0 0 5px rgb(255 240 204 / .28)); } 32.5% { filter: drop-shadow(0 0 0 transparent); } }
 .hero__copy { position: relative; z-index: 5; text-align: center; margin-top: clamp(8px, 1vw, 14px); padding-top: calc(var(--hero-gap) - 2px); } /* z-index: the contact menu opens above what follows */
 .hero__copy::before { /* the section line between the monogram and the headline, like the others */
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
@@ -808,7 +812,8 @@ html:not(.js) .app__more { display: none; }
   .nav__links a, .lang a { color: CanvasText; background: none; box-shadow: none; }
   .hero__cta > .btn, .hero__cta .contact .btn { animation: none; filter: none; }
   .hero__cta .btn .icon { color: CanvasText; }
-  .hero__name, .chapter__title { color: CanvasText; background: none; filter: none; }
+  .hero__name, .chapter__title { color: CanvasText; filter: none; }
+  .hero__name::after { display: none; }
 
   .nav__links a[aria-current="true"], .lang a[aria-current="page"] { text-decoration: underline; }
   .status .dot { background: Highlight; box-shadow: none; }

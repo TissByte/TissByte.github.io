@@ -9,14 +9,6 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  /* ---------------------------------------------------------- forced darkening
-     A browser that darkens pages on its own also darkens the system canvas of a light element. */
-  const probe = document.createElement('div');
-  probe.style.cssText = 'display:none;color-scheme:light;background-color:canvas';
-  document.body.appendChild(probe);
-  if (getComputedStyle(probe).backgroundColor !== 'rgb(255, 255, 255)') root.classList.add('is-darkened');
-  probe.remove();
-
   /* ---------------------------------------------------------- reveal on scroll
      Content is hidden ONLY once this script has proven it can reveal it (class js-reveal).
      Anything already in the first screen is revealed shortly after load. */
