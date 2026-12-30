@@ -392,7 +392,7 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
         <span class="hero__sheen" aria-hidden="true"></span>
         <span class="hero__glint" aria-hidden="true"></span>
       </div>
-      <p class="hero__name reveal" style="--d:30ms">TissByte</p>
+      <p class="hero__name reveal" style="--d:30ms" data-name="TissByte">TissByte</p>
     </div>
     <div class="container hero__copy">
       <h1 id="hero-title" class="hero__title reveal" style="--d:60ms"><span class="hero__line">${words(c.hero.title1, 0)}</span> <em class="hero__line hero__line--em">${words(c.hero.title2, c.hero.title1.split(' ').length)}</em></h1>
