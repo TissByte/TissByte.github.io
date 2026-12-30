@@ -451,7 +451,7 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
   <div class="container footer__base">
     <span class="footer__mark"><a class="footer__home" href="#top" aria-label="${esc(c.nav.home)}"><img src="${A}mark-160.webp" width="54" height="36" alt="" loading="lazy" decoding="async"></a><span>${fmt(c.footer.rights, vars)}</span></span>
     <nav class="footer__nav" aria-label="${esc(c.a11y.footerNav)}">
-      <a href="#top" data-contact-jump>${c.hero.ctaContact}</a>
+      <a href="#top" data-contact-jump>${icon('mail')}<span>${c.hero.ctaContact}</span></a>
       <a href="${site.orgUrl}">${GITHUB_MARK}<span>GitHub</span></a>
       <a href="${site.youtubeUrl}">${YOUTUBE_MARK}<span>YouTube</span></a>
       <a href="${site.instagramUrl}">${INSTAGRAM_MARK}<span>Instagram</span></a>
