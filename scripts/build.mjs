@@ -2,7 +2,7 @@
 //   node scripts/build.mjs
 // Fails (non-zero exit) on: a project without copy, a language whose copy differs in shape from English (missing key,
 // different list length, different {placeholders}, untranslated paragraph), unknown {placeholders}, missing assets,
-// broken #anchors, duplicate ids, or a page without exactly one <h1>.
+// broken #anchors, duplicate ids, a page without exactly one <h1>, or a product whose page has no usable address.
 import { readFile, writeFile, mkdir, cp, rm, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 import { site, projects } from '../src/data.mjs';
-import { renderPage, renderNotFound } from '../src/render.mjs';
+import { renderPage, renderProduct, renderNotFound } from '../src/render.mjs';
 import { languages, defaultLanguage, typeset } from '../src/langs.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -65,6 +65,16 @@ function validateCopy(copies) {
   if (errors.length) throw new Error('Copy validation failed:\n  - ' + errors.join('\n  - '));
 }
 
+/** A product's page lives in a folder named by its slug: it must be a plain address, its own, and not a folder the site already has. */
+function validateSlugs() {
+  const taken = new Set(['assets', ...languages.map((l) => l.path.replace('/', ''))]);
+  for (const p of projects) {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug ?? '')) throw new Error(`"${p.id}" has no usable slug in src/data.mjs (lower case, digits and hyphens)`);
+    if (taken.has(p.slug)) throw new Error(`"${p.id}": the slug "${p.slug}" is already taken`);
+    taken.add(p.slug);
+  }
+}
+
 const md5 = (s) => createHash('md5').update(s).digest('hex').slice(0, 8);
 
 async function checkOutput(files) {
@@ -101,6 +111,7 @@ export async function build({ quiet = false } = {}) {
   const copies = {};
   for (const l of languages) copies[l.code] = (await l.copy()).default;
   validateCopy(copies);
+  validateSlugs();
   const typeset_ = languages.map((l) => typeset(copies[l.code], l.code)); // French typography (no-break spaces) applied to the text
 
   await rm(dist(), { recursive: true, force: true });
@@ -114,20 +125,26 @@ export async function build({ quiet = false } = {}) {
   const hashes = { css: md5(css), js: md5(js) };
 
   const files = { '404.html': renderNotFound(typeset_, hashes) };
-  languages.forEach((l, i) => { files[`${l.path}index.html`] = renderPage(typeset_[i], hashes); });
+  languages.forEach((l, i) => {
+    files[`${l.path}index.html`] = renderPage(typeset_[i], hashes);
+    for (const p of projects) files[`${l.path}${p.slug}/index.html`] = renderProduct(typeset_[i], hashes, p);
+  });
   for (const [name, html] of Object.entries(files)) {
     await mkdir(path.dirname(dist(name)), { recursive: true });
     await writeFile(dist(name), html);
   }
   await checkOutput(files);
 
-  // one <url> per language, each listing all its alternates (and the default one as x-default)
+  // every page in every language: one <url> each, listing all its alternates (and the default one as x-default)
   const today = new Date().toISOString().slice(0, 10);
-  const alternates = [
-    ...languages.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${site.url}/${l.path}"/>`),
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}/${defaultLanguage.path}"/>`,
-  ].join('\n');
-  const urls = languages.map((l) => `  <url>\n    <loc>${site.url}/${l.path}</loc>\n    <lastmod>${today}</lastmod>\n${alternates}\n  </url>`).join('\n');
+  const entries = (tail) => {
+    const alternates = [
+      ...languages.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${site.url}/${l.path}${tail}"/>`),
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${site.url}/${defaultLanguage.path}${tail}"/>`,
+    ].join('\n');
+    return languages.map((l) => `  <url>\n    <loc>${site.url}/${l.path}${tail}</loc>\n    <lastmod>${today}</lastmod>\n${alternates}\n  </url>`);
+  };
+  const urls = ['', ...projects.map((p) => `${p.slug}/`)].flatMap(entries).join('\n');
   await writeFile(
     dist('sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`,

@@ -107,8 +107,11 @@
       const dlg = document.getElementById(btn.dataset.open);
       if (!dlg) return;
       const row = btn.closest('.app');
-      btn.addEventListener('click', () => {
-        btn.focus({ preventScroll: true }); // Safari doesn't focus buttons on click; closing returns focus here
+      // "Details" is a link to the product's own page: a plain click opens the sheet here, a new tab gets the page
+      btn.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        btn.focus({ preventScroll: true }); // Safari doesn't focus on click; closing returns focus here
         openSheet(dlg);
         history.pushState({ sheet: dlg.id }, '', `#${dlg.id.slice(4)}`);
       });

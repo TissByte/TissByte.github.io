@@ -65,6 +65,22 @@ for (const lang of languages) {
   }
 }
 
+// ---- being found: every product has a page of its own in each language, under a title that fits a search result
+for (const lang of languages) {
+  const copy = (await lang.copy()).default;
+  const home = join(root, 'dist', lang.path, 'index.html');
+  const links = existsSync(home) ? readFileSync(home, 'utf8') : '';
+  for (const p of projects) {
+    const t = copy.projects.items[p.id];
+    if (!t) continue;
+    const title = copy.projects.pageTitle.replace('{name}', t.name).replace('{what}', t.what ?? '');
+    rule(Boolean(t.what), `[${lang.code}] ${p.id}: its page has no title (what)`);
+    rule(title.length <= 60, `[${lang.code}] ${p.id}: its page title is ${title.length} characters long (60 at most): "${title}"`);
+    rule(existsSync(join(root, 'dist', lang.path, p.slug ?? '', 'index.html')), `[${lang.code}] ${p.id}: no page of its own in dist/${lang.path}${p.slug}/`);
+    rule(links.includes(`href="${p.slug}/"`), `[${lang.code}] ${p.id}: the home page does not link to its page`);
+  }
+}
+
 // ---- hierarchy: the brand's headline stays above a product's name
 const headline = sizeOf('.hero__title'), productName = sizeOf('.app__name');
 const chapterTitle = (firstRule('.chapter__title').match(/font-size:\s*clamp\([^,]+,[^,]+,\s*([\d.]+)rem\)/) || [])[1];

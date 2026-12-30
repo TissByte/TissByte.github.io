@@ -1,6 +1,6 @@
 // Copie française. Même structure que copy.en.mjs (le build compare les deux et échoue au moindre écart).
 // Les valeurs sont du HTML de confiance : seuls <a>, <abbr>, <code>, <em>, <strong>, &amp; sont utilisés.
-// Placeholders : {dockLanguages} {year} {version} {name}
+// Placeholders : {dockLanguages} {year} {version} {name} {what} {faq}
 //
 // Voix : simple, un peu pince-sans-rire, « nous », vouvoiement. On dit la chose précise, pas de slogans.
 // On écrit des espaces ordinaires avant : ; ! ? % et autour des « » : src/langs.mjs les remplace par des
@@ -57,9 +57,16 @@ export default {
     labels: { version: 'Version', status: 'Statut', platform: 'Plateforme' },
     screenshots: 'Captures d’écran',
     enlarge: 'agrandir',
+    // La page propre à un produit. Son titre est ce qu’affiche un résultat de recherche : le nom, puis ce que c’est,
+    // avec les mots que l’on taperait (`what` dans chaque produit). 60 caractères au plus, nom compris.
+    pageTitle: '{name} : {what}',
+    others: 'Voir aussi',
+    question: 'Une question sur {name} ?',
+    start: 'Tout pour bien démarrer est dans la <a href="{faq}">FAQ</a>.',
     items: {
       castlebomb: {
         name: 'CastleBomb',
+        what: 'un jeu de stratégie de siège en temps réel',
         tagline: 'Bâtissez une cité fortifiée, traînez vos machines de siège sur la carte et faites tomber le château d’en face.',
         summary:
           'CastleBomb est notre premier jeu, un jeu de stratégie de siège en temps réel, contre l’ordinateur. Vous partez d’un château et de quelques huttes, vous faites grandir une ville tout autour, vous entraînez des troupes et vous poussez vos machines de siège jusqu’aux remparts ennemis, jusqu’à la chute de l’autre roi. Il est né comme un duel de canons au tour par tour, et cette première version existe toujours.',
@@ -80,6 +87,7 @@ export default {
       },
       turretgarden: {
         name: 'Turret Garden',
+        what: 'un tower defense pour Mac',
         tagline: 'Un tower defense à travers dix mondes : posez vos tourelles, descendez dans la rue et arrêtez le Convoi.',
         summary:
           'Turret Garden est notre deuxième jeu, un tower defense à travers dix mondes. Chacun a un cœur qu’il ne peut pas perdre (un donjon, un phare, la fusée du retour), et un Convoi de véhicules blindés vient le raser. Vous posez des tourelles le long de la route, vous envoyez un gardien se battre à leurs côtés, et chaque victoire tisse une étoffe unique que vous gardez. Il est en bêta : il se joue du début à la fin, et très peu de gens l’ont encore essayé. Deux fois par vague, vous pouvez remonter le combat de huit secondes et le jouer autrement.',
@@ -100,6 +108,7 @@ export default {
       },
       ironshuttle: {
         name: 'IronShuttle',
+        what: 'un simulateur de conduite de train pour Mac',
         tagline: 'Conduisez 192 séries de locomotives et 24 rames à grande vitesse sur quatre vraies lignes, des Alpes au Bugey.',
         summary:
           'IronShuttle est notre troisième jeu, un simulateur de conduite ferroviaire. Deux lignes viennent avec lui, de Cluses à Saint-Gervais et du Fayet à Chamonix ; deux autres se téléchargent depuis son menu, de Chamonix à Vallorcine et de Bourg-en-Bresse à Bellegarde. Le tracé, les montagnes, les forêts et les maisons sont reconstruits à partir de données publiques. Vous choisissez un train, puis un trajet, et vous conduisez depuis la cabine en suivant les signaux. Il est en bêta : les quatre lignes se jouent de bout en bout, et très peu de gens l’ont encore essayé.',
@@ -135,6 +144,7 @@ export default {
       },
       alambic: {
         name: 'Alambic DIY',
+        what: 'calculateur d’e-liquide et guide de mélange',
         tileAlt: 'Un téléphone tourné vers l’écran d’une balance de cuisine pendant qu’un flacon s’y remplit ; les bips se rapprochent, puis une note longue dit d’arrêter.',
         tagline: 'Des recettes d’e-liquide selon vos goûts, dose par dose, à la seringue ou devant une balance.',
         summary:
@@ -179,6 +189,7 @@ export default {
       },
       supervisor: {
         name: 'Claude AI Supervisor',
+        what: 'Claude Code dans la barre des menus',
         tileAlt: "Une barre des menus et son panneau : trois agents de code, chacun avec son état et sa consommation, et le quota de la semaine en anneau.",
         tagline: 'Suivez vos projets Claude Code depuis la barre des menus : quota, agents en cours et réglages.',
         summary:
@@ -212,6 +223,7 @@ export default {
       },
       dock: {
         name: 'MacOS Dock',
+        what: 'un Dock sur chaque écran de votre Mac',
         tileAlt: "Trois écrans côte à côte : le Dock de macOS sur l’écran principal, et un Dock de plus sur chacun des deux autres.",
         tagline: 'Un Dock pour chacun des autres écrans de votre Mac.',
         summary:
@@ -239,6 +251,7 @@ export default {
       },
       cleaning: {
         name: 'TissByte Cleaning',
+        what: 'un nettoyeur de Mac réversible',
         tileAlt: "Des fichiers trouvés, chacun avec une jauge de certitude ; les plus sûrs partent vers une corbeille, d’où une flèche les ramène.",
         tagline: 'Un nettoyeur de Mac qui dit à quel point il est sûr de lui, et ne supprime que ce qu’il peut restaurer.',
         summary:
@@ -273,6 +286,7 @@ export default {
       },
       mobimount: {
         name: 'MobiMount',
+        what: 'transfert de fichiers Android sur Mac',
         tileAlt: 'Un téléphone Android relié par un câble à une fenêtre du Finder qui montre ses dossiers.',
         tagline: 'Les fichiers de votre téléphone Android, dans une fenêtre et dans le Finder.',
         summary:
@@ -294,6 +308,7 @@ export default {
       },
       studio: {
         name: 'TissByte Gaming Studio',
+        what: 'des agents IA qui font des jeux',
         tagline: 'Un studio de jeux à base d’IA : des agents spécialisés, un seul pipeline et un niveau d’exigence visuel.',
         summary:
           'Un ensemble de rôles d’agents spécialisés, avec un processus commun et un niveau d’exigence, qui fabriquent des jeux sous la direction d’un humain. Il travaille sur deux de nos jeux, CastleBomb et Turret Garden. Chacun en porte sa propre copie pour l’instant, en attendant que le studio ait son propre dépôt.',

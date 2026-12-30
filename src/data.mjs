@@ -22,9 +22,12 @@ export const site = {
 // releases: the public "<Product>-Releases" repository that only carries a project's builds. Every project that has one
 // gets the same "Download" key, on its card and in its sheet, pointing at the latest release there.
 // public:true shows a "View on GitHub" link to https://github.com/TissByte/<repo>; false shows nothing about the sources.
+// slug: the folder of the product's own page (/<slug>/ and /fr/<slug>/). It is an address people keep: never rename one.
+// category: what the page tells search engines the app is (a schema.org application category), "UtilitiesApplication" unless said.
 export const projects = [
   {
     id: 'castlebomb',
+    slug: 'castlebomb',
     tint: '#e08a3c',
     kind: 'game',
     status: 'development',
@@ -38,6 +41,7 @@ export const projects = [
   },
   {
     id: 'turretgarden',
+    slug: 'turret-garden',
     tint: '#2fb8c6',
     kind: 'game',
     status: 'beta', // out to try, on a shelf of its own until it is tuned
@@ -52,6 +56,7 @@ export const projects = [
   },
   {
     id: 'ironshuttle',
+    slug: 'ironshuttle',
     tint: '#ef7a62',
     kind: 'game',
     status: 'beta',
@@ -77,6 +82,7 @@ export const projects = [
   },
   {
     id: 'alambic',
+    slug: 'alambic-diy',
     tint: '#ea6a86',
     kind: 'app',
     status: 'beta', // its reading has not met many real scales yet
@@ -105,6 +111,8 @@ export const projects = [
   },
   {
     id: 'supervisor',
+    slug: 'claude-ai-supervisor',
+    category: 'DeveloperApplication',
     tint: '#c9a45c',
     kind: 'app',
     status: 'released',
@@ -133,6 +141,7 @@ export const projects = [
   },
   {
     id: 'cleaning',
+    slug: 'tissbyte-cleaning',
     tint: '#35c4b2',
     kind: 'app',
     status: 'released',
@@ -160,6 +169,7 @@ export const projects = [
   },
   {
     id: 'dock',
+    slug: 'macos-dock',
     tint: '#4f7fe6',
     kind: 'app',
     status: 'released',
@@ -181,6 +191,7 @@ export const projects = [
   },
   {
     id: 'mobimount',
+    slug: 'mobimount',
     tint: '#58c27a',
     kind: 'app',
     status: 'released',
@@ -196,6 +207,7 @@ export const projects = [
   },
   {
     id: 'studio',
+    slug: 'tissbyte-gaming-studio',
     tint: '#9d8cf5',
     kind: 'lab',
     status: 'lab',

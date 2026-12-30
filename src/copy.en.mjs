@@ -1,5 +1,5 @@
 // English copy. Values are trusted HTML written here: only <a>, <abbr>, <code>, <em>, <strong>, &amp; are used.
-// Placeholders: {dockLanguages} {year} {version} {name}
+// Placeholders: {dockLanguages} {year} {version} {name} {what} {faq}
 // Facts (versions, counts, platforms) come from data.mjs; never retype them here.
 //
 // Voice: plain, a little dry, first person plural. Say the specific thing. Skip the slogans.
@@ -55,9 +55,16 @@ export default {
     labels: { version: 'Version', status: 'Status', platform: 'Platform' },
     screenshots: 'Screenshots',
     enlarge: 'enlarge',
+    // A product's own page. Its title is what a search result shows: the name, then what the thing is, in the words
+    // someone would type (`what` in each item). 60 characters at most, name included.
+    pageTitle: '{name}: {what}',
+    others: 'See also',
+    question: 'A question about {name}?',
+    start: 'Everything you need to get started is in the <a href="{faq}">FAQ</a>.',
     items: {
       castlebomb: {
         name: 'CastleBomb',
+        what: 'a real-time siege strategy game for Mac',
         tagline: 'Raise a walled town, drag your siege engines across the map and knock down the other king’s castle.',
         summary:
           'CastleBomb is our first game, a real-time siege strategy game played against the computer. You start with a castle and a few huts, grow a town around it, train troops and push your siege engines up to the enemy walls until the other king falls. It began life as a turn-based cannon duel, and that first version is still around.',
@@ -78,6 +85,7 @@ export default {
       },
       turretgarden: {
         name: 'Turret Garden',
+        what: 'a tower defence game for Mac',
         tagline: 'A tower defence across ten worlds: set your turrets, step into the street and stop the Convoy.',
         summary:
           'Turret Garden is our second game, a tower defence across ten worlds. Each one has a heart it cannot lose (a keep, a lighthouse, the rocket home), and a Convoy of armoured vehicles is on its way to flatten it. You set turrets along the road, send a warden down to fight beside them, and every victory weaves a cloth of its own that you keep. It is in beta: it plays from start to finish, and very few people have tried it yet. Twice a wave you can take the last eight seconds of the fight back and play them otherwise.',
@@ -98,6 +106,7 @@ export default {
       },
       ironshuttle: {
         name: 'IronShuttle',
+        what: 'a train driving simulator for Mac',
         tagline: 'Drive 192 classes of locomotive and 24 high-speed sets on four real lines, from the Alps to the Bugey.',
         summary:
           'IronShuttle is our third game, a train driving simulator. Two lines come with it, from Cluses to Saint-Gervais and from Le Fayet to Chamonix; two more are downloaded from its menu, from Chamonix to Vallorcine and from Bourg-en-Bresse to Bellegarde. The track, the mountains, the woods and the houses are rebuilt from public data. You pick a train, then a journey, and drive from the cab by the signals. It is in beta: all four lines play from end to end, and very few people have tried it yet.',
@@ -133,6 +142,7 @@ export default {
       },
       alambic: {
         name: 'Alambic DIY',
+        what: 'e-liquid calculator and mixing guide for Mac',
         tileAlt: 'A phone watching the display of a kitchen scale while a bottle fills on it; the beeps draw closer, then one long note says stop.',
         tagline: 'E-liquid recipes to your taste, one dose at a time, with a syringe or in front of a scale.',
         summary:
@@ -177,6 +187,7 @@ export default {
       },
       supervisor: {
         name: 'Claude AI Supervisor',
+        what: 'Claude Code usage in your menu bar',
         tileAlt: "A menu bar and its panel: three coding agents, each with its state and what it has used, and the week’s quota as a ring.",
         tagline: 'Follow your Claude Code projects from the menu bar: quota, running agents and settings.',
         summary:
@@ -210,6 +221,7 @@ export default {
       },
       dock: {
         name: 'MacOS Dock',
+        what: 'a Dock on every display of your Mac',
         tileAlt: "Three displays side by side: the macOS Dock on the main one, and one more Dock on each of the other two.",
         tagline: 'A Dock for every other screen of your Mac.',
         summary:
@@ -237,6 +249,7 @@ export default {
       },
       cleaning: {
         name: 'TissByte Cleaning',
+        what: 'a Mac cleaner that can put things back',
         tileAlt: "Files that were found, each with a gauge of certainty; the surest go to a bin, and an arrow brings them back.",
         tagline: 'A Mac cleaner that tells you how sure it is of each item, and only removes what it can put back.',
         summary:
@@ -271,6 +284,7 @@ export default {
       },
       mobimount: {
         name: 'MobiMount',
+        what: 'Android file transfer for Mac, in the Finder',
         tileAlt: 'An Android phone linked by a cable to a Finder window showing its folders.',
         tagline: 'Your Android phone’s files, in a window and in the Finder.',
         summary:
@@ -292,6 +306,7 @@ export default {
       },
       studio: {
         name: 'TissByte Gaming Studio',
+        what: 'AI agents that make games',
         tagline: 'An AI game studio: specialised agents, one pipeline and a visual quality bar.',
         summary:
           'A set of specialised agent roles with one shared process and a quality bar, making games under the direction of a human. It works on two of our games, CastleBomb and Turret Garden. Each one carries its own copy for now, until the studio moves into a repository of its own.',

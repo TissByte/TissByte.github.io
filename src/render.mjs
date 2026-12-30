@@ -152,7 +152,7 @@ function appRow(p, c, material) {
             <div class="app__keys">
               ${downloadKey(p, c, c.projects.download, vars) || statusPill(p, c, ' status--slot')}
               ${repoKey}
-              <button class="app__more" type="button" data-open="dlg-${p.id}" aria-haspopup="dialog" aria-label="${esc(fmt(c.a11y.details, vars))}"><span>${c.projects.details}</span>${icon('arrow', 'icon--sm')}</button>
+              <a class="app__more" href="${p.slug}/" data-open="dlg-${p.id}" aria-haspopup="dialog" aria-label="${esc(fmt(c.a11y.details, vars))}"><span>${c.projects.details}</span>${icon('arrow', 'icon--sm')}</a>
             </div>
           </li>`;
 }
@@ -202,7 +202,7 @@ const slide = (kind, w, h, body, extra = '') => `<figure class="shot shot--${kin
  * Without, the artwork alone. A project whose only picture is its icon, already beside the name, has none.
  * Thumbnails load lazily (a closed dialog is display:none, so nothing is fetched until it opens).
  */
-function media(p, c, t) {
+function media(p, c, t, id, h) {
   const a = p.art;
   if (!a) return '';
   if (!p.gallery?.length) {
@@ -224,50 +224,54 @@ function media(p, c, t) {
   // artwork that is itself a screen opens the rail; a wide banner closes it, so a real picture comes first
   const rail = a.w / a.h < 2 ? [cover, ...shots] : [...shots, cover];
   const label = t.galleryLabel || L.screenshots;
-  const id = `dlg-${p.id}-media`;
   const key = (step, name, extra) => `<button class="btn btn--icon media__key${extra}" type="button" data-slide="${step}" aria-label="${esc(name)}">${icon('arrow', 'icon--sm')}</button>`;
   return `<section class="media" aria-labelledby="${id}">
           <div class="media__head">
-            <h4 id="${id}" class="sheet__h">${label}</h4>
+            <${h} id="${id}" class="sheet__h">${label}</${h}>
             <div class="media__nav">${key(-1, c.a11y.previous, ' media__key--back')}${key(1, c.a11y.next, '')}</div>
           </div>
           <div class="media__track" role="group" aria-labelledby="${id}" tabindex="0">${rail.join('')}</div>
         </section>`;
 }
 
-function dialog(p, c) {
+/** What a sheet says about a product. The home page shows it in a dialog; the product's own page lays it in the page. */
+function sheetContent(p, c, { id, title, sub }) {
   const t = c.projects.items[p.id];
   const L = c.projects;
   const vars = projectVars(p, t);
-  return `
-    <dialog class="sheet" id="dlg-${p.id}" aria-labelledby="dlg-${p.id}-title">
-      <div class="sheet__panel plate">
-        <button class="sheet__close btn btn--icon" type="button" data-close aria-label="${c.a11y.close}">${icon('close')}</button>
-        <div class="sheet__scroll">
-        <header class="sheet__head">
+  return `<header class="sheet__head">
           ${appIcon(p)}
           <div class="sheet__id">
             <p class="kicker">${L.kinds[p.kind]}</p>
-            <h3 id="dlg-${p.id}-title" class="sheet__title">${esc(t.name)}</h3>
+            <${title} id="${id}-title" class="sheet__title">${esc(t.name)}</${title}>
             <p class="sheet__tag">${fmt(t.tagline, vars)}</p>
           </div>${p.releases ? `
           <p class="sheet__get">${downloadKey(p, c, L.download, vars)}</p>` : ''}
         </header>
         ${facts(p, c)}
-        ${media(p, c, t)}
+        ${media(p, c, t, `${id}-media`, sub)}
         <div class="sheet__body">
           <p class="sheet__summary">${fmt(t.summary, vars)}</p>
           <div class="sheet__cols">
-            <section aria-labelledby="dlg-${p.id}-hl">
-              <h4 id="dlg-${p.id}-hl" class="sheet__h">${L.highlights}</h4>
+            <section aria-labelledby="${id}-hl">
+              <${sub} id="${id}-hl" class="sheet__h">${L.highlights}</${sub}>
               <ul class="ticks">${t.highlights.map(([lead, text]) => `<li><strong>${fmt(lead, vars)}</strong><span>${fmt(text, vars)}</span></li>`).join('')}</ul>
             </section>
-            <aside aria-labelledby="dlg-${p.id}-gl">
-              <h4 id="dlg-${p.id}-gl" class="sheet__h">${L.glance}</h4>
+            <aside aria-labelledby="${id}-gl">
+              <${sub} id="${id}-gl" class="sheet__h">${L.glance}</${sub}>
               <dl class="specs well">${specRows(p, c, t, vars)}</dl>
             </aside>
           </div>
-        </div>
+        </div>`;
+}
+
+function dialog(p, c) {
+  return `
+    <dialog class="sheet" id="dlg-${p.id}" aria-labelledby="dlg-${p.id}-title">
+      <div class="sheet__panel plate">
+        <button class="sheet__close btn btn--icon" type="button" data-close aria-label="${c.a11y.close}">${icon('close')}</button>
+        <div class="sheet__scroll">
+        ${sheetContent(p, c, { id: `dlg-${p.id}`, title: 'h3', sub: 'h4' })}
         </div>
       </div>
     </dialog>`;
@@ -296,12 +300,17 @@ const chapter = (id, title, note = '') => `<header class="chapter reveal">
       <p class="chapter__note">${note}</p>` : ''}
     </header>`;
 
-// ---------------------------------------------------------------- page
-/** The EN | FR switch. Plain links between real pages: no script, no cookie, no stored choice. */
-function languageSwitch(c, here, up) {
+// ---------------------------------------------------------------- pages
+const plain = (html) => String(html).replace(/<[^>]*>/g, '').replace(/&amp;/g, '&');
+
+/**
+ * The EN | FR switch. Plain links between real pages: no script, no cookie, no stored choice.
+ * `tail` is the page's own folder under its language: none for the home page, "<slug>/" for a product's page.
+ */
+function languageSwitch(c, here, up, tail = '') {
   const items = languages
     .map((l) => {
-      const href = l === here ? './' : `${up}${l.path}` || './';
+      const href = l === here ? './' : `${up}${l.path}${tail}` || './';
       const current = l === here ? ' aria-current="page"' : '';
       return `<a href="${href}" lang="${l.code}" hreflang="${l.code}" aria-label="${esc(l.native)} (${l.short})"${current}><span aria-hidden="true">${l.short}</span></a>`;
     })
@@ -309,20 +318,93 @@ function languageSwitch(c, here, up) {
   return `<div class="lang" role="group" aria-label="${esc(c.a11y.language)}" data-lang>${items}</div>`;
 }
 
+/** The <head> of a page. `address(l)` is the page's URL in language l: it gives the canonical link and the alternates. */
+function head(c, here, up, hashes, { title, description, address, image, graph, preload = '' }) {
+  return `<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="robots" content="max-image-preview:large">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<meta http-equiv="Content-Security-Policy" content="${csp([JS_FLAG])}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0e1523">
+<link rel="canonical" href="${address(here)}">
+${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${address(l)}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${address(defaultLanguage)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${site.org}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${address(here)}">
+<meta property="og:locale" content="${here.locale}">
+${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alternate" content="${l.locale}">`).join('\n')}
+<meta property="og:image" content="${image.url}">
+<meta property="og:image:width" content="${image.w}">
+<meta property="og:image:height" content="${image.h}">
+<meta property="og:image:alt" content="${esc(image.alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="${A}favicon-32.png">
+<link rel="apple-touch-icon" href="${A}apple-touch-icon.png">${preload}
+<link rel="stylesheet" href="${up}styles.css?v=${hashes.css}">
+<script>${JS_FLAG}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
+</head>`;
+}
+
+const publisher = { '@type': 'Organization', name: site.org, url: `${site.url}/` };
+
+/**
+ * The menu. On the home page its keys go to the sections. On a product's page they lead back to them (`home`), and
+ * the key of the shelf the product sits on is lit, so a visitor who arrives from a search knows where they are.
+ */
+function menu(c, here, up, { home = '', lit = '', tail = '' } = {}) {
+  const key = (id, word) => `<li><a href="${id === 'top' && home ? home : `${home}#${id}`}"${id === lit ? ' aria-current="true"' : ''}>${word}</a></li>`;
+  return `<header class="nav-wrap">
+  <nav class="nav" aria-label="${c.a11y.mainNav}" data-nav>
+    <ul class="nav__links">
+      ${key('top', c.nav.home)}
+      ${key('projects', c.nav.projects)}${projects.some(inBeta) ? `
+      ${key('beta', c.beta.eyebrow)}` : ''}
+      ${key('bench', c.bench.eyebrow)}
+      ${key('install', c.nav.install)}
+    </ul>
+    ${languageSwitch(c, here, up, tail)}
+  </nav>
+</header>`;
+}
+
+/** The foot of a page. `home` is where the mark leads, `contact` what the contact link falls back on without JavaScript. */
+function footer(c, { home = '#top', contact = '#top' } = {}) {
+  return `<footer class="footer">
+  <div class="container footer__base">
+    <span class="footer__mark"><a class="footer__home" href="${home}" aria-label="${esc(c.nav.home)}"><img src="${A}mark-160.webp" width="54" height="36" alt="" loading="lazy" decoding="async"></a><span>${fmt(c.footer.rights, derived)}</span></span>
+    <nav class="footer__nav" aria-label="${esc(c.a11y.footerNav)}">
+      <a href="${contact}" data-contact-jump>${icon('mail')}<span>${c.hero.ctaContact}</span></a>
+      <a href="${site.orgUrl}">${GITHUB_MARK}<span>GitHub</span></a>
+      <a href="${site.youtubeUrl}">${YOUTUBE_MARK}<span>YouTube</span></a>
+      <a href="${site.instagramUrl}">${INSTAGRAM_MARK}<span>Instagram</span></a>
+    </nav>
+    <span class="madein">${tricolor}<span>${c.footer.madeIn}</span></span>
+  </div>
+</footer>`;
+}
+
+const lightbox = (c) => `<dialog class="lightbox" id="lightbox" aria-label="${esc(c.projects.screenshots)}">
+      <button class="lightbox__close btn btn--icon" type="button" data-close-lightbox aria-label="${c.a11y.close}">${icon('close')}</button>
+      <img class="lightbox__img" alt="" decoding="async">
+    </dialog>`;
+
 export function renderPage(c, hashes) {
   const lang = c.lang;
   const here = languages.find((l) => l.code === lang);
   const up = '../'.repeat(here.path.split('/').filter(Boolean).length); // how far this page is from the site root
   A = `${up}assets/`;
-  const vars = { ...derived };
-  const canonical = `${site.url}/${here.path}`;
-  const ogImage = `${site.url}/assets/og-image.jpg`;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: site.org,
-    url: site.url + '/',
+  const organization = {
+    ...publisher,
     logo: `${site.url}/assets/icon-192.png`,
     slogan: `${c.hero.title1} ${c.hero.title2}`,
     description: c.meta.description,
@@ -335,53 +417,18 @@ export function renderPage(c, hashes) {
 
   return `<!doctype html>
 <html lang="${lang}" dir="ltr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(c.meta.title)}</title>
-<meta name="description" content="${esc(c.meta.description)}">
-<meta name="color-scheme" content="dark">
-<meta name="supported-color-schemes" content="dark">
-<meta http-equiv="Content-Security-Policy" content="${csp([JS_FLAG])}">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0e1523">
-<link rel="canonical" href="${canonical}">
-${languages.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${site.url}/${l.path}">`).join('\n')}
-<link rel="alternate" hreflang="x-default" href="${site.url}/${defaultLanguage.path}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="${site.org}">
-<meta property="og:title" content="${esc(c.meta.title)}">
-<meta property="og:description" content="${esc(c.meta.description)}">
-<meta property="og:url" content="${canonical}">
-<meta property="og:locale" content="${here.locale}">
-${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alternate" content="${l.locale}">`).join('\n')}
-<meta property="og:image" content="${ogImage}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(c.meta.ogAlt)}">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="${A}favicon-32.png">
-<link rel="apple-touch-icon" href="${A}apple-touch-icon.png">
-<link rel="preload" as="image" href="${A}banner-1800.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="${up}styles.css?v=${hashes.css}">
-<script>${JS_FLAG}</script>
-<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-</head>
+${head(c, here, up, hashes, {
+    title: c.meta.title,
+    description: c.meta.description,
+    address: (l) => `${site.url}/${l.path}`,
+    image: { url: `${site.url}/assets/og-image.jpg`, w: 1200, h: 630, alt: c.meta.ogAlt },
+    graph: [organization, { '@type': 'WebSite', name: site.org, url: `${site.url}/` }], // the second gives search results the site's name
+    preload: `\n<link rel="preload" as="image" href="${A}banner-1800.webp" type="image/webp" fetchpriority="high">`,
+  })}
 <body>
 <a class="skip" href="#main">${c.a11y.skip}</a>
 
-<header class="nav-wrap">
-  <nav class="nav" aria-label="${c.a11y.mainNav}" data-nav>
-    <ul class="nav__links">
-      <li><a href="#top">${c.nav.home}</a></li>
-      <li><a href="#projects">${c.nav.projects}</a></li>${projects.some(inBeta) ? `
-      <li><a href="#beta">${c.beta.eyebrow}</a></li>` : ''}
-      <li><a href="#bench">${c.bench.eyebrow}</a></li>
-      <li><a href="#install">${c.nav.install}</a></li>
-    </ul>
-    ${languageSwitch(c, here, up)}
-  </nav>
-</header>
+${menu(c, here, up)}
 
 <main id="main">
 
@@ -408,10 +455,7 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
       ${chapter('projects-title', c.projects.eyebrow)}${productList(projects.filter((p) => p.releases && p.status !== 'beta'), c, 'plate', 'projects-title')}
     </div>
     ${dialogsHtml}
-    <dialog class="lightbox" id="lightbox" aria-label="${esc(c.projects.screenshots)}">
-      <button class="lightbox__close btn btn--icon" type="button" data-close-lightbox aria-label="${c.a11y.close}">${icon('close')}</button>
-      <img class="lightbox__img" alt="" decoding="async">
-    </dialog>
+    ${lightbox(c)}
   </section>
 
   ${projects.some(inBeta) ? `<section class="section" id="beta" aria-labelledby="beta-title">
@@ -447,18 +491,88 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
 
 </main>
 
-<footer class="footer">
-  <div class="container footer__base">
-    <span class="footer__mark"><a class="footer__home" href="#top" aria-label="${esc(c.nav.home)}"><img src="${A}mark-160.webp" width="54" height="36" alt="" loading="lazy" decoding="async"></a><span>${fmt(c.footer.rights, vars)}</span></span>
-    <nav class="footer__nav" aria-label="${esc(c.a11y.footerNav)}">
-      <a href="#top" data-contact-jump>${icon('mail')}<span>${c.hero.ctaContact}</span></a>
-      <a href="${site.orgUrl}">${GITHUB_MARK}<span>GitHub</span></a>
-      <a href="${site.youtubeUrl}">${YOUTUBE_MARK}<span>YouTube</span></a>
-      <a href="${site.instagramUrl}">${INSTAGRAM_MARK}<span>Instagram</span></a>
-    </nav>
-    <span class="madein">${tricolor}<span>${c.footer.madeIn}</span></span>
-  </div>
-</footer>
+${footer(c)}
+
+<script src="${up}main.js?v=${hashes.js}" defer></script>
+</body>
+</html>
+`;
+}
+
+/**
+ * A product's own page: what its sheet says, at an address of its own, so that a search for what the product does can
+ * land on it. The <head> carries its own title and description, and a description of the software for machines
+ * (name, system, version, download), all read from data.mjs like everything else.
+ */
+export function renderProduct(c, hashes, p) {
+  const here = languages.find((l) => l.code === c.lang);
+  const home = '../'; // the page sits one folder below its language's home page
+  const up = `${home}${'../'.repeat(here.path.split('/').filter(Boolean).length)}`;
+  A = `${up}assets/`;
+  const t = c.projects.items[p.id];
+  const vars = projectVars(p, t);
+  const address = (l) => `${site.url}/${l.path}${p.slug}/`;
+  const tagline = plain(fmt(t.tagline, vars));
+  const a = p.art;
+  const picture = a?.kind === 'img'
+    ? { url: `${site.url}/assets/${a.name}-${a.w}.webp`, w: a.w, h: a.h, alt: t.artAlt }
+    : { url: `${site.url}/assets/og-image.jpg`, w: 1200, h: 630, alt: c.meta.ogAlt };
+
+  const type = { game: 'VideoGame', app: 'SoftwareApplication' }[p.kind];
+  const shots = (p.gallery ?? []).filter((g) => g.kind !== 'svg').map((g) => `${site.url}/assets/gallery/${g.name}-${g.full}.webp`);
+  const thing = {
+    '@type': type ?? 'WebPage',
+    name: t.name,
+    description: tagline,
+    url: address(here),
+    image: a?.kind === 'img' ? picture.url : undefined,
+    publisher,
+    ...(type && {
+      author: publisher,
+      applicationCategory: p.kind === 'game' ? 'GameApplication' : p.category ?? 'UtilitiesApplication',
+      operatingSystem: p.platform,
+      screenshot: shots.length ? shots : undefined,
+    }),
+    ...(p.releases && { softwareVersion: p.version, downloadUrl: downloadUrl(p), offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } }),
+  };
+  const trail = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [[site.org, `${site.url}/${here.path}`], [t.name, address(here)]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+  };
+  const others = projects.filter((o) => o !== p).map((o) => `<li><a href="${home}${o.slug}/">${esc(c.projects.items[o.id].name)}</a></li>`).join('');
+
+  return `<!doctype html>
+<html lang="${c.lang}" dir="ltr">
+${head(c, here, up, hashes, {
+    title: fmt(c.projects.pageTitle, { name: t.name, what: t.what }),
+    description: `${t.name}. ${tagline}`,
+    address,
+    image: picture,
+    graph: [thing, trail],
+  })}
+<body>
+<a class="skip" href="#main">${c.a11y.skip}</a>
+
+${menu(c, here, up, { home, lit: inBeta(p) ? 'beta' : p.releases ? 'projects' : 'bench', tail: `${p.slug}/` })}
+
+<main id="main" class="product">
+  <p class="product__brand"><a class="hero__name" href="${home}" data-name="TissByte">TissByte</a></p>
+  <article class="product__panel plate" aria-labelledby="product-title">
+        ${sheetContent(p, c, { id: 'product', title: 'h1', sub: 'h2' })}
+  </article>
+  <div class="container product__ask" id="contact">
+    <p>${fmt(c.projects.question, { name: esc(t.name) })}</p>
+    ${contactMenu(c)}
+  </div>${p.releases ? `
+  <p class="container product__start">${fmt(c.projects.start, { faq: `${home}#install` })}</p>` : ''}
+  <section class="container product__more" aria-labelledby="others-title">
+    ${chapter('others-title', c.projects.others)}
+    <ul class="product__others reveal">${others}</ul>
+  </section>
+  ${lightbox(c)}
+</main>
+
+${footer(c, { home, contact: '#contact' })}
 
 <script src="${up}main.js?v=${hashes.js}" defer></script>
 </body>

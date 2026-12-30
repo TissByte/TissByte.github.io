@@ -52,6 +52,10 @@ not read, they are in a hurry, they press Back, they tap beside the target, and 
 - Things open where they were asked for. A menu appears beside the link that called it; nobody is carried elsewhere
   in the page for a click.
 - The whole tile opens its sheet, not only the word "Details". The mark in the footer goes back to the top.
+- "Details" is also a real link to the product's own page: a plain click opens the sheet, a new tab or a browser
+  without scripts gets the page.
+- On a product's page the menu leads back to the home page's sections, and the key of the shelf the product sits on
+  is lit. The name of the house at the top leads home.
 - Changing language keeps the visitor at the section they were reading.
 - A target is 44px at least, on the narrowest phone too. *(checked for keys)*
 - Nothing is offered to click that does nothing for the reader, and nothing moves that they did not ask to move.
@@ -79,7 +83,8 @@ not read, they are in a hurry, they press Back, they tap beside the target, and 
 ## Sections
 
 - A section opens with two things and no more: a hairline across the page, and the section's name set into it,
-  interrupting it. The name is one or two words, in the light serif, in a metal that runs from platinum to gold.
+  interrupting it. The name is one or two words, in the light serif, in one plain champagne. Letters are never cut
+  out of a gradient: a browser that forces its own dark mode dims it and the word disappears.
 - "Products" is what can be downloaded; "In beta" what is playable but unfinished; "On the bench" the rest. A section
   that exists is in the top menu, and every section is reachable from the menu or the footer. *(checked)*
 
@@ -111,6 +116,21 @@ Three voices, each with one job. System fonts only: nothing is downloaded.
 - Never name a part of the site after a chore or a fault of the product. The first launch is covered in a short FAQ at
   the foot of the page, closed by default: a "why" and a "how". The "how" is three numbered steps, read while doing
   them in another window.
+
+## Being found
+
+A visitor who has never heard of TissByte searches for what a product does, not for its name. Search engines and
+assistants answer with pages, so every product has one.
+
+- Every product has a page of its own in each language, at `/<slug>/` and `/fr/<slug>/` (`slug` in `src/data.mjs`).
+  An address is kept for good: a slug is never renamed. *(checked: the page exists and the home page links to it)*
+- The page says what the sheet says, from the same source, so the two cannot disagree.
+- Its title is the name, then what the thing is in the words someone would type (`what` in the copy files): "a Mac
+  cleaner", not a slogan. 60 characters at most, name included. *(checked)*
+- What machines read (the description of the software: name, system, version, download) comes from `src/data.mjs`
+  like everything else. Nothing is written for machines that a visitor cannot also read on the page: no hidden
+  text, no page that differs by who is asking.
+- Every page is in the sitemap, in both languages. Nothing is blocked in `robots.txt`.
 
 ## Every screen
 
