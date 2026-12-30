@@ -172,8 +172,8 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
 .section--last { padding-bottom: var(--gap-section); }
 /* A section opens with its name on the line above, then a serif title and one plain paragraph. */
 /* a link inside a sentence: champagne and underlined, so it never relies on colour alone */
-.steps__note a { color: var(--champagne); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; white-space: nowrap; }
-.steps__note a:hover { text-decoration-thickness: 2px; }
+.steps__note a, .product__start a { color: var(--champagne); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; white-space: nowrap; }
+.steps__note a:hover, .product__start a:hover { text-decoration-thickness: 2px; }
 
 /* ------------------------------------------------------------ keys (buttons) */
 .btn {
@@ -562,7 +562,7 @@ html:not(.js) .contact__btn { display: none; }
 .app__keys > .btn--get, .status--slot { width: 100%; min-height: 44px; justify-content: center; text-align: center; }
 .app__more {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 12px;
-  border: 0; border-radius: var(--r-sm); background: none; color: var(--ink);
+  border: 0; border-radius: var(--r-sm); background: none; color: var(--ink); text-decoration: none;
   font-size: .8125rem; font-weight: 500; letter-spacing: .01em; line-height: 1; white-space: nowrap; cursor: pointer;
   transition: color .25s var(--ease), background-color .25s var(--ease);
 }
@@ -723,7 +723,25 @@ dialog.lightbox[open] .lightbox__img { opacity: 1; transform: none; transition: 
 html:not(.js) dialog.sheet { display: block; position: static; width: min(1000px, 100% - 24px); margin: 24px auto; }
 html:not(.js) .sheet__close, html:not(.js) .media__nav { display: none; }
 html:not(.js) .app { cursor: auto; }
-html:not(.js) .app__more { display: none; }
+
+/* ------------------------------------------------------------ a product's own page: its sheet, laid in the page
+   The same plate and the same content as the sheet, with no key to close it. The name of the house signs the top and
+   leads home; under the plate, a way to ask, then the other products. */
+.product { padding-top: clamp(84px, 9vw, 112px); }
+.product__brand { display: flex; justify-content: center; margin-bottom: clamp(8px, 1.4vw, 16px); }
+.product__brand .hero__name { margin: 0; padding-block: 16px; text-decoration: none; } /* a 44px target */
+.product__brand .hero__name::after { padding-block: inherit; }
+.product__panel { --r: var(--r-xl); --pad: clamp(20px, 3.6vw, 48px); --end: var(--pad); width: min(100% - var(--gutter) * 2, 1000px); margin-inline: auto; }
+.product .sheet__head { padding-right: var(--pad); }
+.product .sheet__title { font-family: var(--font-serif); }
+.product .sheet__h { line-height: 1.7; text-shadow: none; }
+.product__ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; margin-top: clamp(30px, 4vw, 46px); color: var(--ink); text-align: center; }
+.product__start { margin-top: 14px; text-align: center; font-size: .9375rem; }
+.product__more { padding-block: var(--gap-section); }
+.product__others { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
+.product__others a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-sm); font-family: var(--font-serif); font-size: 1.0625rem; letter-spacing: -.018em; color: var(--ink); text-decoration: none; transition: color .25s var(--ease), background-color .25s var(--ease); }
+.product__others a:hover { color: var(--champagne); background: rgb(var(--lit) / .05); }
+@media (max-width: 700px) { .product .sheet__head { padding-top: 26px; } }
 
 /* ------------------------------------------------------------ closing strip + footer */
 /* The first launch, as three numbered steps on one plate: read left to right on a desk, top to bottom on a phone. */

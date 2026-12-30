@@ -24,7 +24,7 @@ npm run standalone # one self-contained HTML file, images inlined as base64, in 
 | `src/data.mjs` | Every fact: versions, repo names, statuses, counts. The single source of truth. |
 | `src/copy.en.mjs`, `src/copy.fr.mjs` | All the words, one file per language. Facts are pulled in with `{placeholders}` (`{version}`, `{dockLanguages}`, `{year}`…), never retyped. |
 | `src/langs.mjs` | The list of languages (English at the root, French in `/fr/`) and the French typography pass. |
-| `src/render.mjs` | The HTML. |
+| `src/render.mjs` | The HTML: the home page, and a page for each product (`/<slug>/`, `/fr/<slug>/`). |
 | `src/styles.css` | The design system ("Soft Hardware"), tokens at the top. |
 | `src/main.js` | Progressive enhancement only: reveal, nav, project sheets, contact menu, the liquid metal and the glint on the logo. The page works without it. |
 | `src/assets/` | Optimised images (see below). |
@@ -37,7 +37,9 @@ npm run standalone # one self-contained HTML file, images inlined as base64, in 
 
 The build fails if a project has no copy, a `{placeholder}` is unknown, an image or `#anchor` or `aria-*` reference points nowhere, an `id` is duplicated, or a page doesn't have exactly one `<h1>`. It also compares every language with English: a missing or extra key, a list of a different length, different `{placeholders}`, an empty string or a long paragraph left untranslated all fail the build. It warns about unused images. CI also runs the contrast audit.
 
-Anything shown in several places (the Dock's number of languages, every version) is derived from `data.mjs`, so a row, a sheet and the meta tags can't disagree.
+Anything shown in several places (the Dock's number of languages, every version) is derived from `data.mjs`, so a row, a sheet, a product's page and the meta tags can't disagree.
+
+Each product has a page of its own in each language, built from the same data and copy as its sheet, with its own title, description and a machine-readable description of the software. They are all listed in `sitemap.xml`. The page's folder is the product's `slug` in `data.mjs`: an address people keep, so never rename one.
 
 ## Updating the content
 
