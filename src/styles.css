@@ -399,6 +399,10 @@ h1, h2, h3 { text-shadow: 0 -1px 0 rgb(var(--shade) / .55), 0 1px 0 rgb(var(--li
   background: linear-gradient(100deg, transparent 38%, #fff 47% 53%, transparent 62%) 133% 0 / 300% 100% no-repeat, linear-gradient(#cdbf9d, #cdbf9d);
   -webkit-background-clip: text; background-clip: text; animation: name-shine var(--pass);
 }
+/* Some phone browsers repaint every page for their own dark mode and dim any light background, including the one
+   these letters are cut out of. main.js spots it; the letters then take a plain colour, which is left alone. */
+.is-darkened .chapter__title { color: #f4e6c0; background: none; }
+.is-darkened .hero__name { color: #cdbf9d; background: none; animation: none; }
 @keyframes name-shine { 0% { background-position: 133% 0, 0 0; } 7.5% { filter: drop-shadow(0 0 0 transparent); } 20% { filter: drop-shadow(0 0 5px rgb(255 240 204 / .28)); } 32.5% { filter: drop-shadow(0 0 0 transparent); } 40%, 100% { background-position: -33% 0, 0 0; } }
 .hero__copy { position: relative; z-index: 5; text-align: center; margin-top: clamp(8px, 1vw, 14px); padding-top: calc(var(--hero-gap) - 2px); } /* z-index: the contact menu opens above what follows */
 .hero__copy::before { /* the section line between the monogram and the headline, like the others */

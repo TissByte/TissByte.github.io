@@ -455,7 +455,6 @@ ${languages.filter((l) => l !== here).map((l) => `<meta property="og:locale:alte
       <a href="${site.orgUrl}">${GITHUB_MARK}<span>GitHub</span></a>
       <a href="${site.youtubeUrl}">${YOUTUBE_MARK}<span>YouTube</span></a>
       <a href="${site.instagramUrl}">${INSTAGRAM_MARK}<span>Instagram</span></a>
-      ${languages.filter((l) => l !== here).map((l) => `<a href="${`${up}${l.path}` || './'}" lang="${l.code}" hreflang="${l.code}">${esc(l.native)}</a>`).join('')}
     </nav>
     <span class="madein">${tricolor}<span>${c.footer.madeIn}</span></span>
   </div>
