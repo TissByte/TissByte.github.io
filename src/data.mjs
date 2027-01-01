@@ -99,6 +99,7 @@ export const projects = [
     gallery: [
       { name: 'alb-workshop', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
       { name: 'alb-create', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
+      { name: 'alb-model', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
       { name: 'alb-guide', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
       { name: 'alb-settings', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
       { name: 'alb-components', kind: 'wide', thumb: 900, full: 1600, w: 1600, h: 1025 },
