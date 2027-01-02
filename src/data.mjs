@@ -86,7 +86,7 @@ export const projects = [
     tint: '#ea6a86',
     kind: 'app',
     status: 'beta', // its reading has not met many real scales yet
-    version: '0.14.1',
+    version: '0.15.0',
     repo: 'Alambic',
     public: false,
     releases: 'Alambic-Releases',
