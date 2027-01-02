@@ -146,6 +146,11 @@ nothing is committed, pushed, opened as a pull request or merged, until the owne
 said yes. A preview is built from a copy, never from the repository, so the repository stays untouched while the owner
 decides. A yes covers what was previewed and nothing more.
 
+One change needs no preview: a new version number for a product that already has its download. It is the line
+`factory site <product> <version> --pr` writes in `src/data.mjs`, and it moves nothing on the page. Its pull request
+may be opened at once; it is still merged only once the owner agrees. Texts, screenshots, layout and a first download
+keep the preview.
+
 1. Work on a branch; never commit on `main`.
 2. `npm run check` passes.
 3. Show the owner the result in the preview before publishing, and say what was not looked at.
